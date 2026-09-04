@@ -1,72 +1,73 @@
-import React, { useEffect, useState, useRef } from 'react';
-import LogoMohfasa from './LogoMohfasa';
+import React, { useEffect, useState } from 'react';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import { EASE_EXPO } from '../motion';
+
+/* ==========================================================================
+   PRELOADER — an editorial title card, not a spinner.
+
+   The counter is set in the display serif at full scale, and the curtain
+   leaves as a wipe: content fades, then the cream panel lifts off the top
+   edge on a long expo curve, handing straight into the hero reveal.
+   ========================================================================== */
 
 export default function Preloader({ isLoading }) {
   const [progress, setProgress] = useState(0);
-  const [hidden, setHidden] = useState(false);
-  const containerRef = useRef(null);
+  const reduced = useReducedMotion();
 
   useEffect(() => {
-    const startTime = performance.now();
-    const duration = 1800; // 1.8s
-
-    const updateProgress = (now) => {
-      const elapsed = now - startTime;
-      const pct = Math.min(100, Math.floor((elapsed / duration) * 100));
-      setProgress(pct);
-
-      if (pct < 100) {
-        requestAnimationFrame(updateProgress);
-      }
-    };
-
-    requestAnimationFrame(updateProgress);
-  }, []);
-
-  useEffect(() => {
-    if (!isLoading) {
-      const timer = setTimeout(() => {
-        setHidden(true);
-      }, 600);
-      return () => clearTimeout(timer);
+    if (reduced) {
+      setProgress(100);
+      return;
     }
-  }, [isLoading]);
-
-  if (hidden) return null;
+    const start = performance.now();
+    const duration = 1500;
+    let frame = requestAnimationFrame(function tick(now) {
+      const pct = Math.min(100, Math.round(((now - start) / duration) * 100));
+      setProgress(pct);
+      if (pct < 100) frame = requestAnimationFrame(tick);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [reduced]);
 
   return (
-    <div
-      ref={containerRef}
-      className={`fixed inset-0 z-[10000] flex flex-col items-center justify-between bg-[#FAFAFA] text-[#09090B] p-8 md:p-16 select-none transition-transform duration-700 ease-in-out ${
-        !isLoading ? '-translate-y-full' : 'translate-y-0'
-      }`}
-    >
-      <div className="w-full flex justify-between items-center text-xs tracking-widest uppercase text-[#52525B]">
-        <span>MOHFASA IT SOLUTIONS</span>
-        <span>BUILD FASTER</span>
-      </div>
+    <AnimatePresence>
+      {isLoading && (
+        <motion.div
+          className="fixed inset-0 z-[10000] flex select-none flex-col justify-between bg-canvas p-7 md:p-14"
+          initial={false}
+          exit={{ y: '-100%' }}
+          transition={{ duration: 1.05, ease: EASE_EXPO }}
+        >
+          <div className="flex items-center justify-between">
+            <span className="eyebrow">Mohfasa IT Solutions</span>
+            <span className="eyebrow">Build faster</span>
+          </div>
 
-      <div className="text-center max-w-xl space-y-4">
-        <div className="flex justify-center">
-          <LogoMohfasa className="scale-125" />
-        </div>
-        <p className="text-sm md:text-base text-[#52525B]">
-          Transforming businesses with smart digital solutions.
-        </p>
-      </div>
+          <div className="flex items-end justify-between gap-8">
+            <p className="font-display text-[clamp(2.5rem,6vw,5rem)] leading-[1] tracking-display text-ink">
+              Custom software,
+              <br />
+              <em className="italic text-copper">built faster.</em>
+            </p>
 
-      <div className="w-full max-w-xs space-y-3">
-        <div className="flex justify-between items-center text-xs font-mono text-[#52525B]">
-          <span>INITIALIZING</span>
-          <span>{progress}%</span>
-        </div>
-        <div className="w-full h-[2px] bg-black/10 rounded-full overflow-hidden">
-          <div
-            className="h-full bg-[#2563EB] rounded-full transition-all duration-100 ease-out"
-            style={{ width: `${progress}%` }}
-          />
-        </div>
-      </div>
-    </div>
+            <span className="font-display text-[clamp(3rem,9vw,8rem)] leading-none tracking-display text-ink tabular-nums">
+              {progress}
+            </span>
+          </div>
+
+          <div>
+            <div className="h-px w-full bg-rule">
+              <motion.div
+                className="h-px origin-left bg-copper"
+                style={{ scaleX: progress / 100 }}
+              />
+            </div>
+            <p className="eyebrow mt-4">
+              India &nbsp;/&nbsp; Dubai &nbsp;/&nbsp; USA
+            </p>
+          </div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }

@@ -1,37 +1,46 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { FiArrowUp } from 'react-icons/fi';
+import { EASE_EXPO } from '../motion';
 
 export default function ScrollToTop() {
   const [visible, setVisible] = useState(false);
+  const reduced = useReducedMotion();
+  const frame = useRef(0);
 
   useEffect(() => {
-    const toggleVisible = () => {
-      if (window.scrollY > 400) {
-        setVisible(true);
-      } else {
-        setVisible(false);
-      }
+    const onScroll = () => {
+      if (frame.current) return;
+      frame.current = requestAnimationFrame(() => {
+        frame.current = 0;
+        setVisible(window.scrollY > window.innerHeight);
+      });
     };
-    window.addEventListener('scroll', toggleVisible);
-    return () => window.removeEventListener('scroll', toggleVisible);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (frame.current) cancelAnimationFrame(frame.current);
+    };
   }, []);
 
-  const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth',
-    });
-  };
-
-  if (!visible) return null;
-
   return (
-    <button
-      onClick={scrollToTop}
-      aria-label="Scroll to top"
-      className="fixed bottom-6 right-6 z-50 p-3.5 bg-[#121212] border border-white/10 text-white rounded-md shadow-2xl hover:border-[#2563EB] hover:text-[#2563EB] transition-all duration-300 transform hover:-translate-y-1 group"
-    >
-      <FiArrowUp className="w-5 h-5 transition-transform duration-300 group-hover:-translate-y-0.5" />
-    </button>
+    <AnimatePresence>
+      {visible && (
+        <motion.button
+          onClick={() =>
+            window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' })
+          }
+          aria-label="Scroll back to top"
+          className="group fixed bottom-7 right-7 z-50 rounded-full border border-rule bg-paper/85 p-4 text-ink shadow-lift backdrop-blur-md transition-colors duration-500 ease-expo hover:border-copper hover:text-copper"
+          initial={{ opacity: 0, y: 16, scale: 0.9 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: 16, scale: 0.9 }}
+          transition={{ duration: 0.5, ease: EASE_EXPO }}
+        >
+          <FiArrowUp className="h-4 w-4 transition-transform duration-500 ease-expo group-hover:-translate-y-0.5" />
+        </motion.button>
+      )}
+    </AnimatePresence>
   );
 }

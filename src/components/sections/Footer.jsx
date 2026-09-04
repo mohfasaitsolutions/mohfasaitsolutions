@@ -1,45 +1,77 @@
 import React, { useState } from 'react';
-import { FiArrowRight, FiCheck, FiMail, FiPhone } from 'react-icons/fi';
+import { motion, useReducedMotion } from 'framer-motion';
+import { FiArrowRight, FiCheck, FiMail, FiPhone, FiMapPin, FiLoader } from 'react-icons/fi';
 import { FaLinkedinIn, FaTwitter, FaGithub, FaInstagram } from 'react-icons/fa6';
 import LogoMohfasa from '../ui/LogoMohfasa';
+import { EASE_EXPO } from '../motion';
 
 const WEB3FORMS_KEY = '1a5378c0-90aa-4111-adff-00a47e24eeb9';
 
-export default function Footer({ onOpenConsultation }) {
+const NAV = ['Home', 'Services', 'Solutions', 'Portfolio', 'About', 'Contact'];
+
+const SERVICES = [
+  'Custom Business Software',
+  'AI & Business Automation',
+  'Web Applications',
+  'E-Commerce Solutions',
+  'Mobile App Engineering',
+  'Cloud & DevOps',
+];
+
+const SOCIALS = [
+  { icon: FaLinkedinIn, href: '#', label: 'LinkedIn' },
+  { icon: FaTwitter, href: '#', label: 'Twitter' },
+  { icon: FaGithub, href: '#', label: 'GitHub' },
+  {
+    icon: FaInstagram,
+    href: 'https://www.instagram.com/mohfasaitsolutions/',
+    label: 'Instagram',
+    external: true,
+  },
+];
+
+/* ==========================================================================
+   FOOTER — continues the espresso ground the CTA opened, so the page closes
+   on one dark block instead of reverting to cream for a final grid.
+
+   The oversized wordmark at the base rises out of a clip as it enters: the
+   last piece of motion on the page, and the only place the brand is set at
+   display scale.
+   ========================================================================== */
+
+export default function Footer() {
   const [email, setEmail] = useState('');
-  const [subscribed, setSubscribed] = useState(false);
-  const [loading, setLoading] = useState(false);
+  const [status, setStatus] = useState('idle'); // idle | sending | done | error
+  const reduced = useReducedMotion();
 
   const handleSubscribe = async (e) => {
     e.preventDefault();
-    if (!email) return;
-    setLoading(true);
+    if (!email || status === 'sending') return;
+    setStatus('sending');
 
     try {
       const response = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
           access_key: WEB3FORMS_KEY,
-          subject: `📬 New Newsletter Subscription — ${email}`,
+          subject: `New newsletter subscription — ${email}`,
           from_name: 'Mohfasa IT Solutions Website',
-          email: email,
+          email,
           message: `User subscribed to Tech Insights newsletter with email: ${email}`,
         }),
       });
       const data = await response.json();
       if (response.ok && data.success) {
-        setSubscribed(true);
+        setStatus('done');
         setEmail('');
-        setTimeout(() => setSubscribed(false), 4000);
+        setTimeout(() => setStatus('idle'), 4500);
+      } else {
+        setStatus('error');
       }
     } catch (err) {
       console.error('Newsletter error:', err);
-    } finally {
-      setLoading(false);
+      setStatus('error');
     }
   };
 
@@ -48,64 +80,68 @@ export default function Footer({ onOpenConsultation }) {
       role="contentinfo"
       itemScope
       itemType="https://schema.org/Organization"
-      className="bg-white border-t border-black/10 text-[#52525B] pt-16 pb-12 text-sm relative"
+      className="relative overflow-hidden bg-espresso pt-24 text-paper/60"
     >
-      <div className="max-w-7xl mx-auto px-6 md:px-12 space-y-12">
-        
-        {/* Main Footer Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
-          
-          {/* Column 1: Brand & Tagline with logo_mohfasa */}
-          <div className="lg:col-span-2 space-y-4">
-            <a href="#home" className="inline-block">
-              <LogoMohfasa />
+      <div className="mx-auto max-w-[88rem] px-6 md:px-12">
+        <div className="grid grid-cols-1 gap-x-12 gap-y-14 md:grid-cols-2 lg:grid-cols-12">
+          {/* Brand */}
+          <div className="space-y-6 lg:col-span-4">
+            <a href="#home" aria-label="Mohfasa IT Solutions, home">
+              <LogoMohfasa tone="light" />
             </a>
 
-            <p className="text-xs text-[#52525B] leading-relaxed max-w-sm" itemProp="description">
-              MOHFASA IT Solutions is a custom software development company helping businesses in India, Dubai &amp; USA digitize, automate, and scale with high-performance software.
+            <p className="max-w-sm text-sm leading-relaxed text-paper/55" itemProp="description">
+              Mohfasa IT Solutions is a custom software development company helping businesses in
+              India, Dubai and the USA digitise, automate and scale with high-performance
+              software.
             </p>
 
-            <p className="text-[11px] text-[#52525B] font-mono">
-              📍 Bhopal, India &nbsp;|&nbsp; Dubai, UAE &nbsp;|&nbsp; Serving USA
+            <p className="font-display text-lg italic text-paper/85">
+              Build faster with Mohfasa.
             </p>
 
-            <div className="pt-2 text-xs font-mono text-[#09090B] font-semibold">
-              Tagline: <span className="text-[#2563EB]">Build FASTER With MOHFASA.</span>
-            </div>
-
-            {/* Social Icons */}
-            <div className="flex items-center gap-3 pt-2">
-              {[
-                { icon: FaLinkedinIn, href: '#' },
-                { icon: FaTwitter, href: '#' },
-                { icon: FaGithub, href: '#' },
-                { icon: FaInstagram, href: 'https://www.instagram.com/mohfasaitsolutions/', external: true },
-              ].map((s, i) => {
-                const Icon = s.icon;
-                return (
-                  <a
-                    key={i}
-                    href={s.href}
-                    target={s.external ? "_blank" : undefined}
-                    rel={s.external ? "noopener noreferrer" : undefined}
-                    className="p-2.5 bg-[#F4F4F5] border border-black/10 rounded-md text-[#09090B] hover:border-[#2563EB] hover:text-[#2563EB] transition-colors"
-                  >
-                    <Icon className="w-4 h-4" />
-                  </a>
-                );
-              })}
+            <div className="flex items-center gap-2 pt-1">
+              {SOCIALS.map(({ icon: Icon, href, label, external }) => (
+                <a
+                  key={label}
+                  href={href}
+                  aria-label={label}
+                  target={external ? '_blank' : undefined}
+                  rel={external ? 'noopener noreferrer' : undefined}
+                  className="rounded-full border border-paper/15 p-3 text-paper/70 transition-colors duration-500 ease-expo hover:border-copper hover:text-copper"
+                >
+                  <Icon className="h-4 w-4" />
+                </a>
+              ))}
             </div>
           </div>
 
-          {/* Column 2: Quick Links */}
-          <div className="space-y-3">
-            <h4 className="text-xs font-mono text-[#09090B] uppercase tracking-wider font-semibold">Navigation</h4>
-            <ul className="space-y-2 text-xs">
-              {['Home', 'Services', 'Solutions', 'Portfolio', 'About', 'Contact'].map((item) => (
+          {/* Navigation */}
+          <nav className="lg:col-span-2" aria-label="Footer navigation">
+            <h2 className="eyebrow text-paper/40">Navigation</h2>
+            <ul className="mt-6 space-y-3 text-sm">
+              {NAV.map((item) => (
                 <li key={item}>
                   <a
                     href={`#${item.toLowerCase()}`}
-                    className="hover:text-[#09090B] transition-colors"
+                    className="text-paper/60 transition-colors duration-400 hover:text-paper"
+                  >
+                    {item}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          {/* Services */}
+          <div className="lg:col-span-3">
+            <h2 className="eyebrow text-paper/40">Services</h2>
+            <ul className="mt-6 space-y-3 text-sm">
+              {SERVICES.map((item) => (
+                <li key={item}>
+                  <a
+                    href="#services"
+                    className="text-paper/60 transition-colors duration-400 hover:text-paper"
                   >
                     {item}
                   </a>
@@ -114,81 +150,111 @@ export default function Footer({ onOpenConsultation }) {
             </ul>
           </div>
 
-          {/* Column 3: Core Services */}
-          <div className="space-y-3">
-            <h4 className="text-xs font-mono text-[#09090B] uppercase tracking-wider font-semibold">Services</h4>
-            <ul className="space-y-2 text-xs">
-              <li><a href="#services" className="hover:text-[#09090B] transition-colors">Custom Business Software</a></li>
-              <li><a href="#services" className="hover:text-[#09090B] transition-colors">AI & Business Automation</a></li>
-              <li><a href="#services" className="hover:text-[#09090B] transition-colors">Web Applications</a></li>
-              <li><a href="#services" className="hover:text-[#09090B] transition-colors">E-Commerce Solutions</a></li>
-              <li><a href="#services" className="hover:text-[#09090B] transition-colors">Mobile App Engineering</a></li>
-              <li><a href="#services" className="hover:text-[#09090B] transition-colors">Cloud & DevOps</a></li>
-            </ul>
-          </div>
-
-          {/* Column 4: Newsletter & Contact */}
-          <div className="space-y-3">
-            <h4 className="text-xs font-mono text-[#09090B] uppercase tracking-wider font-semibold">Tech Insights</h4>
-            <p className="text-xs text-[#52525B]">
-              Subscribe for monthly briefings on AI automation and digital growth strategies.
+          {/* Newsletter + contact */}
+          <div className="lg:col-span-3">
+            <h2 className="eyebrow text-paper/40">Tech insights</h2>
+            <p className="mt-6 text-sm leading-relaxed text-paper/55">
+              Monthly briefings on AI automation and digital growth strategy.
             </p>
 
-            <form onSubmit={handleSubscribe} className="space-y-2">
+            <form onSubmit={handleSubscribe} className="mt-5">
+              <label htmlFor="footer-email" className="sr-only">
+                Work email address
+              </label>
               <div className="relative">
                 <input
+                  id="footer-email"
                   type="email"
                   required
-                  placeholder="Enter work email..."
+                  placeholder="Enter work email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full bg-[#F4F4F5] border border-black/10 rounded-md px-3.5 py-2.5 text-xs text-[#09090B] placeholder-gray-400 focus:outline-none focus:border-[#2563EB] transition-colors pr-10"
+                  className="w-full rounded-control border border-paper/15 bg-paper/[0.04] py-3.5 pl-4 pr-14 text-sm text-paper placeholder-paper/35 transition-colors duration-400 focus:border-copper focus:outline-none"
                 />
                 <button
                   type="submit"
+                  disabled={status === 'sending'}
                   aria-label="Subscribe to newsletter"
-                  className="absolute right-1 top-1 bottom-1 px-3 bg-[#2563EB] text-white rounded-md text-xs hover:bg-blue-600 transition-colors"
+                  className="absolute bottom-1.5 right-1.5 top-1.5 flex w-11 items-center justify-center rounded-[6px] bg-copper text-paper transition-colors duration-400 hover:bg-copper-lift disabled:opacity-60"
                 >
-                  {subscribed ? <FiCheck className="w-3.5 h-3.5" /> : <FiArrowRight className="w-3.5 h-3.5" />}
+                  {status === 'sending' ? (
+                    <FiLoader className="h-4 w-4 animate-spin" />
+                  ) : status === 'done' ? (
+                    <FiCheck className="h-4 w-4" />
+                  ) : (
+                    <FiArrowRight className="h-4 w-4" />
+                  )}
                 </button>
               </div>
-              {subscribed && (
-                <p className="text-[10px] text-emerald-600 font-mono font-semibold">✓ Subscribed successfully!</p>
-              )}
+
+              <p role="status" aria-live="polite" className="mt-2.5 font-mono text-[11px]">
+                {status === 'done' && <span className="text-sage">Subscribed. Talk soon.</span>}
+                {status === 'error' && (
+                  <span className="text-copper-lift">
+                    Could not subscribe. Please email us directly.
+                  </span>
+                )}
+              </p>
             </form>
 
-            <address className="pt-2 space-y-1.5 text-xs text-[#52525B] not-italic">
-              <div className="flex items-center gap-2" itemProp="email">
-                <FiMail className="text-[#2563EB] w-3.5 h-3.5 flex-shrink-0" aria-hidden="true" />
-                <a href="mailto:mohfasaitsolutions@gmail.com" className="hover:text-[#09090B] transition-colors">
-                  mohfasaitsolutions@gmail.com
-                </a>
-              </div>
-              <div className="flex items-center gap-2" itemProp="telephone">
-                <FiPhone className="text-[#2563EB] w-3.5 h-3.5 flex-shrink-0" aria-hidden="true" />
-                <a href="tel:+919340401205" className="hover:text-[#09090B] transition-colors">
-                  +91 9340401205
-                </a>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="text-[#2563EB] w-3.5 h-3.5 flex-shrink-0 text-xs" aria-hidden="true">📍</span>
-                <span itemProp="address">Bhopal, Madhya Pradesh, India</span>
-              </div>
+            <address className="mt-7 space-y-3 text-sm not-italic">
+              <a
+                href="mailto:mohfasaitsolutions@gmail.com"
+                className="flex items-center gap-3 text-paper/60 transition-colors duration-400 hover:text-paper"
+                itemProp="email"
+              >
+                <FiMail className="h-4 w-4 flex-shrink-0 text-copper" />
+                mohfasaitsolutions@gmail.com
+              </a>
+              <a
+                href="tel:+919340401205"
+                className="flex items-center gap-3 text-paper/60 transition-colors duration-400 hover:text-paper"
+                itemProp="telephone"
+              >
+                <FiPhone className="h-4 w-4 flex-shrink-0 text-copper" />
+                +91 93404 01205
+              </a>
+              <span className="flex items-center gap-3 text-paper/60" itemProp="address">
+                <FiMapPin className="h-4 w-4 flex-shrink-0 text-copper" />
+                Bhopal, Madhya Pradesh, India
+              </span>
             </address>
           </div>
-
         </div>
 
-        {/* Bottom Bar */}
-        <div className="pt-8 border-t border-black/10 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-[#52525B]">
-          <p itemProp="copyrightNotice">© {new Date().getFullYear()} MOHFASA IT Solutions. All rights reserved. | Software Development Company in India</p>
-          <div className="flex items-center gap-6 text-[11px]">
-            <a href="/privacy-policy" className="hover:text-[#09090B] transition-colors">Privacy Policy</a>
-            <a href="/terms-of-service" className="hover:text-[#09090B] transition-colors">Terms of Service</a>
-            <a href="/sitemap.xml" className="hover:text-[#09090B] transition-colors">Sitemap</a>
+        {/* Bottom bar */}
+        <div className="mt-20 flex flex-col items-start justify-between gap-4 border-t border-paper/15 pt-8 text-xs text-paper/45 md:flex-row md:items-center">
+          <p itemProp="copyrightNotice">
+            &copy; {new Date().getFullYear()} Mohfasa IT Solutions. Custom software development
+            company in India.
+          </p>
+          <div className="flex items-center gap-7">
+            <a href="/privacy-policy" className="transition-colors duration-400 hover:text-paper">
+              Privacy Policy
+            </a>
+            <a href="/terms-of-service" className="transition-colors duration-400 hover:text-paper">
+              Terms of Service
+            </a>
+            <a href="/sitemap.xml" className="transition-colors duration-400 hover:text-paper">
+              Sitemap
+            </a>
           </div>
         </div>
+      </div>
 
+      {/* Oversized closing wordmark */}
+      <div className="mt-14 overflow-hidden px-6 md:px-12" aria-hidden="true">
+        <div className="mask-line">
+          <motion.span
+            className="block text-center font-display text-[clamp(3.5rem,15.5vw,15rem)] font-normal leading-[0.85] tracking-display text-paper/[0.07]"
+            initial={reduced ? false : { y: '30%' }}
+            whileInView={{ y: '0%' }}
+            viewport={{ once: true, margin: '0px 0px -10% 0px' }}
+            transition={{ duration: 1.5, ease: EASE_EXPO }}
+          >
+            MOHFASA
+          </motion.span>
+        </div>
       </div>
     </footer>
   );

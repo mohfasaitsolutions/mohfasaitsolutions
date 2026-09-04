@@ -2,79 +2,214 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ==========================================================================
+   MOHFASA IT SOLUTIONS — EDITORIAL LUXURY DESIGN SYSTEM
+   Ground : warm cream paper, not white
+   Ink    : espresso, not pure black
+   Accent : burnished copper + sage, not stock SaaS blue
+   Type   : Fraunces (display serif) / Manrope (body) / JetBrains Mono (technical)
+   ========================================================================== */
+
 @layer base {
   :root {
     color-scheme: light;
+
+    /* --- Ground & surface --- */
+    --canvas:      #F4F0E7;
+    --canvas-deep: #EBE4D6;
+    --paper:       #FCFAF6;
+    --espresso:    #1B1714;
+    --espresso-2:  #241E1A;
+
+    /* --- Ink --- */
+    --ink:         #1B1714;
+    --ink-muted:   #4A423B;
+    --ink-soft:    #7C7166;
+    --ink-faint:   #A79C8F;
+
+    /* --- Rules (hairlines) --- */
+    --rule:        rgba(27, 23, 20, 0.10);
+    --rule-soft:   rgba(27, 23, 20, 0.055);
+    --rule-strong: rgba(27, 23, 20, 0.16);
+
+    /* --- Accent --- */
+    --copper:      #9C4A24;
+    --copper-lift: #B85E33;
+    --copper-wash: rgba(156, 74, 36, 0.07);
+    --sage:        #55654F;
+    --gold:        #B8894A;
+
+    /* --- Ambient shadow: warm, diffused, layered. Never harsh, never black. --- */
+    --shadow-ambient: 0 1px 2px rgba(27,23,20,.035), 0 8px 24px -10px rgba(27,23,20,.07);
+    --shadow-lift:    0 2px 4px rgba(27,23,20,.04),  0 20px 44px -14px rgba(27,23,20,.13);
+    --shadow-deep:    0 4px 10px rgba(27,23,20,.05), 0 40px 80px -20px rgba(27,23,20,.20);
+    --shadow-copper:  0 2px 4px rgba(156,74,36,.10), 0 18px 40px -12px rgba(156,74,36,.28);
+
+    /* --- Motion curves: no linear, no ease-in-out --- */
+    --ease-expo:      cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-entry:     cubic-bezier(0.33, 1, 0.68, 1);
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
 
   body {
-    background-color: #FAFAFA;
-    color: #09090B;
-    font-family: 'Inter', sans-serif;
+    background-color: var(--canvas);
+    color: var(--ink);
+    font-family: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+    font-feature-settings: 'ss01', 'cv01';
+  }
+
+  /* Display serif: optical sizing does the work at large sizes. */
+  .font-display {
+    font-family: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+    font-optical-sizing: auto;
+  }
+
+  ::selection {
+    background-color: var(--copper);
+    color: #FCFAF6;
+  }
+
+  /* Focus: copper ring on a warm offset, never the browser default blue. */
+  :focus-visible {
+    outline: 2px solid var(--copper);
+    outline-offset: 3px;
+    border-radius: 2px;
   }
 }
 
-/* Premium Light Noise Texture Overlay */
-.noise-overlay {
+/* ==========================================================================
+   ICON WEIGHT
+
+   Feather icons ship at a 2px stroke, which reads heavy beside the display
+   serif. react-icons applies each icon's own attributes AFTER the ones from
+   IconContext, so a context value cannot thin them; CSS can, because it beats
+   presentation attributes.
+
+   The selector matches only the stroke-drawn set (Feather renders
+   fill="none" stroke="currentColor"). Solid icon packs such as Simple Icons
+   and Font Awesome render fill="currentColor" with stroke-width 0 and are
+   deliberately left untouched, since giving them a stroke would outline them.
+   ========================================================================== */
+svg[fill='none'][stroke='currentColor'] {
+  stroke-width: 1.35;
+}
+
+/* ==========================================================================
+   FILM GRAIN — the single texture layer. Gives the cream ground a physical,
+   printed-paper feel. Everything else that used to sit on top (dot grid,
+   45-degree gradient grids) was competing noise and has been removed.
+   ========================================================================== */
+.grain-overlay {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  content: "";
-  opacity: 0.02;
+  inset: 0;
   pointer-events: none;
   z-index: 9999;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  opacity: 0.035;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* Custom Minimal Light Scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
+/* ==========================================================================
+   TYPOGRAPHIC UTILITIES
+   ========================================================================== */
+
+/* Editorial eyebrow — replaces the old blue mono labels. */
+.eyebrow {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
 }
 
-::-webkit-scrollbar-track {
-  background: #FAFAFA;
+.eyebrow-rule {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.875rem;
+}
+.eyebrow-rule::before {
+  content: '';
+  width: 2rem;
+  height: 1px;
+  background: var(--copper);
+  flex-shrink: 0;
 }
 
-.animate-gradient-mesh {
-  background-size: 200% 200%;
-  animation: gradient-mesh 12s ease infinite;
+/* Wide measure. The old build wrapped headings to 6+ lines inside narrow
+   containers; these caps keep display type to 2-3 lines. */
+.measure-display { max-width: 22ch; }
+.measure-lede    { max-width: 58ch; }
+.measure-body    { max-width: 68ch; }
+
+/* ==========================================================================
+   MOTION UTILITIES
+   ========================================================================== */
+
+/* Line-mask reveal: the clip container for text that rises out of nothing. */
+.mask-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
 }
 
-/* 45-Degree Alternating Gradient Grid with Top-to-Bottom Fade Mask */
-.grid-45-fade {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-size: 48px 48px;
-  background-image: 
-    linear-gradient(45deg, rgba(37, 99, 235, 0.09) 1px, transparent 1px),
-    linear-gradient(-45deg, rgba(99, 102, 241, 0.06) 1px, transparent 1px);
-  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.4) 55%, rgba(0, 0, 0, 0) 95%);
-  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.4) 55%, rgba(0, 0, 0, 0) 95%);
+/* Marquee edge fade — replaces the never-defined `.mask-gradient`. */
+.edge-fade {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 9%, #000 91%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 9%, #000 91%, transparent 100%);
 }
 
-/* Alternate 45-Degree Diamond Grid Accent */
-.grid-45-alternate {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-size: 64px 64px;
-  background-image: 
-    linear-gradient(45deg, rgba(37, 99, 235, 0.06) 25%, transparent 25%), 
-    linear-gradient(-45deg, rgba(37, 99, 235, 0.06) 25%, transparent 25%), 
-    linear-gradient(45deg, transparent 75%, rgba(168, 85, 247, 0.05) 75%), 
-    linear-gradient(-45deg, transparent 75%, rgba(168, 85, 247, 0.05) 75%);
-  -webkit-mask-image: linear-gradient(135deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.3) 60%, rgba(0, 0, 0, 0) 100%);
-  mask-image: linear-gradient(135deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.3) 60%, rgba(0, 0, 0, 0) 100%);
+@keyframes marquee-x {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-50%, 0, 0); }
 }
 
-::-webkit-scrollbar-thumb {
-  background: #D4D4D8;
-  border-radius: 3px;
+/* Slow ambient drift for hero atmosphere. Previously referenced as
+   animate-blob-1/2/3 and animate-float-slow but never actually defined. */
+@keyframes drift-a {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50%      { transform: translate3d(3%, -4%, 0) scale(1.06); }
+}
+@keyframes drift-b {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1.04); }
+  50%      { transform: translate3d(-4%, 3%, 0) scale(1); }
+}
+@keyframes float-y {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50%      { transform: translate3d(0, -10px, 0); }
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: #A1A1AA;
-}
+.drift-a  { animation: drift-a 22s var(--ease-editorial) infinite; }
+.drift-b  { animation: drift-b 28s var(--ease-editorial) infinite; }
+.float-y  { animation: float-y 6s var(--ease-editorial) infinite; }
+
+/* ==========================================================================
+   SCROLLBAR
+   ========================================================================== */
+::-webkit-scrollbar        { width: 9px; }
+::-webkit-scrollbar-track  { background: var(--canvas); }
+::-webkit-scrollbar-thumb  { background: rgba(27,23,20,.16); border-radius: 999px; border: 3px solid var(--canvas); }
+::-webkit-scrollbar-thumb:hover { background: var(--copper); }
+
+/* ==========================================================================
+   REDUCED MOTION — cinematic scroll work is opt-out at the OS level.
+   Scrub transforms are additionally neutralised in JS (see useCinematic).
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .drift-a, .drift-b, .float-y { animation: none !important; }
+}

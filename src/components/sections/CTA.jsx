@@ -1,70 +1,111 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useRef } from 'react';
+import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
 import { FiArrowRight, FiMessageSquare } from 'react-icons/fi';
 import MagneticButton from '../ui/MagneticButton';
-import BackgroundBeams from '../ui/BackgroundBeams';
+import { MaskText, Reveal } from '../motion';
+
+const ASSURANCES = [
+  'Zero-obligation strategy call',
+  'NDA protected',
+  'Response within 24 hours',
+  'India, Dubai & USA',
+];
+
+/* ==========================================================================
+   CTA — the page inverts. After a full scroll on cream, the closing panel is
+   espresso, full-bleed and set at the largest display size on the page, so
+   the ask reads as a change of register rather than another card.
+
+   The panel widens slightly as it enters, a scrubbed detail that makes the
+   inversion feel like it arrives rather than appears.
+   ========================================================================== */
 
 export default function CTA({ onOpenConsultation }) {
+  const ref = useRef(null);
+  const reduced = useReducedMotion();
+
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ['start end', 'center center'],
+  });
+  const scale = useTransform(scrollYProgress, [0, 1], [0.94, 1]);
+  const radius = useTransform(scrollYProgress, [0, 1], [64, 22]);
+
   return (
     <section
       id="contact"
-      aria-label="Contact Mohfasa IT Solutions — Get a Free Consultation"
-      className="py-20 md:py-28 bg-[#FAFAFA] border-t border-black/10 relative overflow-hidden"
+      ref={ref}
+      aria-label="Contact Mohfasa IT Solutions for a free consultation"
+      className="relative overflow-hidden bg-canvas py-chapter-sm md:py-chapter"
     >
-      <div className="max-w-6xl mx-auto px-6 md:px-12">
-        <motion.div 
-          initial={{ opacity: 0, y: 30, scale: 0.98 }}
-          whileInView={{ opacity: 1, y: 0, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-          className="relative rounded-md bg-gradient-to-r from-[#0B0F19] via-[#0F172A] to-[#1E1B4B] p-10 md:p-16 text-center text-white overflow-hidden shadow-2xl border border-white/10"
+      <div className="mx-auto max-w-[88rem] px-6 md:px-12">
+        <motion.div
+          className="relative overflow-hidden bg-espresso px-8 py-20 text-paper md:px-16 md:py-28"
+          style={
+            reduced
+              ? { borderRadius: 22 }
+              : { scale, borderRadius: radius, transformOrigin: '50% 50%' }
+          }
         >
-          {/* Aceternity UI Background Beams inside card */}
-          <BackgroundBeams />
+          {/* Warm atmosphere, matching the hero's language on the inverse ground */}
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+            <div className="drift-a absolute -top-40 left-[12%] h-[34rem] w-[34rem] rounded-full bg-[radial-gradient(circle_at_50%_50%,rgba(184,94,51,0.30),transparent_68%)] blur-3xl" />
+            <div className="drift-b absolute -bottom-52 right-[6%] h-[30rem] w-[30rem] rounded-full bg-[radial-gradient(circle_at_50%_50%,rgba(184,137,74,0.20),transparent_70%)] blur-3xl" />
+          </div>
 
-          <div className="relative z-10 space-y-8 max-w-3xl mx-auto">
-            <span className="inline-block text-xs font-mono text-blue-400 px-4 py-1.5 rounded-md bg-blue-500/10 border border-blue-500/20 uppercase tracking-widest font-semibold">
-              LET'S BUILD SOMETHING EXTRAORDINARY
-            </span>
-
-            <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight text-white leading-tight">
-              Ready to Build the Future <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-indigo-400 to-purple-400">
-                of Your Business?
-              </span>
-            </h2>
-
-            <p className="text-sm md:text-base text-slate-300 max-w-xl mx-auto leading-relaxed font-normal">
-              Let’s discuss how Mohfasa IT Solutions — your custom software development company in India — can help automate operations, build AI solutions, and scale your technology in Dubai, USA &amp; beyond.
+          <div className="relative z-10 mx-auto max-w-4xl">
+            <p className="eyebrow mb-9 text-paper/50">
+              <span className="mr-3.5 inline-block h-px w-8 align-middle" style={{ background: '#B85E33' }} />
+              Let us build something that lasts
             </p>
 
-            <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
-              <MagneticButton variant="primary" onClick={onOpenConsultation}>
-                <span>Book a Free Consultation</span>
-                <FiArrowRight className="w-4 h-4" />
-              </MagneticButton>
+            <MaskText
+              as="h2"
+              lines={[
+                <>Ready to build</>,
+                <>
+                  the <em className="italic" style={{ color: '#D98A5B' }}>future</em> of
+                </>,
+                <>your business?</>,
+              ]}
+              className="font-display text-[clamp(2.6rem,6.4vw,5.6rem)] font-normal leading-[0.98] tracking-display text-paper"
+            />
 
-              <button 
-                onClick={onOpenConsultation}
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-md bg-white/10 hover:bg-white/15 border border-white/15 text-white font-medium text-sm transition-all duration-300 shadow-lg backdrop-blur-md"
-              >
-                <FiMessageSquare className="w-4 h-4 text-blue-400" />
-                <span>Let's Talk</span>
-              </button>
-            </div>
+            <Reveal delay={0.15}>
+              <p className="measure-lede mt-9 text-base leading-relaxed text-paper/65 md:text-lg">
+                Let us talk about how Mohfasa IT Solutions can automate your operations, build
+                the AI layer your team is missing, and scale your technology across India,
+                Dubai and the USA.
+              </p>
+            </Reveal>
 
-            <ul className="pt-6 border-t border-white/10 flex flex-wrap justify-center items-center gap-6 text-xs text-slate-400 font-mono list-none">
-              <li>✓ Zero Obligation Strategy Call</li>
-              <li>✓ NDA Protected</li>
-              <li>✓ Response Within 24 Hours</li>
-              <li>✓ Serving India, Dubai &amp; USA</li>
-            </ul>
+            <Reveal delay={0.24}>
+              <div className="mt-12 flex flex-wrap items-center gap-4">
+                <MagneticButton variant="inverse" onClick={onOpenConsultation}>
+                  <span>Book a free consultation</span>
+                  <FiArrowRight className="h-4 w-4" />
+                </MagneticButton>
+
+                <button
+                  onClick={onOpenConsultation}
+                  className="inline-flex items-center gap-2.5 rounded-control border border-paper/20 px-7 py-4 text-sm font-semibold text-paper transition-colors duration-500 ease-expo hover:border-paper/50"
+                >
+                  <FiMessageSquare className="h-4 w-4" />
+                  <span>Let us talk</span>
+                </button>
+              </div>
+            </Reveal>
+
+            <Reveal delay={0.32}>
+              <ul className="mt-14 flex flex-wrap items-center gap-x-9 gap-y-3 border-t border-paper/15 pt-8 font-mono text-[11px] text-paper/45">
+                {ASSURANCES.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </Reveal>
           </div>
         </motion.div>
       </div>
     </section>
   );
 }
-
-
-

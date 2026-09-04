@@ -1,111 +1,117 @@
 import React from 'react';
-import { motion } from 'framer-motion';
-import { FiCheckCircle, FiTarget, FiLayers, FiZap } from 'react-icons/fi';
+import { FiTarget, FiZap } from 'react-icons/fi';
+import { MaskText, Reveal, Stagger, StaggerItem, RuleDraw } from '../motion';
+
+/* ==========================================================================
+   ABOUT — split scroll. The thesis stays pinned on the left while the
+   evidence scrolls past it on the right, so the claim and the proof are
+   never off-screen from each other.
+   ========================================================================== */
+
+const INDUSTRIES = [
+  'SMEs & Startups',
+  'Enterprises',
+  'Restaurants & Hospitality',
+  'Healthcare & Clinics',
+  'NGOs & Non-Profits',
+  'Manufacturing & Logistics',
+  'Service Businesses',
+];
+
+const PRINCIPLES = [
+  {
+    icon: FiTarget,
+    title: 'Business outcomes first',
+    desc: 'We eliminate tech jargon and focus on revenue, efficiency and scale.',
+  },
+  {
+    icon: FiZap,
+    title: 'Rapid deployment',
+    desc: 'Modular architecture engineered to launch faster without sacrificing quality.',
+  },
+];
 
 export default function About() {
-  const audienceIndustries = [
-    'SMEs & Startups',
-    'Enterprises',
-    'Restaurants & Hospitality',
-    'Healthcare & Clinics',
-    'NGOs & Non-Profits',
-    'Manufacturing & Logistics',
-    'Service Businesses',
-  ];
-
   return (
     <section
       id="about"
-      aria-label="About Mohfasa IT Solutions — Software Development Company in India"
+      aria-label="About Mohfasa IT Solutions, software development company in India"
       itemScope
       itemType="https://schema.org/AboutPage"
-      className="py-24 md:py-32 bg-[#FAFAFA] border-t border-black/10 relative"
+      className="relative bg-canvas py-chapter-sm md:py-chapter"
     >
-      <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          
-          {/* Left Column: Heading & Core Text */}
-          <motion.div 
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
-            className="lg:col-span-7 space-y-6"
-          >
-            <span className="text-xs font-mono text-[#2563EB] tracking-widest uppercase font-semibold">
-              ABOUT MOHFASA IT SOLUTIONS
-            </span>
+      <div className="mx-auto max-w-[88rem] px-6 md:px-12">
+        <RuleDraw className="mb-20" />
 
-            <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight text-[#09090B] leading-tight">
-              Your Trusted Software Development Partner in{' '}
-              <span className="text-[#2563EB]">India, Dubai &amp; USA.</span>
-            </h2>
+        <div className="grid grid-cols-1 gap-x-16 gap-y-16 lg:grid-cols-12">
+          {/* ---------- Left: the pinned thesis ---------- */}
+          <div className="lg:col-span-6">
+            <div className="lg:sticky lg:top-32">
+              <p className="eyebrow eyebrow-rule mb-9">About Mohfasa</p>
 
-            <p
-              className="text-base md:text-lg text-[#52525B] leading-relaxed font-normal"
-              itemProp="description"
-            >
-              At Mohfasa IT Solutions, we build technology that solves real business challenges. We are a custom software development company in India delivering AI-powered automation, scalable web &amp; mobile apps, CRM systems, ERP solutions, and cloud infrastructure to clients in India, Dubai, and the USA.
-            </p>
+              <MaskText
+                as="h2"
+                lines={[
+                  <>Your software</>,
+                  <>partner across</>,
+                  <>
+                    <em className="italic text-copper">three markets.</em>
+                  </>,
+                ]}
+                className="font-display text-[clamp(2.4rem,5vw,4.5rem)] font-normal leading-[1] tracking-display text-ink"
+              />
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4">
-              <div className="bg-white border border-black/10 p-6 rounded-md space-y-2.5 shadow-xs hover:border-[#2563EB] transition-colors">
-                <FiTarget className="w-6 h-6 text-[#2563EB]" />
-                <h3 className="text-[#09090B] font-semibold text-base">Business Outcomes First</h3>
-                <p className="text-xs text-[#52525B] leading-relaxed">
-                  We eliminate tech jargon and focus on revenue, efficiency, and scale.
-                </p>
-              </div>
-
-              <div className="bg-white border border-black/10 p-6 rounded-md space-y-2.5 shadow-xs hover:border-[#2563EB] transition-colors">
-                <FiZap className="w-6 h-6 text-[#2563EB]" />
-                <h3 className="text-[#09090B] font-semibold text-base">Rapid Deployment</h3>
-                <p className="text-xs text-[#52525B] leading-relaxed">
-                  Modular architecture engineered to launch faster without sacrificing quality.
-                </p>
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Right Column: Target Audience & Industry Expertise */}
-          <motion.div 
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
-            className="lg:col-span-5 bg-white border border-black/10 rounded-md p-8 space-y-6 shadow-sm"
-          >
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-md bg-blue-50 border border-blue-100 flex items-center justify-center text-[#2563EB]">
-                <FiLayers className="w-5 h-5" />
-              </div>
-              <h3 className="text-xl font-bold text-[#09090B]">Industries We Empower</h3>
-            </div>
-
-            <p className="text-xs text-[#52525B] leading-relaxed">
-              We engineer custom digital solutions tailored to the operational demands of diverse sectors:
-            </p>
-
-            <div className="flex flex-wrap gap-2 pt-2">
-              {audienceIndustries.map((industry, idx) => (
-                <div
-                  key={idx}
-                  className="inline-flex items-center gap-2 px-3.5 py-2 bg-[#F4F4F5] border border-black/5 rounded-md text-xs font-medium text-[#09090B] hover:border-[#2563EB] transition-colors cursor-default"
+              <Reveal delay={0.15}>
+                <p
+                  className="measure-body mt-9 text-base leading-relaxed text-ink-muted md:text-lg"
+                  itemProp="description"
                 >
-                  <FiCheckCircle className="text-[#2563EB] w-3.5 h-3.5" />
-                  <span>{industry}</span>
-                </div>
+                  At Mohfasa IT Solutions we build technology that solves real business
+                  challenges. We are a custom software development company in India delivering
+                  AI-powered automation, scalable web and mobile apps, CRM systems, ERP
+                  solutions and cloud infrastructure to clients in India, Dubai and the USA.
+                </p>
+              </Reveal>
+
+              <Stagger className="mt-12 grid grid-cols-1 gap-px overflow-hidden rounded-card border border-rule bg-rule sm:grid-cols-2">
+                {PRINCIPLES.map(({ icon: Icon, title, desc }) => (
+                  <StaggerItem key={title} className="bg-paper p-7">
+                    <Icon className="h-6 w-6 text-copper" />
+                    <h3 className="mt-5 font-display text-xl leading-tight text-ink">{title}</h3>
+                    <p className="mt-2.5 text-sm leading-relaxed text-ink-soft">{desc}</p>
+                  </StaggerItem>
+                ))}
+              </Stagger>
+            </div>
+          </div>
+
+          {/* ---------- Right: the evidence, scrolling past ---------- */}
+          <div className="lg:col-span-6 lg:pt-4">
+            <p className="eyebrow mb-8">Industries we empower</p>
+
+            <Stagger stagger={0.06}>
+              {INDUSTRIES.map((industry, i) => (
+                <StaggerItem key={industry}>
+                  <div className="group flex items-baseline gap-6 border-b border-rule py-7 transition-colors duration-500 ease-expo hover:border-copper">
+                    <span className="w-8 flex-shrink-0 font-mono text-[11px] text-ink-faint transition-colors duration-500 group-hover:text-copper">
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+                    <span className="font-display text-[clamp(1.5rem,2.6vw,2.35rem)] leading-tight text-ink transition-transform duration-700 ease-expo group-hover:translate-x-2">
+                      {industry}
+                    </span>
+                  </div>
+                </StaggerItem>
               ))}
-            </div>
+            </Stagger>
 
-            <div className="pt-4 border-t border-black/10 text-xs text-[#52525B] font-mono">
-              // Scalable architecture for 10x business growth
-            </div>
-          </motion.div>
-
+            <Reveal delay={0.1}>
+              <p className="mt-10 font-mono text-[11px] leading-relaxed text-ink-faint">
+                Scalable architecture, engineered for 10x business growth.
+              </p>
+            </Reveal>
+          </div>
         </div>
       </div>
     </section>
   );
 }
-

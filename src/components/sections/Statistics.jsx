@@ -1,90 +1,92 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
+import { useInView, useReducedMotion } from 'framer-motion';
+import { Reveal } from '../motion';
 
-export default function Statistics() {
-  const containerRef = useRef(null);
-  const [isVisible, setIsVisible] = useState(false);
+const STATS = [
+  { target: 100, suffix: '+', label: 'Projects delivered', desc: 'Across 10+ industries worldwide' },
+  { target: 98, suffix: '%', label: 'Client satisfaction', desc: 'Based on long-term client retention' },
+  { display: '24/7', label: 'Support & monitoring', desc: 'Real-time proactive uptime surveillance' },
+  { target: 99.9, suffix: '%', decimals: 1, label: 'Reliable solutions', desc: 'SLA uptime for cloud systems' },
+];
+
+/* --------------------------------------------------------------------------
+   Counter — counts on an expo-out curve rather than linearly, so the number
+   arrives the way the rest of the page moves. Under reduced motion it simply
+   renders its final value.
+   -------------------------------------------------------------------------- */
+function Counter({ target, suffix = '', decimals = 0, run }) {
+  const reduced = useReducedMotion();
+  const [value, setValue] = useState(reduced ? target : 0);
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-        }
-      },
-      { threshold: 0.3 }
-    );
-
-    if (containerRef.current) {
-      observer.observe(containerRef.current);
+    if (!run || reduced) {
+      if (reduced) setValue(target);
+      return;
     }
 
-    return () => observer.disconnect();
-  }, []);
+    let frame = 0;
+    let start = null;
+    const duration = 1800;
+    const easeOutExpo = (t) => (t === 1 ? 1 : 1 - Math.pow(2, -10 * t));
 
-  const statsData = [
-    { target: 100, suffix: '+', label: 'Projects Delivered', desc: 'Across 10+ industries worldwide' },
-    { target: 98, suffix: '%', label: 'Client Satisfaction', desc: 'Based on long-term client retention' },
-    { static: '24/7', label: 'Support & Monitoring', desc: 'Real-time proactive uptime surveillance' },
-    { target: 99.9, suffix: '%', isDecimal: true, label: 'Reliable Solutions', desc: 'SLA uptime for cloud systems' },
-  ];
+    const tick = (now) => {
+      if (start === null) start = now;
+      const t = Math.min((now - start) / duration, 1);
+      setValue(easeOutExpo(t) * target);
+      if (t < 1) frame = requestAnimationFrame(tick);
+    };
+
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [run, reduced, target]);
+
+  return (
+    <>
+      {value.toFixed(decimals)}
+      <span className="text-copper">{suffix}</span>
+    </>
+  );
+}
+
+/* ==========================================================================
+   STATISTICS — the numbers set as editorial display type, on a gapless
+   hairline row rather than four floating cards.
+   ========================================================================== */
+
+export default function Statistics() {
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: true, margin: '-20% 0px -20% 0px' });
 
   return (
     <section
-      ref={containerRef}
-      className="py-20 md:py-28 bg-[#FAFAFA] border-t border-black/10 relative"
+      ref={ref}
+      aria-label="Mohfasa IT Solutions by the numbers"
+      className="relative bg-canvas py-chapter-sm md:py-28"
     >
-      <div className="max-w-7xl mx-auto px-6 md:px-12">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {statsData.map((stat, idx) => (
-            <StatCard key={idx} stat={stat} isVisible={isVisible} />
+      <div className="mx-auto max-w-[88rem] px-6 md:px-12">
+        <div className="grid grid-cols-1 gap-px overflow-hidden rounded-card border border-rule bg-rule sm:grid-cols-2 lg:grid-cols-4">
+          {STATS.map((stat, i) => (
+            <Reveal key={stat.label} delay={i * 0.09} className="bg-paper">
+              <div className="p-9 md:p-10">
+                <p className="font-display text-[clamp(2.8rem,4.6vw,4rem)] font-normal leading-none tracking-display text-ink">
+                  {stat.display ? (
+                    <span className="text-copper">{stat.display}</span>
+                  ) : (
+                    <Counter
+                      target={stat.target}
+                      suffix={stat.suffix}
+                      decimals={stat.decimals || 0}
+                      run={inView}
+                    />
+                  )}
+                </p>
+                <h3 className="mt-7 text-sm font-semibold text-ink">{stat.label}</h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-ink-soft">{stat.desc}</p>
+              </div>
+            </Reveal>
           ))}
         </div>
       </div>
     </section>
   );
 }
-
-function StatCard({ stat, isVisible }) {
-  const [count, setCount] = useState(0);
-
-  useEffect(() => {
-    if (!isVisible || stat.static) return;
-
-    let startTime = null;
-    const duration = 2000;
-
-    const step = (timestamp) => {
-      if (!startTime) startTime = timestamp;
-      const progress = Math.min((timestamp - startTime) / duration, 1);
-      const val = progress * stat.target;
-      setCount(val);
-
-      if (progress < 1) {
-        requestAnimationFrame(step);
-      }
-    };
-
-    requestAnimationFrame(step);
-  }, [isVisible, stat]);
-
-  return (
-    <div className="bg-white border border-black/10 rounded-md p-8 text-center space-y-2 shadow-xs hover:border-[#2563EB] transition-colors">
-      <div className="text-4xl md:text-5xl font-extrabold text-[#09090B] tracking-tight font-mono">
-        {stat.static ? (
-          <span className="text-[#2563EB]">{stat.static}</span>
-        ) : (
-          <span className="text-[#2563EB]">
-            {stat.isDecimal
-              ? count.toFixed(1)
-              : Math.floor(count)}
-            {stat.suffix}
-          </span>
-        )}
-      </div>
-      <h3 className="text-sm font-bold text-[#09090B] pt-2">{stat.label}</h3>
-      <p className="text-xs text-[#52525B] leading-relaxed">{stat.desc}</p>
-    </div>
-  );
-}
-
-

@@ -1,14 +1,14 @@
 import React, { useState, useEffect } from 'react';
-import SEOHead from './components/seo/SEOHead';
 import Lenis from 'lenis';
+import SEOHead from './components/seo/SEOHead';
 
-// UI Utility Components
+// UI utility components
 import Preloader from './components/ui/Preloader';
 import ScrollProgress from './components/ui/ScrollProgress';
 import ScrollToTop from './components/ui/ScrollToTop';
 import ConsultationModal from './components/ui/ConsultationModal';
 
-// Landing Page Sections
+// Landing page sections
 import Navbar from './components/sections/Navbar';
 import Hero from './components/sections/Hero';
 import About from './components/sections/About';
@@ -27,80 +27,69 @@ export default function App() {
   const [isConsultationOpen, setIsConsultationOpen] = useState(false);
 
   useEffect(() => {
-    // Initialize Lenis Smooth Scroll
-    const lenis = new Lenis({
-      duration: 1.2,
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let lenis;
+    let rafId;
+
+    // Smooth scroll is a motion feature: it is not initialised at all when the
+    // viewer has asked for less motion.
+    if (!prefersReduced) {
+      lenis = new Lenis({
+      duration: 1.15,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
       wheelMultiplier: 1.0,
       touchMultiplier: 1.8,
     });
 
-    function raf(time) {
+      const raf = (time) => {
       lenis.raf(time);
-      requestAnimationFrame(raf);
+      rafId = requestAnimationFrame(raf);
+    };
+      rafId = requestAnimationFrame(raf);
     }
-    requestAnimationFrame(raf);
 
-    // Initial preloader display
-    const timer = setTimeout(() => setIsLoading(false), 2000);
+    const timer = setTimeout(() => setIsLoading(false), prefersReduced ? 0 : 1700);
 
     return () => {
-      lenis.destroy();
+      if (rafId) cancelAnimationFrame(rafId);
+      if (lenis) lenis.destroy();
       clearTimeout(timer);
     };
   }, []);
 
-  const handleOpenConsultation = () => setIsConsultationOpen(true);
-  const handleCloseConsultation = () => setIsConsultationOpen(false);
+  const openConsultation = () => setIsConsultationOpen(true);
+  const closeConsultation = () => setIsConsultationOpen(false);
 
   return (
-    <div className="relative bg-[#FAFAFA] text-[#09090B] min-h-screen selection:bg-[#2563EB] selection:text-white overflow-x-hidden">
-      {/* SEO: Dynamic JSON-LD schemas injected into <head> */}
+    <div className="relative min-h-screen overflow-x-clip bg-canvas text-ink">
       <SEOHead />
-      {/* Structural Architectural Light Background Grid */}
-      <div
-        className="fixed inset-0 pointer-events-none z-0 opacity-[0.04]"
-        style={{
-          backgroundImage: `radial-gradient(circle at 1px 1px, rgba(0,0,0,0.5) 1px, transparent 0)`,
-          backgroundSize: '40px 40px',
-        }}
-      />
 
-      {/* Noise Texture Overlay */}
-      <div className="noise-overlay" aria-hidden="true" />
+      {/* The single texture layer: film grain on cream. */}
+      <div className="grain-overlay" aria-hidden="true" />
 
-      {/* Micro-Interactions */}
       <ScrollProgress />
       <Preloader isLoading={isLoading} />
 
-      {/* Consultation Modal */}
-      <ConsultationModal
-        isOpen={isConsultationOpen}
-        onClose={handleCloseConsultation}
-      />
+      <ConsultationModal isOpen={isConsultationOpen} onClose={closeConsultation} />
 
-      {/* Sticky Shrinking Header */}
-      <Navbar onOpenConsultation={handleOpenConsultation} />
+      <Navbar onOpenConsultation={openConsultation} />
 
-      {/* Main Content Sections */}
-      <main className="relative z-10 space-y-0">
-        <Hero onOpenConsultation={handleOpenConsultation} />
+      <main className="relative z-10">
+        <Hero onOpenConsultation={openConsultation} ready={!isLoading} />
         <About />
-        <Services onOpenConsultation={handleOpenConsultation} />
+        <Services onOpenConsultation={openConsultation} />
         <WhyChooseUs />
         <Process />
-        <FeaturedWork onOpenConsultation={handleOpenConsultation} />
+        <FeaturedWork onOpenConsultation={openConsultation} />
         <TechMarquee />
         <Statistics />
         <Testimonials />
-        <CTA onOpenConsultation={handleOpenConsultation} />
+        <CTA onOpenConsultation={openConsultation} />
       </main>
 
-      {/* Footer */}
-      <Footer onOpenConsultation={handleOpenConsultation} />
+      <Footer />
 
-      {/* Scroll to Top Floating Button */}
       <ScrollToTop />
     </div>
   );

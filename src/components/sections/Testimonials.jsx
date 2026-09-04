@@ -1,139 +1,182 @@
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { FiChevronLeft, FiChevronRight } from 'react-icons/fi';
-import { FaQuoteLeft } from 'react-icons/fa';
+import React, { useState, useEffect, useRef } from 'react';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import { FiArrowLeft, FiArrowRight } from 'react-icons/fi';
+import { MaskText, Reveal, RuleDraw, EASE_EXPO } from '../motion';
+
+const TESTIMONIALS = [
+  {
+    quote:
+      'Mohfasa automated our entire order dispatch pipeline. We cut customer wait times by 70% within the first month. They act like an internal engineering team, not an agency.',
+    name: 'Marcus Vance',
+    role: 'Chief Operating Officer',
+    company: 'Apex Hospitality Group',
+    avatar: 'MV',
+  },
+  {
+    quote:
+      'The custom EHR database Mohfasa developed for our clinics handled 50,000+ patient records seamlessly, with zero security compliance issues.',
+    name: 'Dr. Elena Rostova',
+    role: 'Director of Digital Health',
+    company: 'Vanguard Medical Systems',
+    avatar: 'ER',
+  },
+  {
+    quote:
+      'Their AI support agent resolves 85% of our tier-one tickets automatically. We saved over $180,000 in support overhead while delivering instant answers around the clock.',
+    name: 'David Sterling',
+    role: 'Head of Customer Experience',
+    company: 'Luminary SaaS Corp',
+    avatar: 'DS',
+  },
+];
+
+const ROTATE_MS = 7000;
+
+/* ==========================================================================
+   TESTIMONIALS — the quote set as a full-width editorial pull quote.
+
+   Auto-rotation pauses on hover and on keyboard focus, and does not start at
+   all under reduced motion, so the moving content stays controllable (WCAG
+   2.2.2). The previous build rotated unconditionally.
+   ========================================================================== */
 
 export default function Testimonials() {
-  const [currentIndex, setCurrentIndex] = useState(0);
-
-  const testimonials = [
-    {
-      quote: "Mohfasa IT Solutions automated our entire order dispatch pipeline. We cut customer wait times by 70% within the first month. They act like an internal engineering team, not an agency.",
-      name: "Marcus Vance",
-      role: "Chief Operating Officer",
-      company: "Apex Hospitality Group",
-      avatar: "MV",
-    },
-    {
-      quote: "The custom EHR database Mohfasa developed for our clinics handled 50,000+ patient records seamlessly with zero security compliance issues. Highly recommended for enterprise software.",
-      name: "Dr. Elena Rostova",
-      role: "Director of Digital Health",
-      company: "Vanguard Medical Systems",
-      avatar: "ER",
-    },
-    {
-      quote: "Their AI customer support agent resolves 85% of our tier-1 tickets automatically. We saved over $180,000 in support overhead while delivering 24/7 instant responses.",
-      name: "David Sterling",
-      role: "Head of Customer Experience",
-      company: "Luminary SaaS Corp",
-      avatar: "DS",
-    },
-  ];
+  const [index, setIndex] = useState(0);
+  const [direction, setDirection] = useState(1);
+  const [paused, setPaused] = useState(false);
+  const reduced = useReducedMotion();
+  const regionRef = useRef(null);
 
   useEffect(() => {
+    if (paused || reduced) return;
     const timer = setInterval(() => {
-      setCurrentIndex((prev) => (prev + 1) % testimonials.length);
-    }, 6000);
+      setDirection(1);
+      setIndex((i) => (i + 1) % TESTIMONIALS.length);
+    }, ROTATE_MS);
     return () => clearInterval(timer);
-  }, [testimonials.length]);
+  }, [paused, reduced]);
 
-  const handleNext = () => setCurrentIndex((prev) => (prev + 1) % testimonials.length);
-  const handlePrev = () => setCurrentIndex((prev) => (prev - 1 + testimonials.length) % testimonials.length);
+  const go = (delta) => {
+    setDirection(delta);
+    setIndex((i) => (i + delta + TESTIMONIALS.length) % TESTIMONIALS.length);
+  };
+
+  const active = TESTIMONIALS[index];
 
   return (
     <section
-      aria-label="Client Testimonials — Mohfasa IT Solutions Reviews"
-      className="py-24 md:py-32 bg-[#FAFAFA] border-t border-black/10 relative"
+      aria-label="Client testimonials and reviews for Mohfasa IT Solutions"
+      className="relative bg-canvas py-chapter-sm md:py-chapter"
     >
-      <div className="max-w-5xl mx-auto px-6 md:px-12 space-y-12">
-        
-        {/* Header */}
-        <motion.div 
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-          className="text-center space-y-3"
-        >
-          <span className="text-xs font-mono text-[#2563EB] tracking-widest uppercase font-semibold">
-            CLIENT SUCCESS STORIES
-          </span>
-          <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight text-[#09090B]">
-            Trusted By Business Leaders.
-          </h2>
-        </motion.div>
+      <div className="mx-auto max-w-[88rem] px-6 md:px-12">
+        <RuleDraw className="mb-20" />
 
-        {/* Minimal Testimonial Card */}
-        <div className="relative bg-white border border-black/10 rounded-md p-8 md:p-14 space-y-8 shadow-xl overflow-hidden">
-          <FaQuoteLeft className="w-12 h-12 text-[#2563EB]/15 absolute top-8 left-8 -z-0" />
+        <p className="eyebrow eyebrow-rule mb-9">Client success stories</p>
+        <MaskText
+          as="h2"
+          lines={[
+            <>
+              Trusted by <em className="italic text-copper">business leaders.</em>
+            </>,
+          ]}
+          className="font-display text-[clamp(2.4rem,5vw,4.5rem)] font-normal leading-[1] tracking-display text-ink"
+        />
 
-          <div className="relative z-10 space-y-6">
-            <AnimatePresence mode="wait">
-              <motion.blockquote
-                key={currentIndex}
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -15 }}
-                transition={{ duration: 0.4 }}
-                cite={`https://mohfasaitsolutions.com/#testimonial-${currentIndex}`}
-                className="text-lg md:text-2xl text-[#09090B] font-medium leading-relaxed italic min-h-[100px]"
-              >
-                "{testimonials[currentIndex].quote}"
-              </motion.blockquote>
-            </AnimatePresence>
-
-            <div className="flex items-center justify-between pt-6 border-t border-black/10">
-              <div
-                className="flex items-center gap-4"
-                itemScope
-                itemType="https://schema.org/Review"
-              >
-                <div
-                  className="w-12 h-12 rounded-md bg-gradient-to-tr from-[#2563EB] to-indigo-600 text-white flex items-center justify-center font-bold text-base shadow-md"
-                  aria-hidden="true"
+        <Reveal delay={0.12}>
+          <div
+            ref={regionRef}
+            className="mt-16"
+            onMouseEnter={() => setPaused(true)}
+            onMouseLeave={() => setPaused(false)}
+            onFocusCapture={() => setPaused(true)}
+            onBlurCapture={() => setPaused(false)}
+          >
+            <div
+              aria-live="polite"
+              aria-atomic="true"
+              className="min-h-[16rem] border-t border-rule pt-12 md:min-h-[18rem]"
+            >
+              <AnimatePresence mode="wait" custom={direction}>
+                <motion.figure
+                  key={index}
+                  itemScope
+                  itemType="https://schema.org/Review"
+                  initial={{ opacity: 0, y: 26 * direction }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -26 * direction }}
+                  transition={{ duration: 0.6, ease: EASE_EXPO }}
                 >
-                  {testimonials[currentIndex].avatar}
-                </div>
-                <div itemProp="author" itemScope itemType="https://schema.org/Person">
-                  <h4
-                    className="text-base font-bold text-[#09090B]"
-                    itemProp="name"
+                  <blockquote
+                    className="font-display text-[clamp(1.5rem,3.1vw,2.75rem)] font-normal leading-[1.22] tracking-display text-ink"
+                    itemProp="reviewBody"
                   >
-                    {testimonials[currentIndex].name}
-                  </h4>
-                  <p className="text-xs text-[#52525B]">
-                    <span itemProp="jobTitle">{testimonials[currentIndex].role}</span>
-                    {' '}&mdash;{' '}
-                    <span className="text-[#2563EB] font-medium" itemProp="worksFor">
-                      {testimonials[currentIndex].company}
+                    {active.quote}
+                  </blockquote>
+
+                  <figcaption className="mt-11 flex items-center gap-5">
+                    <span
+                      aria-hidden="true"
+                      className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-control bg-copper font-mono text-sm font-medium text-paper"
+                    >
+                      {active.avatar}
                     </span>
-                  </p>
-                </div>
+                    <span itemProp="author" itemScope itemType="https://schema.org/Person">
+                      <span className="block text-sm font-semibold text-ink" itemProp="name">
+                        {active.name}
+                      </span>
+                      <span className="mt-0.5 block text-xs text-ink-soft">
+                        <span itemProp="jobTitle">{active.role}</span>
+                        {', '}
+                        <span itemProp="worksFor" className="text-copper">
+                          {active.company}
+                        </span>
+                      </span>
+                    </span>
+                  </figcaption>
+                </motion.figure>
+              </AnimatePresence>
+            </div>
+
+            {/* Controls */}
+            <div className="mt-12 flex items-center justify-between border-t border-rule pt-7">
+              <div className="flex items-center gap-2.5" role="tablist" aria-label="Select testimonial">
+                {TESTIMONIALS.map((t, i) => (
+                  <button
+                    key={t.name}
+                    role="tab"
+                    aria-selected={i === index}
+                    aria-label={`Testimonial from ${t.name}`}
+                    onClick={() => {
+                      setDirection(i > index ? 1 : -1);
+                      setIndex(i);
+                    }}
+                    className={`h-1.5 rounded-full transition-all duration-700 ease-expo ${
+                      i === index ? 'w-10 bg-copper' : 'w-4 bg-rule-strong hover:bg-ink-faint'
+                    }`}
+                  />
+                ))}
               </div>
 
-              {/* Navigation Arrows */}
               <div className="flex items-center gap-2">
                 <button
-                  onClick={handlePrev}
+                  onClick={() => go(-1)}
                   aria-label="Previous testimonial"
-                  className="p-3 bg-[#F4F4F5] border border-black/10 rounded-md text-[#09090B] hover:border-[#2563EB] hover:text-[#2563EB] transition-colors"
+                  className="rounded-full border border-rule p-3.5 text-ink transition-colors duration-500 ease-expo hover:border-copper hover:text-copper"
                 >
-                  <FiChevronLeft className="w-5 h-5" />
+                  <FiArrowLeft className="h-4 w-4" />
                 </button>
                 <button
-                  onClick={handleNext}
+                  onClick={() => go(1)}
                   aria-label="Next testimonial"
-                  className="p-3 bg-[#F4F4F5] border border-black/10 rounded-md text-[#09090B] hover:border-[#2563EB] hover:text-[#2563EB] transition-colors"
+                  className="rounded-full border border-rule p-3.5 text-ink transition-colors duration-500 ease-expo hover:border-copper hover:text-copper"
                 >
-                  <FiChevronRight className="w-5 h-5" />
+                  <FiArrowRight className="h-4 w-4" />
                 </button>
               </div>
             </div>
           </div>
-        </div>
-
+        </Reveal>
       </div>
     </section>
   );
 }
-
