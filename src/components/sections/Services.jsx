@@ -1,5 +1,7 @@
-import React, { useRef, useState, useEffect } from 'react';
-import { motion, useScroll, useTransform, useSpring, useReducedMotion } from 'framer-motion';
+'use client';
+
+import { useRef, useState, useEffect } from 'react';
+import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
 import {
   FiCpu,
   FiCode,
@@ -10,49 +12,58 @@ import {
   FiBriefcase,
   FiArrowUpRight,
 } from 'react-icons/fi';
+import Link from 'next/link';
 import SpotlightCard from '../ui/SpotlightCard';
-import { MaskText, Reveal, RuleDraw, useIsWide } from '../motion';
+import { MaskText, Reveal, RuleDraw, useIsWide, useReducedMotion } from '../motion';
+import { useConsultation } from '../layout/Consultation';
 
 const SERVICES = [
   {
     icon: FiBriefcase,
     title: 'Custom Business Software',
+    slug: 'custom-software-development',
     desc: 'Tailor-made software built around your exact operational workflows.',
     items: ['ERP Systems', 'CRM Solutions', 'HRMS & Payroll', 'Inventory Management', 'Workflow Automation', 'Custom Business Platforms'],
   },
   {
     icon: FiCpu,
     title: 'AI & Business Automation',
+    slug: 'ai-automation',
     desc: 'Artificial intelligence that removes repetitive work and compounds team speed.',
     items: ['Autonomous AI Agents', 'Business Chatbots', 'Process Automation', 'Generative AI Integrations', 'Document Automation', 'Customer Support Automation'],
   },
   {
     icon: FiCode,
     title: 'Web Application Development',
+    slug: 'web-development',
     desc: 'High-performance, secure web applications and corporate websites.',
     items: ['Corporate Websites', 'Customer Portals', 'Business Dashboards', 'SaaS Platforms', 'Progressive Web Apps'],
   },
   {
     icon: FiShoppingBag,
     title: 'E-Commerce Solutions',
+    slug: 'ecommerce-development',
     desc: 'Scalable digital storefronts engineered for maximum conversion.',
     items: ['Shopify Development', 'Custom E-Commerce Platforms', 'B2B Portals', 'B2C Storefronts', 'Payment Gateway Integration', 'Order Management'],
   },
   {
     icon: FiSmartphone,
     title: 'Mobile Application Development',
+    slug: 'mobile-app-development',
     desc: 'Native and cross-platform mobile apps with a seamless user experience.',
     items: ['Android Apps', 'iOS Apps', 'Flutter Apps', 'Cross Platform Solutions', 'Enterprise Mobility'],
   },
   {
     icon: FiCloud,
     title: 'Cloud & DevOps Solutions',
+    slug: 'cloud-devops',
     desc: 'Secure, reliable cloud infrastructure and automated deployment pipelines.',
     items: ['AWS Cloud Infrastructure', 'Cloud Migration', 'CI/CD Pipelines', 'Docker & Kubernetes', 'Infrastructure Automation', 'Monitoring & Security'],
   },
   {
     icon: FiTrendingUp,
     title: 'Digital Growth Solutions',
+    slug: 'digital-growth',
     desc: 'Data-driven marketing, SEO and lead generation that scales revenue.',
     items: ['Search Engine Optimization', 'Performance Marketing', 'B2B Lead Generation', 'Social Media Management', 'Web Analytics', 'Conversion Rate Optimization'],
   },
@@ -81,7 +92,12 @@ function ServiceCard({ service, index, widthClass = 'w-[86vw] flex-shrink-0 sm:w
             className="mt-10 font-display text-[1.75rem] leading-[1.1] tracking-display text-ink"
             itemProp="name"
           >
-            {service.title}
+            <Link
+              href={`/services/${service.slug}`}
+              className="transition-colors duration-500 after:absolute after:inset-0 hover:text-copper"
+            >
+              {service.title}
+            </Link>
           </h3>
 
           <p className="mt-4 text-sm leading-relaxed text-ink-muted" itemProp="description">
@@ -115,13 +131,20 @@ function ServiceCard({ service, index, widthClass = 'w-[86vw] flex-shrink-0 sm:w
    Narrow viewports and reduced-motion get a plain vertical grid.
    ========================================================================== */
 
-export default function Services({ onOpenConsultation }) {
-  const sectionRef = useRef(null);
-  const trackRef = useRef(null);
-  const [distance, setDistance] = useState(0);
+export default function Services() {
   const reduced = useReducedMotion();
   const isWide = useIsWide();
   const horizontal = isWide && !reduced;
+  // Keyed so the scroll rig remounts, and binds to the right element, when the
+  // layout switches from the server-rendered grid to the pinned rail.
+  return <ServicesSection key={String(horizontal)} horizontal={horizontal} />;
+}
+
+function ServicesSection({ horizontal }) {
+  const onOpenConsultation = useConsultation();
+  const sectionRef = useRef(null);
+  const trackRef = useRef(null);
+  const [distance, setDistance] = useState(0);
 
   useEffect(() => {
     if (!horizontal) {

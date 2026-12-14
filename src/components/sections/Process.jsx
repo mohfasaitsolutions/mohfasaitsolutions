@@ -1,13 +1,8 @@
-import React, { useRef, useState } from 'react';
-import {
-  motion,
-  AnimatePresence,
-  useScroll,
-  useSpring,
-  useMotionValueEvent,
-  useReducedMotion,
-} from 'framer-motion';
-import { MaskText, Reveal, Stagger, StaggerItem, RuleDraw, EASE_EXPO, useIsWide } from '../motion';
+'use client';
+
+import { useRef, useState } from 'react';
+import { motion, AnimatePresence, useScroll, useSpring, useMotionValueEvent } from 'framer-motion';
+import { MaskText, Reveal, Stagger, StaggerItem, RuleDraw, EASE_EXPO, useIsWide, useReducedMotion } from '../motion';
 
 const STEPS = [
   {
@@ -54,11 +49,16 @@ const STEPS = [
    ========================================================================== */
 
 export default function Process() {
-  const sectionRef = useRef(null);
-  const [active, setActive] = useState(0);
   const reduced = useReducedMotion();
   const isWide = useIsWide();
   const pinned = isWide && !reduced;
+  // Keyed for the same reason as Services: the scroll rig must remount.
+  return <ProcessSection key={String(pinned)} pinned={pinned} />;
+}
+
+function ProcessSection({ pinned }) {
+  const sectionRef = useRef(null);
+  const [active, setActive] = useState(0);
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,

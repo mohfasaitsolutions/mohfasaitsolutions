@@ -60,13 +60,13 @@
   body {
     background-color: var(--canvas);
     color: var(--ink);
-    font-family: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+    font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
     font-feature-settings: 'ss01', 'cv01';
   }
 
   /* Display serif: optical sizing does the work at large sizes. */
   .font-display {
-    font-family: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+    font-family: var(--font-display), 'Iowan Old Style', Georgia, serif;
     font-optical-sizing: auto;
   }
 
@@ -121,7 +121,7 @@ svg[fill='none'][stroke='currentColor'] {
 
 /* Editorial eyebrow — replaces the old blue mono labels. */
 .eyebrow {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 0.6875rem;
   font-weight: 500;
   letter-spacing: 0.18em;
@@ -159,6 +159,13 @@ svg[fill='none'][stroke='currentColor'] {
   padding-bottom: 0.08em;
   margin-bottom: -0.08em;
 }
+
+/* CSS-only entrances for above-the-fold content: no JavaScript needed, so the
+   first paint is never held back. */
+@keyframes rise-line { from { transform: translateY(105%); } }
+@keyframes rise      { from { opacity: 0; transform: translateY(16px); } }
+.rise-line { animation: rise-line 0.9s var(--ease-expo) backwards; }
+.rise      { animation: rise 0.8s var(--ease-expo) backwards; }
 
 /* Marquee edge fade — replaces the never-defined `.mask-gradient`. */
 .edge-fade {
@@ -211,5 +218,5 @@ svg[fill='none'][stroke='currentColor'] {
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
-  .drift-a, .drift-b, .float-y { animation: none !important; }
+  .drift-a, .drift-b, .float-y, .rise, .rise-line { animation: none !important; }
 }

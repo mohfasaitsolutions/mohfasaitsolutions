@@ -1,70 +1,11 @@
-import React, { useRef } from 'react';
-import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
-import { FiArrowUpRight, FiServer, FiActivity, FiGlobe, FiDatabase } from 'react-icons/fi';
-import { MaskText, Reveal, RuleDraw, useIsWide } from '../motion';
+'use client';
 
-const PROJECTS = [
-  {
-    title: 'Restaurant Management Platform',
-    category: 'Hospitality Tech',
-    problem: 'High order latency during peak hours was causing inventory mismatches.',
-    solution: 'Real-time kitchen display system, online ordering portal and automated inventory sync.',
-    tech: ['React', 'Node.js', 'PostgreSQL', 'TailwindCSS'],
-    result: '70% faster kitchen dispatch, +35% online sales',
-    icon: FiActivity,
-    stat: '120k+ orders processed',
-  },
-  {
-    title: 'Healthcare Management System',
-    category: 'Medical Tech',
-    problem: 'Fragmented patient records and inefficient appointment scheduling.',
-    solution: 'HIPAA-compliant EHR database, patient portal, SMS reminders and telehealth video.',
-    tech: ['Next.js', 'NestJS', 'Docker', 'AWS'],
-    result: '95% no-show reduction, zero security breaches',
-    icon: FiServer,
-    stat: '50k+ active patients',
-  },
-  {
-    title: 'Enterprise Business ERP',
-    category: 'Manufacturing & Retail',
-    problem: 'Unsynchronised multi-warehouse inventory was delaying orders.',
-    solution: 'Unified ERP dashboard managing procurement, logistics, billing and workforce schedules.',
-    tech: ['TypeScript', 'FastAPI', 'Redis', 'TailwindCSS'],
-    result: '$450k annual cost savings, 99.9% inventory accuracy',
-    icon: FiDatabase,
-    stat: '8 warehouses connected',
-  },
-  {
-    title: 'NGO Donor & Operations CRM',
-    category: 'Non-Profit Platform',
-    problem: 'Manual donation tracking with no automated campaign reporting.',
-    solution: 'Automated recurring donor billing, impact report generator and volunteer management.',
-    tech: ['React', 'Laravel', 'PostgreSQL', 'Stripe API'],
-    result: '3x increase in recurring giving, tax reporting fully automated',
-    icon: FiGlobe,
-    stat: '$2.5M+ raised',
-  },
-  {
-    title: 'High-Conversion Corporate Website',
-    category: 'Enterprise Web',
-    problem: 'A slow legacy site with poor mobile conversion and weak organic rankings.',
-    solution: 'Headless CMS build with sub-second page loads, SEO rebuild and interactive product demos.',
-    tech: ['Vite', 'TailwindCSS', 'OpenAI'],
-    result: '98/100 Lighthouse performance, 4x inbound leads',
-    icon: FiGlobe,
-    stat: 'Sub-300ms first paint',
-  },
-  {
-    title: 'AI Customer Support Agent',
-    category: 'AI & Automation',
-    problem: 'An overwhelmed support team with an 18-hour average response time.',
-    solution: 'Fine-tuned RAG agent that instantly answers 85% of tier-one support tickets.',
-    tech: ['Python', 'FastAPI', 'Claude API', 'OpenAI'],
-    result: 'Sub-5-second resolution, 85% ticket automation',
-    icon: FiActivity,
-    stat: '24/7, zero human overhead',
-  },
-];
+import { useRef } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
+import Link from 'next/link';
+import { FiArrowUpRight } from 'react-icons/fi';
+import { WORK, attribution } from '@/content/work';
+import { MaskText, Reveal, RuleDraw, useIsWide, useReducedMotion } from '../motion';
 
 /* --------------------------------------------------------------------------
    StackCard — a spacer sets the scroll budget while the card inside stays
@@ -72,9 +13,8 @@ const PROJECTS = [
    and desaturates toward the canvas, so the stack reads as physical depth
    rather than as cards simply covering each other.
    -------------------------------------------------------------------------- */
-function StackCard({ project, index, total, stacked, onOpenConsultation }) {
+function StackCard({ project, index, stacked }) {
   const wrapRef = useRef(null);
-  const Icon = project.icon;
 
   const { scrollYProgress } = useScroll({
     target: wrapRef,
@@ -89,15 +29,12 @@ function StackCard({ project, index, total, stacked, onOpenConsultation }) {
         {/* Left: the narrative */}
         <div className="p-9 md:p-12 lg:col-span-7">
           <div className="flex items-center gap-4">
-            <span className="font-mono text-[11px] text-ink-faint">
-              {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
-            </span>
             <span className="h-px w-8 bg-copper" />
-            <span className="eyebrow">{project.category}</span>
+            <span className="text-sm font-semibold text-ink-muted">{attribution(project)}</span>
           </div>
 
           <h3 className="mt-8 font-display text-[clamp(1.9rem,3.4vw,3rem)] leading-[1.05] tracking-display text-ink">
-            {project.title}
+            {project.project}
           </h3>
 
           <dl className="mt-9 space-y-6 border-t border-rule pt-8">
@@ -106,7 +43,7 @@ function StackCard({ project, index, total, stacked, onOpenConsultation }) {
                 Challenge
               </dt>
               <dd className="measure-body mt-2 text-sm leading-relaxed text-ink-muted">
-                {project.problem}
+                {project.challenge}
               </dd>
             </div>
             <div>
@@ -114,13 +51,13 @@ function StackCard({ project, index, total, stacked, onOpenConsultation }) {
                 Solution
               </dt>
               <dd className="measure-body mt-2 text-sm leading-relaxed text-ink-muted">
-                {project.solution}
+                {project.built}
               </dd>
             </div>
           </dl>
 
           <ul className="mt-9 flex flex-wrap gap-1.5">
-            {project.tech.map((t) => (
+            {project.tags.map((t) => (
               <li
                 key={t}
                 className="rounded-chip border border-rule-soft bg-canvas px-2.5 py-1.5 font-mono text-[11px] text-ink-soft"
@@ -134,24 +71,22 @@ function StackCard({ project, index, total, stacked, onOpenConsultation }) {
         {/* Right: the outcome, on the inverse ground */}
         <div className="flex flex-col justify-between bg-espresso p-9 text-paper md:p-12 lg:col-span-5">
           <div>
-            <Icon className="h-7 w-7 text-paper/45" />
-            <p className="mt-9 font-mono text-[11px] uppercase tracking-[0.14em] text-paper/45">
+            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-paper/45">
               Outcome
             </p>
-            <p className="mt-4 font-display text-[clamp(1.5rem,2.3vw,2.1rem)] leading-[1.15] tracking-display text-paper">
-              {project.result}
+            <p className="mt-4 font-display text-[clamp(1.4rem,1.9vw,1.8rem)] leading-[1.25] tracking-display text-paper">
+              {project.outcome}
             </p>
           </div>
 
           <div className="mt-12">
-            <p className="font-mono text-[11px] text-paper/45">{project.stat}</p>
-            <button
-              onClick={onOpenConsultation}
-              className="group mt-6 inline-flex items-center gap-2.5 border-b border-paper/25 pb-1.5 text-sm font-semibold text-paper transition-colors duration-500 ease-expo hover:border-copper hover:text-copper"
+            <Link
+              href={`/work/${project.slug}`}
+              className="group inline-flex items-center gap-2.5 border-b border-paper/25 pb-1.5 text-sm font-semibold text-paper transition-colors duration-500 ease-expo hover:border-copper-lift hover:text-copper-lift"
             >
-              <span>Request a similar build</span>
+              <span>Read the case study</span>
               <FiArrowUpRight className="h-4 w-4 transition-transform duration-500 ease-expo group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </button>
+            </Link>
           </div>
         </div>
       </div>
@@ -190,7 +125,7 @@ function StackCard({ project, index, total, stacked, onOpenConsultation }) {
    FEATURED WORK — stacking case studies.
    ========================================================================== */
 
-export default function FeaturedWork({ onOpenConsultation }) {
+export default function FeaturedWork() {
   const reduced = useReducedMotion();
   const isWide = useIsWide();
   const stacked = isWide && !reduced;
@@ -210,9 +145,9 @@ export default function FeaturedWork({ onOpenConsultation }) {
             <MaskText
               as="h2"
               lines={[
-                <>Proven solutions,</>,
+                <>Work our clients</>,
                 <>
-                  <em className="italic text-copper">real</em> measured impact.
+                  <em className="italic text-copper">rely on.</em>
                 </>,
               ]}
               className="font-display text-[clamp(2.4rem,5vw,4.5rem)] font-normal leading-[1] tracking-display text-ink"
@@ -220,21 +155,19 @@ export default function FeaturedWork({ onOpenConsultation }) {
           </div>
           <Reveal delay={0.12}>
             <p className="max-w-sm text-sm leading-relaxed text-ink-muted md:text-base">
-              How custom engineering changed operational efficiency across six very different
-              industries.
+              Four projects for clients in Australia, Germany and India, described in their own
+              terms.
             </p>
           </Reveal>
         </div>
 
-        <div className={stacked ? 'mt-16' : 'mt-16'}>
-          {PROJECTS.map((project, i) => (
+        <div className="mt-16">
+          {WORK.map((project, i) => (
             <StackCard
-              key={project.title}
+              key={`${project.slug}-${stacked}`}
               project={project}
               index={i}
-              total={PROJECTS.length}
               stacked={stacked}
-              onOpenConsultation={onOpenConsultation}
             />
           ))}
         </div>

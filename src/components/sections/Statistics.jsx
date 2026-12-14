@@ -1,4 +1,6 @@
-import React, { useRef } from 'react';
+'use client';
+
+import { useRef } from 'react';
 import { useInView } from 'framer-motion';
 import Counter from '../ui/Counter';
 import { Reveal } from '../motion';

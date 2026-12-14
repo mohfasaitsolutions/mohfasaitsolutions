@@ -1,34 +1,23 @@
-import React, { useState } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+'use client';
+
+import { useState } from 'react';
+import { motion } from 'framer-motion';
 import { FiArrowRight, FiCheck, FiMail, FiPhone, FiMapPin, FiLoader } from 'react-icons/fi';
-import { FaLinkedinIn, FaTwitter, FaGithub, FaInstagram } from 'react-icons/fa6';
+import { FaLinkedinIn, FaInstagram } from 'react-icons/fa6';
+import Link from 'next/link';
+import { NAV_LINKS, SITE } from '@/lib/site';
+import { sendToWeb3Forms } from '@/lib/lead';
+import { SERVICES } from '@/content/services';
+import { LOCATIONS } from '@/content/locations';
 import LogoMohfasa from '../ui/LogoMohfasa';
-import { EASE_EXPO } from '../motion';
-
-const WEB3FORMS_KEY = '1a5378c0-90aa-4111-adff-00a47e24eeb9';
-
-const NAV = ['Home', 'Services', 'Solutions', 'Portfolio', 'About', 'Contact'];
-
-const SERVICES = [
-  'Custom Business Software',
-  'AI & Business Automation',
-  'Web Applications',
-  'E-Commerce Solutions',
-  'Mobile App Engineering',
-  'Cloud & DevOps',
-];
+import { EASE_EXPO, useReducedMotion } from '../motion';
 
 const SOCIALS = [
-  { icon: FaLinkedinIn, href: '#', label: 'LinkedIn' },
-  { icon: FaTwitter, href: '#', label: 'Twitter' },
-  { icon: FaGithub, href: '#', label: 'GitHub' },
-  {
-    icon: FaInstagram,
-    href: 'https://www.instagram.com/mohfasaitsolutions/',
-    label: 'Instagram',
-    external: true,
-  },
+  { icon: FaLinkedinIn, href: SITE.linkedin, label: 'LinkedIn' },
+  { icon: FaInstagram, href: SITE.instagram, label: 'Instagram' },
 ];
+
+const LINK = 'text-paper/65 transition-colors duration-400 hover:text-paper';
 
 /* ==========================================================================
    FOOTER — continues the espresso ground the CTA opened, so the page closes
@@ -50,25 +39,14 @@ export default function Footer() {
     setStatus('sending');
 
     try {
-      const response = await fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          access_key: WEB3FORMS_KEY,
-          subject: `New newsletter subscription — ${email}`,
-          from_name: 'Mohfasa IT Solutions Website',
-          email,
-          message: `User subscribed to Tech Insights newsletter with email: ${email}`,
-        }),
+      await sendToWeb3Forms({
+        subject: `New newsletter subscription: ${email}`,
+        email,
+        message: `User subscribed to Tech Insights newsletter with email: ${email}`,
       });
-      const data = await response.json();
-      if (response.ok && data.success) {
-        setStatus('done');
-        setEmail('');
-        setTimeout(() => setStatus('idle'), 4500);
-      } else {
-        setStatus('error');
-      }
+      setStatus('done');
+      setEmail('');
+      setTimeout(() => setStatus('idle'), 4500);
     } catch (err) {
       console.error('Newsletter error:', err);
       setStatus('error');
@@ -78,19 +56,17 @@ export default function Footer() {
   return (
     <footer
       role="contentinfo"
-      itemScope
-      itemType="https://schema.org/Organization"
       className="relative overflow-hidden bg-espresso pt-24 text-paper/60"
     >
       <div className="mx-auto max-w-[88rem] px-6 md:px-12">
         <div className="grid grid-cols-1 gap-x-12 gap-y-14 md:grid-cols-2 lg:grid-cols-12">
           {/* Brand */}
           <div className="space-y-6 lg:col-span-4">
-            <a href="#home" aria-label="Mohfasa IT Solutions, home">
+            <Link href="/" aria-label="Mohfasa IT Solutions, home" className="inline-block">
               <LogoMohfasa tone="light" />
-            </a>
+            </Link>
 
-            <p className="max-w-sm text-sm leading-relaxed text-paper/55" itemProp="description">
+            <p className="max-w-sm text-sm leading-relaxed text-paper/55">
               Mohfasa IT Solutions is a custom software development company helping businesses in
               India, Dubai and the USA digitise, automate and scale with high-performance
               software.
@@ -101,13 +77,13 @@ export default function Footer() {
             </p>
 
             <div className="flex items-center gap-2 pt-1">
-              {SOCIALS.map(({ icon: Icon, href, label, external }) => (
+              {SOCIALS.map(({ icon: Icon, href, label }) => (
                 <a
                   key={label}
                   href={href}
                   aria-label={label}
-                  target={external ? '_blank' : undefined}
-                  rel={external ? 'noopener noreferrer' : undefined}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="rounded-full border border-paper/15 p-3 text-paper/70 transition-colors duration-500 ease-expo hover:border-copper hover:text-copper"
                 >
                   <Icon className="h-4 w-4" />
@@ -118,16 +94,23 @@ export default function Footer() {
 
           {/* Navigation */}
           <nav className="lg:col-span-2" aria-label="Footer navigation">
-            <h2 className="eyebrow text-paper/40">Navigation</h2>
-            <ul className="mt-6 space-y-3 text-sm">
-              {NAV.map((item) => (
-                <li key={item}>
-                  <a
-                    href={`#${item.toLowerCase()}`}
-                    className="text-paper/60 transition-colors duration-400 hover:text-paper"
-                  >
-                    {item}
-                  </a>
+            <h2 className="text-sm font-semibold text-paper">Company</h2>
+            <ul className="mt-5 space-y-3 text-sm">
+              {NAV_LINKS.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className={LINK}>
+                    {item.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <h2 className="mt-9 text-sm font-semibold text-paper">Locations</h2>
+            <ul className="mt-5 space-y-3 text-sm">
+              {LOCATIONS.map((item) => (
+                <li key={item.slug}>
+                  <Link href={`/locations/${item.slug}`} className={LINK}>
+                    {item.name}
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -135,16 +118,13 @@ export default function Footer() {
 
           {/* Services */}
           <div className="lg:col-span-3">
-            <h2 className="eyebrow text-paper/40">Services</h2>
-            <ul className="mt-6 space-y-3 text-sm">
+            <h2 className="text-sm font-semibold text-paper">Services</h2>
+            <ul className="mt-5 space-y-3 text-sm">
               {SERVICES.map((item) => (
-                <li key={item}>
-                  <a
-                    href="#services"
-                    className="text-paper/60 transition-colors duration-400 hover:text-paper"
-                  >
-                    {item}
-                  </a>
+                <li key={item.slug}>
+                  <Link href={`/services/${item.slug}`} className={LINK}>
+                    {item.name}
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -152,7 +132,7 @@ export default function Footer() {
 
           {/* Newsletter + contact */}
           <div className="lg:col-span-3">
-            <h2 className="eyebrow text-paper/40">Tech insights</h2>
+            <h2 className="text-sm font-semibold text-paper">Tech insights</h2>
             <p className="mt-6 text-sm leading-relaxed text-paper/55">
               Monthly briefings on AI automation and digital growth strategy.
             </p>
@@ -201,7 +181,7 @@ export default function Footer() {
               <a
                 href="mailto:mohfasaitsolutions@gmail.com"
                 className="flex items-center gap-3 text-paper/60 transition-colors duration-400 hover:text-paper"
-                itemProp="email"
+               
               >
                 <FiMail className="h-4 w-4 flex-shrink-0 text-copper" />
                 mohfasaitsolutions@gmail.com
@@ -209,12 +189,12 @@ export default function Footer() {
               <a
                 href="tel:+919340401205"
                 className="flex items-center gap-3 text-paper/60 transition-colors duration-400 hover:text-paper"
-                itemProp="telephone"
+               
               >
                 <FiPhone className="h-4 w-4 flex-shrink-0 text-copper" />
                 +91 93404 01205
               </a>
-              <span className="flex items-center gap-3 text-paper/60" itemProp="address">
+              <span className="flex items-center gap-3 text-paper/60">
                 <FiMapPin className="h-4 w-4 flex-shrink-0 text-copper" />
                 Bhopal, Madhya Pradesh, India
               </span>
@@ -223,21 +203,15 @@ export default function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-20 flex flex-col items-start justify-between gap-4 border-t border-paper/15 pt-8 text-xs text-paper/45 md:flex-row md:items-center">
-          <p itemProp="copyrightNotice">
+        <div className="mt-20 flex flex-col items-start justify-between gap-4 border-t border-paper/15 pt-8 text-xs text-paper/65 md:flex-row md:items-center">
+          <p>
             &copy; {new Date().getFullYear()} Mohfasa IT Solutions. Custom software development
             company in India.
           </p>
           <div className="flex items-center gap-7">
-            <a href="/privacy-policy" className="transition-colors duration-400 hover:text-paper">
+            <Link href="/privacy-policy" className="transition-colors duration-400 hover:text-paper">
               Privacy Policy
-            </a>
-            <a href="/terms-of-service" className="transition-colors duration-400 hover:text-paper">
-              Terms of Service
-            </a>
-            <a href="/sitemap.xml" className="transition-colors duration-400 hover:text-paper">
-              Sitemap
-            </a>
+            </Link>
           </div>
         </div>
       </div>

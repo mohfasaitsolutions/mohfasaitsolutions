@@ -1,4 +1,6 @@
-import React, { useRef } from 'react';
+'use client';
+
+import { useRef } from 'react';
 import { FiTarget, FiZap } from 'react-icons/fi';
 import { MaskText, Reveal, Stagger, StaggerItem, RuleDraw, useCycle } from '../motion';
 

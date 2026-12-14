@@ -1,4 +1,5 @@
-import React from 'react';
+'use client';
+
 import { motion, useScroll, useSpring } from 'framer-motion';
 
 /* A single copper hairline across the top edge. Driven by a spring rather

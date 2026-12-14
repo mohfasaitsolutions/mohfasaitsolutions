@@ -1,21 +1,14 @@
-import React, { useRef } from 'react';
-import {
-  motion,
-  useScroll,
-  useVelocity,
-  useSpring,
-  useTransform,
-  useMotionValue,
-  useAnimationFrame,
-  useReducedMotion,
-} from 'framer-motion';
+'use client';
+
+import { Fragment, useRef } from 'react';
+import { motion, useScroll, useVelocity, useSpring, useTransform, useMotionValue, useAnimationFrame } from 'framer-motion';
 import {
   SiReact, SiNextdotjs, SiNodedotjs, SiNestjs, SiLaravel, SiPython, SiFastapi,
   SiDocker, SiPostgresql, SiMongodb, SiRedis, SiTypescript, SiTailwindcss,
 } from 'react-icons/si';
 import { FaAws } from 'react-icons/fa';
 import { FiCpu, FiTerminal } from 'react-icons/fi';
-import { useCycle } from '../motion';
+import { useCycle, useReducedMotion } from '../motion';
 
 const STACK = [
   { name: 'React', icon: SiReact },
@@ -76,7 +69,7 @@ function VelocityRow({ items, baseVelocity = 2.2, renderItem }) {
     <div className="edge-fade overflow-hidden">
       <motion.div className="flex w-max whitespace-nowrap" style={{ x }}>
         {[...items, ...items, ...items, ...items].map((item, i) => (
-          <React.Fragment key={`${item.name}-${i}`}>{renderItem(item)}</React.Fragment>
+          <Fragment key={`${item.name}-${i}`}>{renderItem(item)}</Fragment>
         ))}
       </motion.div>
     </div>

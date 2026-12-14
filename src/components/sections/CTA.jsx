@@ -1,8 +1,13 @@
-import React, { useRef } from 'react';
-import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
-import { FiArrowRight, FiMessageSquare } from 'react-icons/fi';
+'use client';
+
+import { useRef } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
+import { FiArrowRight } from 'react-icons/fi';
+import { FaWhatsapp } from 'react-icons/fa6';
 import MagneticButton from '../ui/MagneticButton';
-import { MaskText, Reveal } from '../motion';
+import { MaskText, Reveal, useReducedMotion } from '../motion';
+import { SITE } from '@/lib/site';
+import { useConsultation } from '../layout/Consultation';
 
 const ASSURANCES = [
   'Zero-obligation strategy call',
@@ -20,7 +25,8 @@ const ASSURANCES = [
    inversion feel like it arrives rather than appears.
    ========================================================================== */
 
-export default function CTA({ onOpenConsultation }) {
+export default function CTA() {
+  const onOpenConsultation = useConsultation();
   const ref = useRef(null);
   const reduced = useReducedMotion();
 
@@ -33,7 +39,6 @@ export default function CTA({ onOpenConsultation }) {
 
   return (
     <section
-      id="contact"
       ref={ref}
       aria-label="Contact Mohfasa IT Solutions for a free consultation"
       className="relative overflow-hidden bg-canvas py-chapter-sm md:py-chapter"
@@ -86,13 +91,15 @@ export default function CTA({ onOpenConsultation }) {
                   <FiArrowRight className="h-4 w-4" />
                 </MagneticButton>
 
-                <button
-                  onClick={onOpenConsultation}
+                <a
+                  href={SITE.whatsapp}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-2.5 rounded-control border border-paper/20 px-7 py-4 text-sm font-semibold text-paper transition-colors duration-500 ease-expo hover:border-paper/50"
                 >
-                  <FiMessageSquare className="h-4 w-4" />
-                  <span>Let us talk</span>
-                </button>
+                  <FaWhatsapp className="h-4 w-4" />
+                  <span>Message on WhatsApp</span>
+                </a>
               </div>
             </Reveal>
 

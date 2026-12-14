@@ -1,5 +1,8 @@
-import React, { useRef } from 'react';
-import { motion, useMotionValue, useSpring, useReducedMotion } from 'framer-motion';
+'use client';
+
+import { useRef } from 'react';
+import { motion, useMotionValue, useSpring } from 'framer-motion';
+import { useReducedMotion } from '../motion';
 
 /* ==========================================================================
    MagneticButton — the cursor pulls the button, and the label trails it.

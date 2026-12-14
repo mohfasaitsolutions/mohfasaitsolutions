@@ -1,26 +1,18 @@
-import React, { useRef } from 'react';
-import {
-  motion,
-  useAnimationFrame,
-  useMotionValue,
-  useReducedMotion,
-  useScroll,
-  useSpring,
-  useTransform,
-} from 'framer-motion';
-import { EASE_EXPO } from '../motion';
+'use client';
+
+import { useEffect, useRef } from 'react';
+import { motion, useAnimationFrame, useMotionValue, useScroll, useSpring, useTransform } from 'framer-motion';
+import { EASE_EXPO, useReducedMotion } from '../motion';
+import { MARK, MARK_VIEWBOX } from './mark';
 
 /* ==========================================================================
    BRAND STACK — the Mohfasa mark as a stack of 3D plates.
 
    Pure inline SVG and CSS 3D: no image request, nothing to wait for. The
-   plates lift apart once the preloader clears, breathe and sway while idle,
+   plates lift apart as the page opens, breathe and sway while idle,
    lean towards the pointer, and close back into a single mark as the hero
    scrolls away.
    ========================================================================== */
-
-const MARK =
-  'M652 606Q646 597 654 589L672 572Q683 564 692 574L955 946Q966 960 977 946L1240 574Q1248 564 1260 570L1284 589Q1293 597 1287 607L1186 748C1170 784 1190 826 1229 835L1236 833L1379 760Q1392 755 1397 768L1426 864Q1428 874 1420 880L1236 986C1180 1019 1146 1078 1146 1143L1146 1352Q1146 1364 1134 1364L1080 1364Q1069 1364 1067 1354L999 1045C992 1008 940 1008 933 1045L865 1354Q863 1364 852 1364L797 1364Q785 1364 785 1352L785 1143C785 1078 750 1019 695 986L512 880Q503 874 506 864L542 768Q547 755 561 760L695 833L704 835C741 826 761 784 747 750Z';
 
 // Bottom to top.
 const PLATES = [
@@ -39,7 +31,7 @@ function Plate({ plate, index, spread }) {
 
   return (
     <motion.svg
-      viewBox="480 540 972 850"
+      viewBox={MARK_VIEWBOX}
       className="absolute inset-0 h-full w-full overflow-visible"
       style={{ z }}
     >
@@ -54,12 +46,14 @@ function Plate({ plate, index, spread }) {
   );
 }
 
-export default function BrandStack({ ready = true, className = '' }) {
+export default function BrandStack({ className = '' }) {
   const ref = useRef(null);
   const reduced = useReducedMotion();
 
   const { scrollYProgress } = useScroll({ target: ref, offset: ['center center', 'end start'] });
-  const spreadTarget = useTransform(scrollYProgress, [0, 1], [ready ? 62 : 4, 4]);
+  const opened = useMotionValue(0);
+  useEffect(() => opened.set(1), [opened]);
+  const spreadTarget = useTransform(() => 4 + opened.get() * 58 * (1 - scrollYProgress.get()));
   const spreadSpring = useSpring(spreadTarget, SPRING);
   const breath = useMotionValue(1);
   const spreadLive = useTransform(() => spreadSpring.get() * breath.get());
@@ -96,9 +90,6 @@ export default function BrandStack({ ready = true, className = '' }) {
       aria-hidden="true"
       className={`relative flex items-center justify-center ${className}`}
       style={{ perspective: 1500 }}
-      initial={reduced ? false : { opacity: 0 }}
-      animate={{ opacity: ready || reduced ? 1 : 0 }}
-      transition={{ duration: 1, delay: 0.25, ease: EASE_EXPO }}
       onPointerMove={onPointerMove}
       onPointerLeave={onPointerLeave}
     >

@@ -1,4 +1,6 @@
-import React, { useRef } from 'react';
+'use client';
+
+import { useRef } from 'react';
 import { FiTrendingUp, FiMaximize2, FiCpu, FiHeadphones, FiEye, FiCheckSquare } from 'react-icons/fi';
 import SpotlightCard from '../ui/SpotlightCard';
 import { MaskText, Reveal, Stagger, StaggerItem, RuleDraw, useCycle } from '../motion';

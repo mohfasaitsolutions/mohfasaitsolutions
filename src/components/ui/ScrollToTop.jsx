@@ -1,7 +1,9 @@
-import React, { useEffect, useState, useRef } from 'react';
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+'use client';
+
+import { useEffect, useState, useRef } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { FiArrowUp } from 'react-icons/fi';
-import { EASE_EXPO } from '../motion';
+import { EASE_EXPO, useReducedMotion } from '../motion';
 
 export default function ScrollToTop() {
   const [visible, setVisible] = useState(false);
@@ -21,6 +23,7 @@ export default function ScrollToTop() {
     return () => {
       window.removeEventListener('scroll', onScroll);
       if (frame.current) cancelAnimationFrame(frame.current);
+      frame.current = 0;
     };
   }, []);
 
@@ -32,7 +35,7 @@ export default function ScrollToTop() {
             window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' })
           }
           aria-label="Scroll back to top"
-          className="group fixed bottom-7 right-7 z-50 rounded-full border border-rule bg-paper/85 p-4 text-ink shadow-lift backdrop-blur-md transition-colors duration-500 ease-expo hover:border-copper hover:text-copper"
+          className="group fixed bottom-[5.75rem] right-5 z-50 md:right-7 rounded-full border border-rule bg-paper/85 p-4 text-ink shadow-lift backdrop-blur-md transition-colors duration-500 ease-expo hover:border-copper hover:text-copper"
           initial={{ opacity: 0, y: 16, scale: 0.9 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 16, scale: 0.9 }}

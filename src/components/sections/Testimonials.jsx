@@ -1,68 +1,13 @@
-import React, { useRef, useState } from 'react';
-import {
-  motion,
-  useAnimationFrame,
-  useInView,
-  useMotionValue,
-  useReducedMotion,
-} from 'framer-motion';
+'use client';
+
+import { useRef, useState } from 'react';
+import { motion, useAnimationFrame, useInView, useMotionValue } from 'framer-motion';
+import Link from 'next/link';
+import { WORK, attribution } from '@/content/work';
 import { FiArrowLeft, FiArrowRight, FiPause, FiPlay } from 'react-icons/fi';
-import { MaskText, RuleDraw, EASE_EXPO } from '../motion';
+import { MaskText, RuleDraw, EASE_EXPO, useReducedMotion } from '../motion';
 
-/* `lead` + `body` together are the client's full statement, word for word.
-   The split only decides which part is set as display type. */
-const TESTIMONIALS = [
-  {
-    id: 'money-box',
-    project: 'Cashback Platform',
-    client: 'Money Box',
-    location: 'Australia',
-    lead: 'Mohfasa transformed the way we deliver value to our customers.',
-    body: 'They integrated over 12 affiliate platforms into our cashback ecosystem, bringing multiple services and cashback opportunities together in one seamless platform. Their technical expertise and understanding of our business helped us create a true one-stop destination for cashback users across different industries. Their contribution played an important role in strengthening our platform and positioning Money Box as a leading cashback destination in Australia.',
-    tags: [],
-  },
-  {
-    id: 'voice-trading',
-    project: 'AI-Powered Voice Trading Agent',
-    client: 'Confidential client',
-    location: 'Germany',
-    lead: 'Mohfasa took on a complex challenge and turned our vision into an AI-powered trading solution.',
-    body: 'They developed an intelligent voice agent designed to research cryptocurrency and stock markets, analyze market opportunities, and execute buy and sell decisions based on its research, specifically within the Solana blockchain ecosystem. The system also provided daily profit and loss insights, giving us a clearer picture of trading performance. Their ability to tackle such a technically demanding project and bring it to life exceeded our expectations.',
-    tags: ['AI Agents', 'Voice AI', 'Solana Blockchain', 'Automated Trading'],
-  },
-  {
-    id: 'hotel-booking',
-    project: 'Pan-India Hotel Booking Platform',
-    client: 'Confidential client',
-    location: 'India',
-    lead: 'Mohfasa helped us turn our vision of an online hotel booking platform into a revenue-generating business.',
-    body: "They developed our end-to-end hotel booking website and integrated TBO's hotel API, giving our platform access to a vast inventory of hotels across India. The integration made hotel discovery and booking seamless, delivering an experience comparable to established players in the travel industry. What truly made the difference was their ability to connect complex hotel data and booking systems into one unified platform. The platform went live and started generating revenue for our business.",
-    tags: [
-      'End-to-end Website Development',
-      'TBO API Integration',
-      'Hotel Inventory Aggregation',
-      'Booking System',
-    ],
-  },
-  {
-    id: 'fashion-commerce',
-    project: 'Fashion & Clothing E-commerce Platform',
-    client: 'Confidential client',
-    lead: 'Mohfasa helped us establish a strong online presence by building a complete e-commerce platform tailored to our clothing brand.',
-    body: 'From creating an attractive, brand-aligned website to developing a comprehensive admin panel, they made managing our online store incredibly simple. We can effortlessly upload products, update content, manage our website, and keep our online store running smoothly. The platform gave us the digital foundation to reach more customers, attract online traffic, and generate revenue through online sales. Their understanding of both design and functionality made the entire experience seamless.',
-    tags: [
-      'E-commerce Development',
-      'UI/UX Design',
-      'Custom Admin Panel',
-      'Product & Content Management',
-      'Online Sales Enablement',
-    ],
-  },
-];
-
-const attribution = (t) => [t.client, t.location].filter(Boolean).join(', ');
-
-const COUNT = TESTIMONIALS.length;
+const COUNT = WORK.length;
 const SLIDE_MS = 9000;
 const mod = (n) => ((n % COUNT) + COUNT) % COUNT;
 
@@ -150,7 +95,7 @@ export default function Testimonials() {
           onPointerLeave={() => setHovered(false)}
         >
           {[-2, -1, 0, 1, 2].map((offset) => {
-            const t = TESTIMONIALS[mod(page + offset)];
+            const t = WORK[mod(page + offset)];
             const current = offset === 0;
             const peek = Math.abs(offset) === 1;
             return (
@@ -198,6 +143,14 @@ export default function Testimonials() {
                   >
                     {attribution(t)}
                   </span>
+                  {current && (
+                    <Link
+                      href={`/work/${t.slug}`}
+                      className="mt-4 inline-block border-b border-paper/30 pb-1 text-sm font-semibold transition-colors duration-500 hover:border-copper-lift hover:text-copper-lift"
+                    >
+                      Read the case study
+                    </Link>
+                  )}
                   {t.tags.length > 0 && (
                     <ul className="mt-5 hidden flex-wrap gap-1.5 md:flex">
                       {t.tags.map((tag) => (
@@ -220,9 +173,9 @@ export default function Testimonials() {
 
         <div className="mx-auto mt-9 flex w-[86vw] items-center justify-between gap-6 md:w-[min(60rem,76vw)]">
           <div className="flex items-center">
-            {TESTIMONIALS.map((t, i) => (
+            {WORK.map((t, i) => (
               <button
-                key={t.id}
+                key={t.slug}
                 type="button"
                 aria-label={`Show testimonial: ${t.project}`}
                 aria-current={i === active ? 'true' : undefined}

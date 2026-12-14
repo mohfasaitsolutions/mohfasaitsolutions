@@ -1,10 +1,11 @@
-import React, { useRef, useState, useEffect } from 'react';
+'use client';
+
+import { useRef, useState, useEffect, useCallback, useSyncExternalStore } from 'react';
 import {
   motion,
   useScroll,
   useTransform,
   useSpring,
-  useReducedMotion,
   useInView,
 } from 'framer-motion';
 
@@ -14,6 +15,25 @@ import {
    viewer has prefers-reduced-motion set. Nothing is animation-gated: content
    is never hidden behind a transform that may not run.
    ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Media queries, read without breaking hydration. The server cannot know the
+   viewport or the motion preference, so it and the first client render both
+   use `false`, and React re-renders straight after with the real value.
+   -------------------------------------------------------------------------- */
+function useMediaQuery(query) {
+  const subscribe = useCallback(
+    (onChange) => {
+      const mq = window.matchMedia(query);
+      mq.addEventListener('change', onChange);
+      return () => mq.removeEventListener('change', onChange);
+    },
+    [query]
+  );
+  return useSyncExternalStore(subscribe, () => window.matchMedia(query).matches, () => false);
+}
+
+export const useReducedMotion = () => useMediaQuery('(prefers-reduced-motion: reduce)');
 
 export const EASE_EXPO = [0.16, 1, 0.3, 1];
 export const EASE_EDITORIAL = [0.22, 1, 0.36, 1];
@@ -32,19 +52,13 @@ export function MaskText({
   stagger = 0.09,
   duration = 1.05,
   once = true,
-  active,
 }) {
   const reduced = useReducedMotion();
   const items = Array.isArray(lines) ? lines : [lines];
-  // When `active` is supplied the reveal is gated on an external signal
-  // (the preloader lifting) rather than on entering the viewport.
-  const gated = active !== undefined;
-
   // Observe the heading, never the lines: a line starts fully outside its
   // overflow-hidden clip, so an observer on it would never report it visible.
   const ref = useRef(null);
-  const inView = useInView(ref, { once, margin: '-12% 0px -12% 0px' });
-  const shown = gated ? active : inView;
+  const shown = useInView(ref, { once, margin: '-12% 0px -12% 0px' });
 
   if (reduced) {
     return (
@@ -213,21 +227,7 @@ export function RuleDraw({ className = '', delay = 0 }) {
    Narrow viewports fall back to stacked layouts rather than fighting the
    browser for the touch scroll axis.
    -------------------------------------------------------------------------- */
-export function useIsWide(query = '(min-width: 1024px)') {
-  const [matches, setMatches] = useState(() =>
-    typeof window !== 'undefined' ? window.matchMedia(query).matches : true
-  );
-
-  useEffect(() => {
-    const mq = window.matchMedia(query);
-    const onChange = (e) => setMatches(e.matches);
-    mq.addEventListener('change', onChange);
-    setMatches(mq.matches);
-    return () => mq.removeEventListener('change', onChange);
-  }, [query]);
-
-  return matches;
-}
+export const useIsWide = () => useMediaQuery('(min-width: 1024px)');
 
 /* --------------------------------------------------------------------------
    useCycle — steps through `count` items while `ref` is on screen, so a list

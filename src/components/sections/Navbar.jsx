@@ -1,17 +1,16 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
-import { FiMenu, FiX, FiArrowUpRight } from 'react-icons/fi';
-import LogoMohfasa from '../ui/LogoMohfasa';
-import { EASE_EXPO } from '../motion';
+'use client';
 
-const NAV_LINKS = [
-  { name: 'Home', href: '#home' },
-  { name: 'Services', href: '#services' },
-  { name: 'Solutions', href: '#solutions' },
-  { name: 'Portfolio', href: '#portfolio' },
-  { name: 'About', href: '#about' },
-  { name: 'Contact', href: '#contact' },
-];
+import { useState, useEffect, useRef } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { FiMenu, FiX, FiArrowUpRight } from 'react-icons/fi';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { NAV_LINKS } from '@/lib/site';
+import LogoMohfasa from '../ui/LogoMohfasa';
+import { useConsultation } from '../layout/Consultation';
+import { EASE_EXPO, useReducedMotion } from '../motion';
+
+const MotionLink = motion.create(Link);
 
 /* ==========================================================================
    NAVBAR — a floating panel, not a bar glued to the viewport edge.
@@ -22,31 +21,21 @@ const NAV_LINKS = [
    slides between links rather than cutting.
    ========================================================================== */
 
-export default function Navbar({ onOpenConsultation }) {
+export default function Navbar() {
+  const onOpenConsultation = useConsultation();
+  const pathname = usePathname();
   const [condensed, setCondensed] = useState(false);
-  const [activeSection, setActiveSection] = useState('home');
   const [mobileOpen, setMobileOpen] = useState(false);
   const reduced = useReducedMotion();
   const frame = useRef(0);
 
   useEffect(() => {
-    // Scroll work is coalesced into one rAF tick; the previous build ran the
-    // full section-offset sweep on every raw scroll event.
+    // Scroll work is coalesced into one rAF tick.
     const onScroll = () => {
       if (frame.current) return;
       frame.current = requestAnimationFrame(() => {
         frame.current = 0;
         setCondensed(window.scrollY > 40);
-
-        const probe = window.scrollY + window.innerHeight * 0.35;
-        for (const link of NAV_LINKS) {
-          const el = document.getElementById(link.href.slice(1));
-          if (!el) continue;
-          if (probe >= el.offsetTop && probe < el.offsetTop + el.offsetHeight) {
-            setActiveSection(link.href.slice(1));
-            break;
-          }
-        }
       });
     };
 
@@ -104,16 +93,16 @@ export default function Navbar({ onOpenConsultation }) {
             backdropFilter: 'blur(14px)',
           }}
         >
-          <a href="#home" aria-label="Mohfasa IT Solutions, home">
+          <Link href="/" aria-label="Mohfasa IT Solutions, home">
             <LogoMohfasa />
-          </a>
+          </Link>
 
           {/* Desktop links */}
           <nav aria-label="Main navigation" className="hidden items-center gap-1 lg:flex">
             {NAV_LINKS.map((link) => {
-              const isActive = activeSection === link.href.slice(1);
+              const isActive = pathname.startsWith(link.href);
               return (
-                <a
+                <Link
                   key={link.name}
                   href={link.href}
                   aria-current={isActive ? 'page' : undefined}
@@ -133,7 +122,7 @@ export default function Navbar({ onOpenConsultation }) {
                     />
                   )}
                   <span className="relative">{link.name}</span>
-                </a>
+                </Link>
               );
             })}
           </nav>
@@ -171,7 +160,7 @@ export default function Navbar({ onOpenConsultation }) {
           >
             <nav className="flex flex-col">
               {NAV_LINKS.map((link, i) => (
-                <motion.a
+                <MotionLink
                   key={link.name}
                   href={link.href}
                   onClick={() => setMobileOpen(false)}
@@ -181,7 +170,7 @@ export default function Navbar({ onOpenConsultation }) {
                   transition={{ duration: 0.6, delay: 0.06 * i, ease: EASE_EXPO }}
                 >
                   {link.name}
-                </motion.a>
+                </MotionLink>
               ))}
             </nav>
 

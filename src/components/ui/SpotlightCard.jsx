@@ -1,4 +1,6 @@
-import React, { useRef, useState } from 'react';
+'use client';
+
+import { useRef, useState } from 'react';
 
 /* ==========================================================================
    SpotlightCard — a warm cursor-tracked highlight.
