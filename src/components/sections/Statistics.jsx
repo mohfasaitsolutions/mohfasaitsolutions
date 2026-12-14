@@ -1,5 +1,6 @@
-import React, { useRef, useState, useEffect } from 'react';
-import { useInView, useReducedMotion } from 'framer-motion';
+import React, { useRef } from 'react';
+import { useInView } from 'framer-motion';
+import Counter from '../ui/Counter';
 import { Reveal } from '../motion';
 
 const STATS = [
@@ -8,45 +9,6 @@ const STATS = [
   { display: '24/7', label: 'Support & monitoring', desc: 'Real-time proactive uptime surveillance' },
   { target: 99.9, suffix: '%', decimals: 1, label: 'Reliable solutions', desc: 'SLA uptime for cloud systems' },
 ];
-
-/* --------------------------------------------------------------------------
-   Counter — counts on an expo-out curve rather than linearly, so the number
-   arrives the way the rest of the page moves. Under reduced motion it simply
-   renders its final value.
-   -------------------------------------------------------------------------- */
-function Counter({ target, suffix = '', decimals = 0, run }) {
-  const reduced = useReducedMotion();
-  const [value, setValue] = useState(reduced ? target : 0);
-
-  useEffect(() => {
-    if (!run || reduced) {
-      if (reduced) setValue(target);
-      return;
-    }
-
-    let frame = 0;
-    let start = null;
-    const duration = 1800;
-    const easeOutExpo = (t) => (t === 1 ? 1 : 1 - Math.pow(2, -10 * t));
-
-    const tick = (now) => {
-      if (start === null) start = now;
-      const t = Math.min((now - start) / duration, 1);
-      setValue(easeOutExpo(t) * target);
-      if (t < 1) frame = requestAnimationFrame(tick);
-    };
-
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
-  }, [run, reduced, target]);
-
-  return (
-    <>
-      {value.toFixed(decimals)}
-      <span className="text-copper">{suffix}</span>
-    </>
-  );
-}
 
 /* ==========================================================================
    STATISTICS — the numbers set as editorial display type, on a gapless

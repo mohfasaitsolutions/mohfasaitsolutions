@@ -19,6 +19,7 @@ import FeaturedWork from './components/sections/FeaturedWork';
 import TechMarquee from './components/sections/TechMarquee';
 import Statistics from './components/sections/Statistics';
 import Testimonials from './components/sections/Testimonials';
+import Leadership from './components/sections/Leadership';
 import CTA from './components/sections/CTA';
 import Footer from './components/sections/Footer';
 
@@ -85,6 +86,7 @@ export default function App() {
         <TechMarquee />
         <Statistics />
         <Testimonials />
+        <Leadership />
         <CTA onOpenConsultation={openConsultation} />
       </main>
 

@@ -5,6 +5,7 @@ import {
   useTransform,
   useSpring,
   useReducedMotion,
+  useInView,
 } from 'framer-motion';
 
 /* ==========================================================================
@@ -39,6 +40,12 @@ export function MaskText({
   // (the preloader lifting) rather than on entering the viewport.
   const gated = active !== undefined;
 
+  // Observe the heading, never the lines: a line starts fully outside its
+  // overflow-hidden clip, so an observer on it would never report it visible.
+  const ref = useRef(null);
+  const inView = useInView(ref, { once, margin: '-12% 0px -12% 0px' });
+  const shown = gated ? active : inView;
+
   if (reduced) {
     return (
       <Tag className={className}>
@@ -50,18 +57,13 @@ export function MaskText({
   }
 
   return (
-    <Tag className={className}>
+    <Tag ref={ref} className={className}>
       {items.map((line, i) => (
         <span key={i} className="mask-line">
           <motion.span
             className={`block ${lineClassName}`}
             initial={{ y: '110%' }}
-            {...(gated
-              ? { animate: { y: active ? '0%' : '110%' } }
-              : {
-                  whileInView: { y: '0%' },
-                  viewport: { once, margin: '-12% 0px -12% 0px' },
-                })}
+            animate={{ y: shown ? '0%' : '110%' }}
             transition={{
               duration,
               delay: delay + i * stagger,
@@ -225,4 +227,22 @@ export function useIsWide(query = '(min-width: 1024px)') {
   }, [query]);
 
   return matches;
+}
+
+/* --------------------------------------------------------------------------
+   useCycle — steps through `count` items while `ref` is on screen, so a list
+   can highlight itself one entry at a time. Returns -1 while off screen. Drive
+   colour with it, not movement: it keeps running under reduced motion.
+   -------------------------------------------------------------------------- */
+export function useCycle(ref, count, ms = 2200) {
+  const inView = useInView(ref, { amount: 0.2 });
+  const [index, setIndex] = useState(0);
+
+  useEffect(() => {
+    if (!inView) return;
+    const timer = setInterval(() => setIndex((i) => (i + 1) % count), ms);
+    return () => clearInterval(timer);
+  }, [inView, count, ms]);
+
+  return inView ? index : -1;
 }

@@ -14,11 +14,14 @@ export default function SpotlightCard({
   className = '',
   spotlightColor = 'rgba(156, 74, 36, 0.10)',
   radius = 480,
+  autoLit = false,
   onClick,
 }) {
   const cardRef = useRef(null);
   const [pos, setPos] = useState({ x: 0, y: 0 });
   const [lit, setLit] = useState(false);
+  // `autoLit` lights the card from its corner when no cursor is driving it.
+  const origin = lit ? `${pos.x}px ${pos.y}px` : '12% 0%';
 
   const handleMouseMove = (e) => {
     const el = cardRef.current;
@@ -40,8 +43,8 @@ export default function SpotlightCard({
         aria-hidden="true"
         className="pointer-events-none absolute -inset-px z-10 transition-opacity duration-700 ease-expo"
         style={{
-          opacity: lit ? 1 : 0,
-          background: `radial-gradient(${radius}px circle at ${pos.x}px ${pos.y}px, ${spotlightColor}, transparent 62%)`,
+          opacity: lit || autoLit ? 1 : 0,
+          background: `radial-gradient(${radius}px circle at ${origin}, ${spotlightColor}, transparent 62%)`,
         }}
       />
       <div className="relative z-20 flex h-full flex-col">{children}</div>

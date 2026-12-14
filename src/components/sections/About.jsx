@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { FiTarget, FiZap } from 'react-icons/fi';
-import { MaskText, Reveal, Stagger, StaggerItem, RuleDraw } from '../motion';
+import { MaskText, Reveal, Stagger, StaggerItem, RuleDraw, useCycle } from '../motion';
 
 /* ==========================================================================
    ABOUT — split scroll. The thesis stays pinned on the left while the
@@ -32,6 +32,9 @@ const PRINCIPLES = [
 ];
 
 export default function About() {
+  const listRef = useRef(null);
+  const lit = useCycle(listRef, INDUSTRIES.length, 1800);
+
   return (
     <section
       id="about"
@@ -86,17 +89,25 @@ export default function About() {
           </div>
 
           {/* ---------- Right: the evidence, scrolling past ---------- */}
-          <div className="lg:col-span-6 lg:pt-4">
+          <div ref={listRef} className="lg:col-span-6 lg:pt-4">
             <p className="eyebrow mb-8">Industries we empower</p>
 
             <Stagger stagger={0.06}>
               {INDUSTRIES.map((industry, i) => (
                 <StaggerItem key={industry}>
-                  <div className="group flex items-baseline gap-6 border-b border-rule py-7 transition-colors duration-500 ease-expo hover:border-copper">
+                  <div
+                    className={`group flex items-baseline gap-6 border-b py-7 transition-colors duration-700 ease-expo hover:border-copper ${
+                      i === lit ? 'border-copper' : 'border-rule'
+                    }`}
+                  >
                     <span className="w-8 flex-shrink-0 font-mono text-[11px] text-ink-faint transition-colors duration-500 group-hover:text-copper">
                       {String(i + 1).padStart(2, '0')}
                     </span>
-                    <span className="font-display text-[clamp(1.5rem,2.6vw,2.35rem)] leading-tight text-ink transition-transform duration-700 ease-expo group-hover:translate-x-2">
+                    <span
+                      className={`font-display text-[clamp(1.5rem,2.6vw,2.35rem)] leading-tight transition-[color,transform] duration-700 ease-expo group-hover:translate-x-2 ${
+                        i === lit ? 'text-copper' : 'text-ink'
+                      }`}
+                    >
                       {industry}
                     </span>
                   </div>

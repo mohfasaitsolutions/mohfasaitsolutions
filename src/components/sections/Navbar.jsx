@@ -55,6 +55,7 @@ export default function Navbar({ onOpenConsultation }) {
     return () => {
       window.removeEventListener('scroll', onScroll);
       if (frame.current) cancelAnimationFrame(frame.current);
+      frame.current = 0; // otherwise a remount (StrictMode) never schedules again
     };
   }, []);
 

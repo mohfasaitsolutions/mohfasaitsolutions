@@ -1,7 +1,7 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { FiTrendingUp, FiMaximize2, FiCpu, FiHeadphones, FiEye, FiCheckSquare } from 'react-icons/fi';
 import SpotlightCard from '../ui/SpotlightCard';
-import { MaskText, Reveal, Stagger, StaggerItem, RuleDraw } from '../motion';
+import { MaskText, Reveal, Stagger, StaggerItem, RuleDraw, useCycle } from '../motion';
 
 /* ==========================================================================
    WHY MOHFASA — gapless asymmetric bento.
@@ -61,6 +61,9 @@ const PILLARS = [
 ];
 
 export default function WhyChooseUs() {
+  const gridRef = useRef(null);
+  const lit = useCycle(gridRef, PILLARS.length, 2400);
+
   return (
     <section
       id="solutions"
@@ -93,16 +96,18 @@ export default function WhyChooseUs() {
         </div>
 
         {/* Gapless bento: one hairline between cells, no gutters. */}
+        <div ref={gridRef}>
         <Stagger
           className="mt-16 grid grid-cols-1 gap-px overflow-hidden rounded-card border border-rule bg-rule lg:grid-cols-12"
           stagger={0.08}
         >
-          {PILLARS.map(({ icon: Icon, title, desc, tag, span, invert }) => (
+          {PILLARS.map(({ icon: Icon, title, desc, tag, span, invert }, i) => (
             <StaggerItem key={title} className={`${span} h-full`}>
               <SpotlightCard
+                autoLit={i === lit}
                 className={`h-full ${invert ? 'bg-espresso' : 'bg-paper'}`}
                 spotlightColor={
-                  invert ? 'rgba(184, 94, 51, 0.22)' : 'rgba(156, 74, 36, 0.10)'
+                  invert ? 'rgba(184, 94, 51, 0.38)' : 'rgba(156, 74, 36, 0.17)'
                 }
               >
                 <div className="flex h-full flex-col p-9 md:p-11">
@@ -138,6 +143,7 @@ export default function WhyChooseUs() {
             </StaggerItem>
           ))}
         </Stagger>
+        </div>
       </div>
     </section>
   );

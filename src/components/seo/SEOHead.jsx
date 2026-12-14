@@ -80,77 +80,7 @@ export default function SEOHead() {
       ],
     });
 
-    // ── 2. Testimonials / Review Schema ──────────────────────────────────────
-    injectSchema('schema-reviews', {
-      '@context': 'https://schema.org',
-      '@type': 'Organization',
-      '@id': 'https://mohfasaitsolutions.com/#organization',
-      'name': 'Mohfasa IT Solutions',
-      'review': [
-        {
-          '@type': 'Review',
-          'reviewRating': {
-            '@type': 'Rating',
-            'ratingValue': '5',
-            'bestRating': '5',
-          },
-          'author': {
-            '@type': 'Person',
-            'name': 'Marcus Vance',
-            'jobTitle': 'Chief Operating Officer',
-          },
-          'reviewBody':
-            'Mohfasa IT Solutions automated our entire order dispatch pipeline. We cut customer wait times by 70% within the first month. They act like an internal engineering team, not an agency.',
-          'datePublished': '2025-06-15',
-          'publisher': {
-            '@type': 'Organization',
-            'name': 'Apex Hospitality Group',
-          },
-        },
-        {
-          '@type': 'Review',
-          'reviewRating': {
-            '@type': 'Rating',
-            'ratingValue': '5',
-            'bestRating': '5',
-          },
-          'author': {
-            '@type': 'Person',
-            'name': 'Dr. Elena Rostova',
-            'jobTitle': 'Director of Digital Health',
-          },
-          'reviewBody':
-            'The custom EHR database Mohfasa developed for our clinics handled 50,000+ patient records seamlessly with zero security compliance issues. Highly recommended for enterprise software.',
-          'datePublished': '2025-09-02',
-          'publisher': {
-            '@type': 'Organization',
-            'name': 'Vanguard Medical Systems',
-          },
-        },
-        {
-          '@type': 'Review',
-          'reviewRating': {
-            '@type': 'Rating',
-            'ratingValue': '5',
-            'bestRating': '5',
-          },
-          'author': {
-            '@type': 'Person',
-            'name': 'David Sterling',
-            'jobTitle': 'Head of Customer Experience',
-          },
-          'reviewBody':
-            'Their AI customer support agent resolves 85% of our tier-1 tickets automatically. We saved over $180,000 in support overhead while delivering 24/7 instant responses.',
-          'datePublished': '2025-11-18',
-          'publisher': {
-            '@type': 'Organization',
-            'name': 'Luminary SaaS Corp',
-          },
-        },
-      ],
-    });
-
-    // ── 3. HowTo Schema — Development Process ────────────────────────────────
+    // ── 2. HowTo Schema — Development Process ────────────────────────────────
     injectSchema('schema-process', {
       '@context': 'https://schema.org',
       '@type': 'HowTo',
@@ -204,7 +134,7 @@ export default function SEOHead() {
       ],
     });
 
-    // ── 4. Locations Served Schema ────────────────────────────────────────────
+    // ── 3. Locations Served Schema ────────────────────────────────────────────
     injectSchema('schema-locations', {
       '@context': 'https://schema.org',
       '@type': 'Organization',
@@ -262,7 +192,6 @@ export default function SEOHead() {
     return () => {
       [
         'schema-services',
-        'schema-reviews',
         'schema-process',
         'schema-locations',
       ].forEach((id) => {
