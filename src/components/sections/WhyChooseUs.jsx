@@ -73,9 +73,9 @@ export default function WhyChooseUs() {
       className="relative bg-canvas py-chapter-sm md:py-chapter"
     >
       <div className="mx-auto max-w-[88rem] px-6 md:px-12">
-        <RuleDraw className="mb-20" />
+        <RuleDraw className="mb-10 md:mb-20" />
 
-        <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+        <div className="flex flex-col justify-between gap-4 md:gap-8 lg:flex-row lg:items-end">
           <div>
             <p className="eyebrow eyebrow-rule mb-9">Why Mohfasa</p>
             <MaskText
@@ -86,11 +86,11 @@ export default function WhyChooseUs() {
                   <em className="italic text-copper">forward-thinking</em> teams.
                 </>,
               ]}
-              className="font-display text-[clamp(2.4rem,5vw,4.5rem)] font-normal leading-[1] tracking-display text-ink"
+              className="font-display text-[clamp(2rem,5vw,4.5rem)] font-normal leading-[1] tracking-display text-ink"
             />
           </div>
           <Reveal delay={0.12}>
-            <p className="max-w-sm text-sm leading-relaxed text-ink-muted md:text-base">
+            <p className="max-w-sm text-base leading-relaxed text-ink-muted">
               We bridge the gap between complex software engineering and tangible business
               outcomes.
             </p>
@@ -100,7 +100,7 @@ export default function WhyChooseUs() {
         {/* Gapless bento: one hairline between cells, no gutters. */}
         <div ref={gridRef}>
         <Stagger
-          className="mt-16 grid grid-cols-1 gap-px overflow-hidden rounded-card border border-rule bg-rule lg:grid-cols-12"
+          className="mt-8 grid grid-cols-1 md:mt-16 gap-px overflow-hidden rounded-card border border-rule bg-rule lg:grid-cols-12"
           stagger={0.08}
         >
           {PILLARS.map(({ icon: Icon, title, desc, tag, span, invert }, i) => (
@@ -112,13 +112,13 @@ export default function WhyChooseUs() {
                   invert ? 'rgba(184, 94, 51, 0.38)' : 'rgba(156, 74, 36, 0.17)'
                 }
               >
-                <div className="flex h-full flex-col p-9 md:p-11">
+                <div className="grid h-full grid-cols-[auto_1fr] gap-x-4 p-5 md:flex md:flex-col md:p-11">
                   <Icon
-                    className={`h-8 w-8 ${invert ? 'text-copper-lift' : 'text-copper'}`}
+                    className={`row-span-2 mt-0.5 h-6 w-6 md:mt-0 md:h-8 md:w-8 ${invert ? 'text-copper-lift' : 'text-copper'}`}
                   />
 
                   <h3
-                    className={`mt-9 font-display text-[clamp(1.5rem,2.1vw,1.9rem)] leading-[1.1] tracking-display ${
+                    className={`font-display text-xl md:mt-9 md:text-[clamp(1.5rem,2.1vw,1.9rem)] leading-[1.1] tracking-display ${
                       invert ? 'text-paper' : 'text-ink'
                     }`}
                   >
@@ -126,15 +126,15 @@ export default function WhyChooseUs() {
                   </h3>
 
                   <p
-                    className={`measure-body mt-4 text-sm leading-relaxed ${
-                      invert ? 'text-paper/65' : 'text-ink-muted'
+                    className={`measure-body mt-1.5 text-sm md:mt-4 leading-relaxed ${
+                      invert ? 'text-paper/75' : 'text-ink-muted'
                     }`}
                   >
                     {desc}
                   </p>
 
                   <p
-                    className={`mt-auto pt-10 font-mono text-[11px] uppercase tracking-[0.14em] ${
+                    className={`mt-auto hidden pt-10 font-mono md:block text-[11px] uppercase tracking-[0.14em] ${
                       invert ? 'text-paper/45' : 'text-ink-faint'
                     }`}
                   >

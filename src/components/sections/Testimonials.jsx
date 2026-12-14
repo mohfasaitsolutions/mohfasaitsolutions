@@ -65,7 +65,7 @@ export default function Testimonials() {
       className="relative overflow-hidden bg-canvas py-chapter-sm md:py-chapter"
     >
       <div className="mx-auto max-w-[88rem] px-6 md:px-12">
-        <RuleDraw className="mb-20" />
+        <RuleDraw className="mb-10 md:mb-20" />
         <MaskText
           as="h2"
           lines={[
@@ -73,7 +73,7 @@ export default function Testimonials() {
               What our clients <em className="italic text-copper">say about us.</em>
             </>,
           ]}
-          className="font-display text-[clamp(2.4rem,5vw,4.5rem)] font-normal leading-[1.12] tracking-display text-ink"
+          className="font-display text-[clamp(2rem,5vw,4.5rem)] font-normal leading-[1.12] tracking-display text-ink"
         />
       </div>
 
@@ -82,7 +82,7 @@ export default function Testimonials() {
         role="group"
         aria-roledescription="carousel"
         aria-label="Client testimonials"
-        className="mt-14"
+        className="mt-8 md:mt-14"
         // Keyboard focus only: a mouse click on a control must not stall the loop.
         onFocus={(e) => setFocused(e.target.matches(':focus-visible'))}
         onBlur={() => setFocused(false)}
@@ -117,7 +117,7 @@ export default function Testimonials() {
                       }
                 }
                 transition={{ duration: reduced ? 0.8 : 1.1, ease: EASE_EXPO }}
-                className={`col-start-1 row-start-1 flex select-none flex-col justify-between rounded-panel p-7 transition-colors duration-700 ease-expo md:p-12 ${
+                className={`col-start-1 row-start-1 flex select-none flex-col justify-between rounded-panel p-6 transition-colors duration-700 ease-expo md:p-12 ${
                   current ? 'z-10 bg-espresso text-paper' : 'bg-canvas-deep text-ink'
                 } ${peek && !reduced ? 'cursor-pointer' : ''} ${
                   !current && (reduced || !peek) ? 'pointer-events-none' : ''
@@ -128,7 +128,7 @@ export default function Testimonials() {
                     &ldquo;{t.lead}
                   </p>
                   <p
-                    className={`mt-5 text-sm leading-relaxed md:text-base md:leading-relaxed ${
+                    className={`mt-4 line-clamp-6 text-base leading-relaxed md:mt-5 md:line-clamp-none md:leading-relaxed ${
                       current ? 'text-paper/75' : 'text-ink-muted'
                     }`}
                   >
@@ -171,7 +171,7 @@ export default function Testimonials() {
           })}
         </motion.div>
 
-        <div className="mx-auto mt-9 flex w-[86vw] items-center justify-between gap-6 md:w-[min(60rem,76vw)]">
+        <div className="mx-auto mt-5 flex w-[86vw] md:mt-9 items-center justify-between gap-6 md:w-[min(60rem,76vw)]">
           <div className="flex items-center">
             {WORK.map((t, i) => (
               <button

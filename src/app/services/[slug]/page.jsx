@@ -46,7 +46,7 @@ export default async function ServicePage({ params }) {
         title={service.h1}
         lede={service.lede}
         aside={
-          <div className="rounded-panel bg-espresso p-8 text-paper md:p-10">
+          <div className="rounded-panel bg-espresso p-6 text-paper md:p-10">
             <h2 className="text-sm font-semibold text-paper/70">What we build</h2>
             <ul className="mt-5 space-y-3 font-display text-xl leading-snug tracking-display md:text-2xl">
               {service.builds.map((item) => (
@@ -66,11 +66,11 @@ export default async function ServicePage({ params }) {
 
       <Section>
         <h2 className={H2}>What you get</h2>
-        <div className="mt-12 grid grid-cols-1 gap-px overflow-hidden rounded-card border border-rule bg-rule md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid grid-cols-1 gap-px md:mt-12 overflow-hidden rounded-card border border-rule bg-rule md:grid-cols-2 lg:grid-cols-3">
           {service.deliverables.map((d) => (
-            <div key={d.title} className="bg-paper p-7 md:p-9">
-              <h3 className="font-display text-2xl leading-tight tracking-display text-ink">{d.title}</h3>
-              <p className="mt-3 text-base leading-relaxed text-ink-muted">{d.desc}</p>
+            <div key={d.title} className="bg-paper p-5 md:p-9">
+              <h3 className="font-display text-xl leading-tight tracking-display text-ink md:text-2xl">{d.title}</h3>
+              <p className="mt-1.5 text-base leading-relaxed text-ink-muted md:mt-3">{d.desc}</p>
             </div>
           ))}
         </div>
@@ -86,7 +86,7 @@ export default async function ServicePage({ params }) {
           </div>
         </Reveal>
         {proof.length > 0 && (
-          <div className="mt-16 space-y-4">
+          <div className="mt-10 space-y-4 md:mt-16">
             {proof.map((w) => (
               <ProofPanel key={w.slug} work={w} />
             ))}

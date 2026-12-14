@@ -44,20 +44,20 @@ export default async function LocationPage({ params }) {
       </PageHero>
 
       <Section tone="bg-espresso" className="!max-w-[88rem]">
-        <dl className="grid grid-cols-1 gap-x-12 gap-y-9 text-paper md:grid-cols-3">
+        <dl className="grid grid-cols-1 gap-x-12 gap-y-6 text-paper md:gap-y-9 md:grid-cols-3">
           {location.facts.map((f) => (
             <div key={f.term}>
               <dt className="font-display text-2xl leading-tight tracking-display">{f.term}</dt>
-              <dd className="mt-3 text-base leading-relaxed text-paper/75">{f.text}</dd>
+              <dd className="mt-1.5 text-base leading-relaxed text-paper/75 md:mt-3">{f.text}</dd>
             </div>
           ))}
         </dl>
       </Section>
 
       <Section>
-        <div className="space-y-16 md:space-y-20">
+        <div className="space-y-10 md:space-y-20">
           {location.sections.map((s) => (
-            <div key={s.h} className="grid grid-cols-1 gap-x-16 gap-y-5 lg:grid-cols-12">
+            <div key={s.h} className="grid grid-cols-1 gap-x-16 gap-y-3 md:gap-y-5 lg:grid-cols-12">
               <h2 className="font-display text-[clamp(1.8rem,2.8vw,2.6rem)] leading-[1.1] tracking-display text-ink lg:col-span-5">
                 {s.h}
               </h2>

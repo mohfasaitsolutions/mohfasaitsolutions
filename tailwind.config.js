@@ -78,7 +78,7 @@ export default {
       // Section rhythm. Major chapters breathe; connective tissue does not.
       spacing: {
         chapter: '11rem',
-        'chapter-sm': '7rem',
+        'chapter-sm': '3.5rem',
       },
 
       letterSpacing: {

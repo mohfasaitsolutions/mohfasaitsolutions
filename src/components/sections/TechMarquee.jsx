@@ -79,7 +79,7 @@ function VelocityRow({ items, baseVelocity = 2.2, renderItem }) {
 // Spacing lives on the items, not in a flex gap, so half the track is exactly
 // two copies of the list and the loop has no seam.
 const headlineItem = ({ name, icon: Icon }) => (
-  <span className="inline-flex items-center gap-5 pr-14 font-display text-[clamp(2.4rem,5vw,4.5rem)] leading-[1.2] tracking-display text-ink md:pr-20">
+  <span className="inline-flex items-center gap-5 pr-14 font-display text-[clamp(2rem,5vw,4.5rem)] leading-[1.2] tracking-display text-ink md:pr-20">
     <Icon className="h-[0.72em] w-[0.72em] text-copper" />
     {name}
   </span>

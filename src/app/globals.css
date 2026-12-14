@@ -134,6 +134,10 @@ svg[fill='none'][stroke='currentColor'] {
   align-items: center;
   gap: 0.875rem;
 }
+/* Phones: the headline alone is enough, and every label costs a line of scroll. */
+@media (max-width: 767px) {
+  .eyebrow-rule { display: none; }
+}
 .eyebrow-rule::before {
   content: '';
   width: 2rem;
@@ -156,16 +160,33 @@ svg[fill='none'][stroke='currentColor'] {
 .mask-line {
   display: block;
   overflow: hidden;
-  padding-bottom: 0.08em;
-  margin-bottom: -0.08em;
+  padding-bottom: 0.2em;
+  margin-bottom: -0.2em;
 }
 
 /* CSS-only entrances for above-the-fold content: no JavaScript needed, so the
    first paint is never held back. */
-@keyframes rise-line { from { transform: translateY(105%); } }
+@keyframes rise-line { from { transform: translateY(125%); } }
 @keyframes rise      { from { opacity: 0; transform: translateY(16px); } }
 .rise-line { animation: rise-line 0.9s var(--ease-expo) backwards; }
 .rise      { animation: rise 0.8s var(--ease-expo) backwards; }
+
+/* Swipe rail on phones: full-bleed, snaps per card, next card peeks in. */
+@media (max-width: 767px) {
+  .swipe-rail {
+    display: flex;
+    gap: 0.75rem;
+    margin-inline: -1.5rem;
+    padding-inline: 1.5rem;
+    scroll-padding-inline: 1.5rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .swipe-rail::-webkit-scrollbar { display: none; }
+  .swipe-rail > * { flex: 0 0 84%; scroll-snap-align: start; }
+}
 
 /* Marquee edge fade — replaces the never-defined `.mask-gradient`. */
 .edge-fade {

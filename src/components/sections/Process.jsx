@@ -37,6 +37,66 @@ const STEPS = [
   },
 ];
 
+/* Phones: five tabs over one panel. The panels share a grid cell, so the
+   section keeps the height of the longest one and never jumps. */
+function ProcessTabs() {
+  const [open, setOpen] = useState(0);
+
+  const onKeyDown = (e) => {
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (!step) return;
+    e.preventDefault();
+    const next = (open + step + STEPS.length) % STEPS.length;
+    setOpen(next);
+    e.currentTarget.children[next].focus();
+  };
+
+  return (
+    <div className="mt-8 md:hidden">
+      <div
+        role="tablist"
+        aria-label="Process steps"
+        onKeyDown={onKeyDown}
+        className="flex justify-between border-b border-rule-strong"
+      >
+        {STEPS.map(({ title }, i) => (
+          <button
+            key={title}
+            type="button"
+            role="tab"
+            id={`step-tab-${i}`}
+            aria-controls={`step-panel-${i}`}
+            aria-selected={i === open}
+            tabIndex={i === open ? 0 : -1}
+            onClick={() => setOpen(i)}
+            className={`-mb-px min-h-[3rem] border-b-2 text-[13px] font-semibold transition-colors duration-300 ${
+              i === open ? 'border-copper text-copper' : 'border-transparent text-ink-muted'
+            }`}
+          >
+            {title}
+          </button>
+        ))}
+      </div>
+      <div className="mt-6 grid">
+        {STEPS.map(({ title, subtitle, desc }, i) => (
+          <div
+            key={title}
+            role="tabpanel"
+            id={`step-panel-${i}`}
+            aria-labelledby={`step-tab-${i}`}
+            className={`col-start-1 row-start-1 transition-opacity duration-300 ${
+              i === open ? 'opacity-100' : 'invisible opacity-0'
+            }`}
+          >
+            <h3 className="font-display text-2xl leading-tight tracking-display text-ink">{subtitle}</h3>
+            <p className="mt-3 text-base leading-relaxed text-ink-muted">{desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 /* ==========================================================================
    PROCESS — pinned sequence.
 
@@ -45,7 +105,7 @@ const STEPS = [
    fills to mark position. This is the one place on the page where the reader
    is deliberately slowed down, because the methodology is the sales argument.
 
-   Narrow viewports and reduced-motion get the full list, all stages visible.
+   Tablets and reduced-motion get the full list; phones get tabs.
    ========================================================================== */
 
 export default function Process() {
@@ -82,7 +142,7 @@ function ProcessSection({ pinned }) {
             engineering <em className="italic text-copper">roadmap.</em>
           </>,
         ]}
-        className="font-display text-[clamp(2.4rem,5vw,4.5rem)] font-normal leading-[1] tracking-display text-ink"
+        className="font-display text-[clamp(2rem,5vw,4.5rem)] font-normal leading-[1] tracking-display text-ink"
       />
     </>
   );
@@ -95,9 +155,10 @@ function ProcessSection({ pinned }) {
         className="relative bg-canvas py-chapter-sm md:py-chapter"
       >
         <div className="mx-auto max-w-[88rem] px-6 md:px-12">
-          <RuleDraw className="mb-20" />
+          <RuleDraw className="mb-10 md:mb-20" />
           {header}
-          <Stagger className="mt-16 border-t border-rule">
+          <ProcessTabs />
+          <Stagger className="mt-16 hidden border-t border-rule md:block">
             {STEPS.map((item) => (
               <StaggerItem key={item.step}>
                 <div className="grid grid-cols-1 gap-4 border-b border-rule py-9 md:grid-cols-12 md:gap-8">

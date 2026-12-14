@@ -45,7 +45,7 @@ export default function CTA() {
     >
       <div className="mx-auto max-w-[88rem] px-6 md:px-12">
         <motion.div
-          className="relative overflow-hidden bg-espresso px-8 py-20 text-paper md:px-16 md:py-28"
+          className="relative overflow-hidden bg-espresso px-6 py-12 text-paper md:px-16 md:py-28"
           style={
             reduced
               ? { borderRadius: 22 }
@@ -59,7 +59,7 @@ export default function CTA() {
           </div>
 
           <div className="relative z-10 mx-auto max-w-4xl">
-            <p className="eyebrow mb-9 text-paper/50">
+            <p className="eyebrow mb-9 hidden text-paper/50 md:block">
               <span className="mr-3.5 inline-block h-px w-8 align-middle" style={{ background: '#B85E33' }} />
               Let us build something that lasts
             </p>
@@ -73,11 +73,11 @@ export default function CTA() {
                 </>,
                 <>your business?</>,
               ]}
-              className="font-display text-[clamp(2.6rem,6.4vw,5.6rem)] font-normal leading-[0.98] tracking-display text-paper"
+              className="font-display text-[clamp(2.4rem,6.4vw,5.6rem)] font-normal leading-[0.98] tracking-display text-paper"
             />
 
             <Reveal delay={0.15}>
-              <p className="measure-lede mt-9 text-base leading-relaxed text-paper/65 md:text-lg">
+              <p className="measure-lede mt-5 text-base md:mt-9 leading-relaxed text-paper/65 md:text-lg">
                 Let us talk about how Mohfasa IT Solutions can automate your operations, build
                 the AI layer your team is missing, and scale your technology across India,
                 Dubai and the USA.
@@ -85,7 +85,7 @@ export default function CTA() {
             </Reveal>
 
             <Reveal delay={0.24}>
-              <div className="mt-12 flex flex-wrap items-center gap-4">
+              <div className="mt-7 flex flex-wrap items-center gap-3 md:mt-12 md:gap-4">
                 <MagneticButton variant="inverse" onClick={onOpenConsultation}>
                   <span>Book a free consultation</span>
                   <FiArrowRight className="h-4 w-4" />
@@ -104,7 +104,7 @@ export default function CTA() {
             </Reveal>
 
             <Reveal delay={0.32}>
-              <ul className="mt-14 flex flex-wrap items-center gap-x-9 gap-y-3 border-t border-paper/15 pt-8 font-mono text-[11px] text-paper/45">
+              <ul className="mt-14 hidden flex-wrap items-center gap-x-9 gap-y-3 border-t border-paper/15 pt-8 font-mono text-[11px] text-paper/45 md:flex">
                 {ASSURANCES.map((item) => (
                   <li key={item}>{item}</li>
                 ))}

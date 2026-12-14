@@ -19,12 +19,12 @@ export default function Leadership() {
       aria-label="Mohfasa leadership experience"
       className="relative bg-canvas-deep py-chapter-sm md:py-36"
     >
-      <div className="mx-auto grid max-w-[88rem] grid-cols-1 items-center gap-x-16 gap-y-10 px-6 md:px-12 lg:grid-cols-12">
+      <div className="mx-auto grid max-w-[88rem] grid-cols-1 items-center gap-x-16 gap-y-7 px-6 md:gap-y-10 md:px-12 lg:grid-cols-12">
         <Reveal className="lg:col-span-5">
           <p
             ref={numeral}
             aria-hidden="true"
-            className="font-display text-[clamp(8rem,21vw,20rem)] font-normal leading-[0.8] tracking-display text-ink tabular-nums"
+            className="font-display text-[clamp(6rem,21vw,20rem)] font-normal leading-[0.8] tracking-display text-ink tabular-nums"
           >
             <Counter target={22} suffix="+" run={inView} />
           </p>
@@ -43,10 +43,10 @@ export default function Leadership() {
           />
 
           <Reveal delay={0.12}>
-            <p className="mt-6 text-lg font-semibold text-copper md:text-xl">
+            <p className="mt-4 text-lg font-semibold text-copper md:mt-6 md:text-xl">
               Experience Across Technology. Expertise Across Business.
             </p>
-            <div className="measure-body mt-6 space-y-5 text-base leading-relaxed text-ink-muted md:text-lg md:leading-relaxed">
+            <div className="measure-body mt-4 space-y-3 text-base md:mt-6 md:space-y-5 leading-relaxed text-ink-muted md:text-lg md:leading-relaxed">
               <p>
                 Our leadership brings together over 22 years of cumulative professional experience
                 across technology, project and product management, business development, operations,

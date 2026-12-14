@@ -35,7 +35,7 @@ export default function ScrollToTop() {
             window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' })
           }
           aria-label="Scroll back to top"
-          className="group fixed bottom-[5.75rem] right-5 z-50 md:right-7 rounded-full border border-rule bg-paper/85 p-4 text-ink shadow-lift backdrop-blur-md transition-colors duration-500 ease-expo hover:border-copper hover:text-copper"
+          className="group fixed bottom-[5.75rem] right-7 z-50 hidden md:block rounded-full border border-rule bg-paper/85 p-4 text-ink shadow-lift backdrop-blur-md transition-colors duration-500 ease-expo hover:border-copper hover:text-copper"
           initial={{ opacity: 0, y: 16, scale: 0.9 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 16, scale: 0.9 }}

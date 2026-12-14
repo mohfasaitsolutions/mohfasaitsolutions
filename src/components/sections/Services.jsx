@@ -11,6 +11,7 @@ import {
   FiTrendingUp,
   FiBriefcase,
   FiArrowUpRight,
+  FiPlus,
 } from 'react-icons/fi';
 import Link from 'next/link';
 import SpotlightCard from '../ui/SpotlightCard';
@@ -120,6 +121,40 @@ function ServiceCard({ service, index, widthClass = 'w-[86vw] flex-shrink-0 sm:w
   );
 }
 
+/* Phones: all seven titles fit on one screen, and one opens at a time. Native
+   <details>, so it works before (and without) JavaScript. */
+function ServiceAccordion() {
+  return (
+    <div className="mt-8 overflow-hidden rounded-card border border-rule bg-paper md:hidden">
+      {SERVICES.map(({ icon: Icon, title, slug, desc, items }, i) => (
+        <details
+          key={slug}
+          name="home-services"
+          open={i === 0}
+          className="group border-b border-rule last:border-b-0"
+        >
+          <summary className="flex min-h-[3.75rem] cursor-pointer list-none items-center gap-4 px-5 py-3 [&::-webkit-details-marker]:hidden">
+            <Icon className="h-5 w-5 flex-shrink-0 text-copper" />
+            <h3 className="flex-1 font-display text-lg leading-tight tracking-display text-ink">{title}</h3>
+            <FiPlus className="h-5 w-5 flex-shrink-0 text-copper transition-transform duration-400 ease-expo group-open:rotate-45" />
+          </summary>
+          <div className="px-5 pb-6 pl-14">
+            <p className="text-base leading-relaxed text-ink-muted">{desc}</p>
+            <p className="mt-3 text-sm leading-relaxed text-ink-muted">{items.join(', ')}</p>
+            <Link
+              href={`/services/${slug}`}
+              className="mt-4 inline-flex items-center gap-2 py-1.5 text-sm font-semibold text-copper"
+            >
+              View this service
+              <FiArrowUpRight className="h-4 w-4" />
+            </Link>
+          </div>
+        </details>
+      ))}
+    </div>
+  );
+}
+
 /* ==========================================================================
    SERVICES — pinned horizontal rail.
 
@@ -128,7 +163,7 @@ function ServiceCard({ service, index, widthClass = 'w-[86vw] flex-shrink-0 sm:w
    three-column grid with a ragged final row. Section height is derived from
    the measured track width, giving a 1:1 scroll-to-travel mapping.
 
-   Narrow viewports and reduced-motion get a plain vertical grid.
+   Tablets and reduced-motion get a plain vertical grid; phones an accordion.
    ========================================================================== */
 
 export default function Services() {
@@ -172,7 +207,7 @@ function ServicesSection({ horizontal }) {
   const header = (
     <>
       <p className="eyebrow eyebrow-rule mb-9">Our core capabilities</p>
-      <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+      <div className="flex flex-col justify-between gap-4 md:gap-8 lg:flex-row lg:items-end">
         <MaskText
           as="h2"
           lines={[
@@ -181,10 +216,10 @@ function ServicesSection({ horizontal }) {
               services for <em className="italic text-copper">modern business.</em>
             </>,
           ]}
-          className="font-display text-[clamp(2.4rem,5vw,4.5rem)] font-normal leading-[1] tracking-display text-ink"
+          className="font-display text-[clamp(2rem,5vw,4.5rem)] font-normal leading-[1] tracking-display text-ink"
         />
         <Reveal delay={0.12}>
-          <p className="max-w-sm text-sm leading-relaxed text-ink-muted md:text-base">
+          <p className="max-w-sm text-base leading-relaxed text-ink-muted">
             Full-spectrum engineering and digital growth, tailored to transform how your
             operation actually runs.
           </p>
@@ -202,9 +237,10 @@ function ServicesSection({ horizontal }) {
         className="relative bg-canvas py-chapter-sm md:py-chapter"
       >
         <div className="mx-auto max-w-[88rem] px-6 md:px-12">
-          <RuleDraw className="mb-20" />
+          <RuleDraw className="mb-10 md:mb-20" />
           {header}
-          <div className="mt-16 grid grid-cols-1 gap-6 md:grid-cols-2">
+          <ServiceAccordion />
+          <div className="mt-16 hidden gap-6 md:grid md:grid-cols-2">
             {SERVICES.map((service, i) => (
               <Reveal key={service.title} delay={(i % 2) * 0.08} className="h-full">
                 <ServiceCard service={service} index={i} widthClass="w-full" />
@@ -214,7 +250,7 @@ function ServicesSection({ horizontal }) {
           <Reveal delay={0.1}>
             <button
               onClick={onOpenConsultation}
-              className="group mt-14 inline-flex items-center gap-3 rounded-control bg-espresso px-7 py-4 text-sm font-semibold text-paper transition-colors duration-500 ease-expo hover:bg-copper"
+              className="group mt-14 hidden md:inline-flex items-center gap-3 rounded-control bg-espresso px-7 py-4 text-sm font-semibold text-paper transition-colors duration-500 ease-expo hover:bg-copper"
             >
               <span>Discuss your requirement</span>
               <FiArrowUpRight className="h-4 w-4 transition-transform duration-500 ease-expo group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

@@ -24,20 +24,22 @@ function StackCard({ project, index, stacked }) {
   const dim = useTransform(scrollYProgress, [0.35, 1], [0, 0.45]);
 
   const card = (
-    <article className="relative overflow-hidden rounded-panel border border-rule bg-paper shadow-lift">
-      <div className="grid grid-cols-1 lg:grid-cols-12">
+    <article className="relative h-full overflow-hidden rounded-panel border border-rule bg-paper shadow-lift">
+      <div className="flex h-full flex-col lg:grid lg:grid-cols-12">
         {/* Left: the narrative */}
-        <div className="p-9 md:p-12 lg:col-span-7">
+        <div className="p-6 md:p-12 lg:col-span-7">
           <div className="flex items-center gap-4">
-            <span className="h-px w-8 bg-copper" />
+            <span className="hidden h-px w-8 bg-copper md:block" />
             <span className="text-sm font-semibold text-ink-muted">{attribution(project)}</span>
           </div>
 
-          <h3 className="mt-8 font-display text-[clamp(1.9rem,3.4vw,3rem)] leading-[1.05] tracking-display text-ink">
+          <h3 className="mt-3 font-display text-[clamp(1.65rem,3.4vw,3rem)] md:mt-8 leading-[1.05] tracking-display text-ink">
             {project.project}
           </h3>
 
-          <dl className="mt-9 space-y-6 border-t border-rule pt-8">
+          <p className="mt-3 text-base leading-relaxed text-ink-muted md:hidden">{project.summary}</p>
+
+          <dl className="mt-9 hidden space-y-6 border-t border-rule pt-8 md:block">
             <div>
               <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-faint">
                 Challenge
@@ -56,7 +58,7 @@ function StackCard({ project, index, stacked }) {
             </div>
           </dl>
 
-          <ul className="mt-9 flex flex-wrap gap-1.5">
+          <ul className="mt-9 hidden flex-wrap gap-1.5 md:flex">
             {project.tags.map((t) => (
               <li
                 key={t}
@@ -69,17 +71,17 @@ function StackCard({ project, index, stacked }) {
         </div>
 
         {/* Right: the outcome, on the inverse ground */}
-        <div className="flex flex-col justify-between bg-espresso p-9 text-paper md:p-12 lg:col-span-5">
+        <div className="flex flex-1 flex-col justify-between bg-espresso p-6 text-paper md:p-12 lg:col-span-5">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-paper/45">
+            <p className="hidden font-mono text-[11px] uppercase tracking-[0.14em] text-paper/45 md:block">
               Outcome
             </p>
-            <p className="mt-4 font-display text-[clamp(1.4rem,1.9vw,1.8rem)] leading-[1.25] tracking-display text-paper">
+            <p className="font-display text-[clamp(1.2rem,1.9vw,1.8rem)] leading-[1.3] md:mt-4 md:leading-[1.25] tracking-display text-paper">
               {project.outcome}
             </p>
           </div>
 
-          <div className="mt-12">
+          <div className="mt-6 md:mt-12">
             <Link
               href={`/work/${project.slug}`}
               className="group inline-flex items-center gap-2.5 border-b border-paper/25 pb-1.5 text-sm font-semibold text-paper transition-colors duration-500 ease-expo hover:border-copper-lift hover:text-copper-lift"
@@ -95,7 +97,7 @@ function StackCard({ project, index, stacked }) {
 
   if (!stacked) {
     return (
-      <Reveal className="mb-6" delay={0.04}>
+      <Reveal className="md:mb-6" delay={0.04}>
         {card}
       </Reveal>
     );
@@ -137,9 +139,9 @@ export default function FeaturedWork() {
       className="relative bg-canvas py-chapter-sm md:py-chapter"
     >
       <div className="mx-auto max-w-[88rem] px-6 md:px-12">
-        <RuleDraw className="mb-20" />
+        <RuleDraw className="mb-10 md:mb-20" />
 
-        <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+        <div className="flex flex-col justify-between gap-4 md:gap-8 lg:flex-row lg:items-end">
           <div>
             <p className="eyebrow eyebrow-rule mb-9">Featured case studies</p>
             <MaskText
@@ -150,18 +152,18 @@ export default function FeaturedWork() {
                   <em className="italic text-copper">rely on.</em>
                 </>,
               ]}
-              className="font-display text-[clamp(2.4rem,5vw,4.5rem)] font-normal leading-[1] tracking-display text-ink"
+              className="font-display text-[clamp(2rem,5vw,4.5rem)] font-normal leading-[1] tracking-display text-ink"
             />
           </div>
           <Reveal delay={0.12}>
-            <p className="max-w-sm text-sm leading-relaxed text-ink-muted md:text-base">
+            <p className="max-w-sm text-base leading-relaxed text-ink-muted">
               Four projects for clients in Australia, Germany and India, described in their own
               terms.
             </p>
           </Reveal>
         </div>
 
-        <div className="mt-16">
+        <div className="swipe-rail mt-8 md:mt-16">
           {WORK.map((project, i) => (
             <StackCard
               key={`${project.slug}-${stacked}`}

@@ -46,9 +46,9 @@ export default function About() {
       className="relative bg-canvas py-chapter-sm md:py-chapter"
     >
       <div className="mx-auto max-w-[88rem] px-6 md:px-12">
-        <RuleDraw className="mb-20" />
+        <RuleDraw className="mb-10 md:mb-20" />
 
-        <div className="grid grid-cols-1 gap-x-16 gap-y-16 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-x-16 gap-y-9 md:gap-y-16 lg:grid-cols-12">
           {/* ---------- Left: the pinned thesis ---------- */}
           <div className="lg:col-span-6">
             <div className="lg:sticky lg:top-32">
@@ -63,12 +63,12 @@ export default function About() {
                     <em className="italic text-copper">three markets.</em>
                   </>,
                 ]}
-                className="font-display text-[clamp(2.4rem,5vw,4.5rem)] font-normal leading-[1] tracking-display text-ink"
+                className="font-display text-[clamp(2rem,5vw,4.5rem)] font-normal leading-[1] tracking-display text-ink"
               />
 
               <Reveal delay={0.15}>
                 <p
-                  className="measure-body mt-9 text-base leading-relaxed text-ink-muted md:text-lg"
+                  className="measure-body mt-5 text-base md:mt-9 leading-relaxed text-ink-muted md:text-lg"
                   itemProp="description"
                 >
                   At Mohfasa IT Solutions we build technology that solves real business
@@ -78,12 +78,12 @@ export default function About() {
                 </p>
               </Reveal>
 
-              <Stagger className="mt-12 grid grid-cols-1 gap-px overflow-hidden rounded-card border border-rule bg-rule sm:grid-cols-2">
+              <Stagger className="mt-7 grid md:mt-12 grid-cols-1 gap-px overflow-hidden rounded-card border border-rule bg-rule sm:grid-cols-2">
                 {PRINCIPLES.map(({ icon: Icon, title, desc }) => (
-                  <StaggerItem key={title} className="bg-paper p-7">
-                    <Icon className="h-6 w-6 text-copper" />
-                    <h3 className="mt-5 font-display text-xl leading-tight text-ink">{title}</h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-ink-soft">{desc}</p>
+                  <StaggerItem key={title} className="grid grid-cols-[auto_1fr] gap-x-4 bg-paper p-5 md:block md:p-7">
+                    <Icon className="row-span-2 h-6 w-6 text-copper" />
+                    <h3 className="font-display text-xl md:mt-5 leading-tight text-ink">{title}</h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-ink-muted md:mt-2.5 md:text-ink-soft">{desc}</p>
                   </StaggerItem>
                 ))}
               </Stagger>
@@ -92,9 +92,23 @@ export default function About() {
 
           {/* ---------- Right: the evidence, scrolling past ---------- */}
           <div ref={listRef} className="lg:col-span-6 lg:pt-4">
-            <p className="eyebrow mb-8">Industries we empower</p>
+            <p className="mb-4 text-sm font-semibold text-ink md:hidden">Industries we work with</p>
+            <ul className="flex flex-wrap gap-2 md:hidden">
+              {INDUSTRIES.map((industry, i) => (
+                <li
+                  key={industry}
+                  className={`rounded-chip border px-3 py-2 text-sm transition-colors duration-700 ${
+                    i === lit ? 'border-copper text-copper' : 'border-rule-strong text-ink'
+                  }`}
+                >
+                  {industry}
+                </li>
+              ))}
+            </ul>
 
-            <Stagger stagger={0.06}>
+            <p className="eyebrow mb-8 hidden md:block">Industries we empower</p>
+
+            <Stagger stagger={0.06} className="hidden md:block">
               {INDUSTRIES.map((industry, i) => (
                 <StaggerItem key={industry}>
                   <div
@@ -118,7 +132,7 @@ export default function About() {
             </Stagger>
 
             <Reveal delay={0.1}>
-              <p className="mt-10 font-mono text-[11px] leading-relaxed text-ink-faint">
+              <p className="mt-10 hidden font-mono md:block text-[11px] leading-relaxed text-ink-faint">
                 Scalable architecture, engineered for 10x business growth.
               </p>
             </Reveal>

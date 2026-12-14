@@ -28,11 +28,11 @@ export default function Statistics() {
       className="relative bg-canvas py-chapter-sm md:py-28"
     >
       <div className="mx-auto max-w-[88rem] px-6 md:px-12">
-        <div className="grid grid-cols-1 gap-px overflow-hidden rounded-card border border-rule bg-rule sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-px overflow-hidden rounded-card border border-rule bg-rule lg:grid-cols-4">
           {STATS.map((stat, i) => (
             <Reveal key={stat.label} delay={i * 0.09} className="bg-paper">
-              <div className="p-9 md:p-10">
-                <p className="font-display text-[clamp(2.8rem,4.6vw,4rem)] font-normal leading-none tracking-display text-ink">
+              <div className="p-5 md:p-10">
+                <p className="font-display text-[clamp(2.4rem,4.6vw,4rem)] font-normal leading-none tracking-display text-ink">
                   {stat.display ? (
                     <span className="text-copper">{stat.display}</span>
                   ) : (
@@ -44,7 +44,7 @@ export default function Statistics() {
                     />
                   )}
                 </p>
-                <h3 className="mt-7 text-sm font-semibold text-ink">{stat.label}</h3>
+                <h3 className="mt-4 text-sm font-semibold md:mt-7 text-ink">{stat.label}</h3>
                 <p className="mt-1.5 text-xs leading-relaxed text-ink-soft">{stat.desc}</p>
               </div>
             </Reveal>

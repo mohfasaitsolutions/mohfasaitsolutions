@@ -56,12 +56,12 @@ export default function Footer() {
   return (
     <footer
       role="contentinfo"
-      className="relative overflow-hidden bg-espresso pt-24 text-paper/60"
+      className="relative overflow-hidden bg-espresso pb-[4.5rem] pt-14 text-paper/60 md:pb-0 md:pt-24"
     >
       <div className="mx-auto max-w-[88rem] px-6 md:px-12">
-        <div className="grid grid-cols-1 gap-x-12 gap-y-14 md:grid-cols-2 lg:grid-cols-12">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:gap-x-12 md:gap-y-14 lg:grid-cols-12">
           {/* Brand */}
-          <div className="space-y-6 lg:col-span-4">
+          <div className="col-span-2 space-y-5 md:col-span-1 md:space-y-6 lg:col-span-4">
             <Link href="/" aria-label="Mohfasa IT Solutions, home" className="inline-block">
               <LogoMohfasa tone="light" />
             </Link>
@@ -72,7 +72,7 @@ export default function Footer() {
               software.
             </p>
 
-            <p className="font-display text-lg italic text-paper/85">
+            <p className="hidden font-display text-lg italic text-paper/85 md:block">
               Build faster with Mohfasa.
             </p>
 
@@ -131,9 +131,9 @@ export default function Footer() {
           </div>
 
           {/* Newsletter + contact */}
-          <div className="lg:col-span-3">
+          <div className="col-span-2 md:col-span-1 lg:col-span-3">
             <h2 className="text-sm font-semibold text-paper">Tech insights</h2>
-            <p className="mt-6 text-sm leading-relaxed text-paper/55">
+            <p className="mt-3 text-sm leading-relaxed text-paper/55 md:mt-6">
               Monthly briefings on AI automation and digital growth strategy.
             </p>
 
@@ -203,7 +203,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-20 flex flex-col items-start justify-between gap-4 border-t border-paper/15 pt-8 text-xs text-paper/65 md:flex-row md:items-center">
+        <div className="mt-10 flex flex-col items-start md:mt-20 justify-between gap-4 border-t border-paper/15 pt-8 text-xs text-paper/65 md:flex-row md:items-center">
           <p>
             &copy; {new Date().getFullYear()} Mohfasa IT Solutions. Custom software development
             company in India.
@@ -217,7 +217,7 @@ export default function Footer() {
       </div>
 
       {/* Oversized closing wordmark */}
-      <div className="mt-14 overflow-hidden px-6 md:px-12" aria-hidden="true">
+      <div className="mt-8 hidden overflow-hidden px-6 md:mt-14 md:block md:px-12" aria-hidden="true">
         <div className="mask-line">
           <motion.span
             className="block text-center font-display text-[clamp(3.5rem,15.5vw,15rem)] font-normal leading-[0.85] tracking-display text-paper/[0.07]"

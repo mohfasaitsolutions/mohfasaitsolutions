@@ -76,8 +76,8 @@ export function MaskText({
         <span key={i} className="mask-line">
           <motion.span
             className={`block ${lineClassName}`}
-            initial={{ y: '110%' }}
-            animate={{ y: shown ? '0%' : '110%' }}
+            initial={{ y: '125%' }}
+            animate={{ y: shown ? '0%' : '125%' }}
             transition={{
               duration,
               delay: delay + i * stagger,

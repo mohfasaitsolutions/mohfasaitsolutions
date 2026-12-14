@@ -12,6 +12,7 @@ import Footer from '../sections/Footer';
 import ScrollProgress from '../ui/ScrollProgress';
 import ScrollToTop from '../ui/ScrollToTop';
 import { ConsultationProvider } from './Consultation';
+import MobileBar from './MobileBar';
 
 /* Everything that surrounds a page. Page content is passed through as children,
    so it stays server-rendered. */
@@ -59,12 +60,13 @@ export default function SiteShell({ children }) {
       </main>
       <Footer />
       <ScrollToTop />
+      <MobileBar />
       <a
         href={SITE.whatsapp}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Message us on WhatsApp"
-        className="fixed bottom-5 right-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-espresso text-paper shadow-lift transition-colors duration-500 ease-expo hover:bg-copper active:translate-y-px md:right-7"
+        className="fixed bottom-5 right-5 z-50 hidden h-14 w-14 items-center justify-center rounded-full bg-espresso text-paper shadow-lift transition-colors duration-500 ease-expo hover:bg-copper active:translate-y-px md:right-7 md:flex"
       >
         <FaWhatsapp className="h-6 w-6" />
       </a>
