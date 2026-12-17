@@ -1,7 +1,9 @@
 /* Google Consent Mode v2. Visitors from the UK, the EEA and Switzerland start
    with analytics off until they accept; everyone else starts with it on.
-   Advertising storage is off everywhere, as the privacy policy says. If the
-   site ever runs Google Ads, revisit the ad_* values and the policy together. */
+   The banner asks every visitor; outside those regions analytics keeps
+   counting until someone rejects it. Advertising storage is off everywhere,
+   as the privacy policy says. If the site ever runs Google Ads, revisit the
+   ad_* values and the policy together. */
 
 export const CONSENT_KEY = 'mohfasa-consent';
 export const OPEN_CONSENT_EVENT = 'mohfasa:cookie-settings';
@@ -52,17 +54,4 @@ function clearAnalyticsCookies() {
     document.cookie = expired;
     document.cookie = `${expired}; domain=.${host}`;
   });
-}
-
-/* A guess at whether to ask, from the browser's time zone. It only decides
-   whether the banner appears: the defaults above already keep analytics off
-   for these visitors, using Google's own location data, so a wrong guess
-   never turns tracking on. Anyone can open the banner from the footer. */
-export function shouldAsk() {
-  try {
-    const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-    return zone.startsWith('Europe/') || /^Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe)$/.test(zone);
-  } catch {
-    return false;
-  }
 }
