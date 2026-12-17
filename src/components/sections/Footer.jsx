@@ -68,7 +68,7 @@ export default function Footer() {
 
             <p className="max-w-sm text-sm leading-relaxed text-paper/55">
               Mohfasa IT Solutions is a custom software development company helping businesses in
-              India, Dubai and the USA digitise, automate and scale with high-performance
+              India, Dubai, the UK and the USA digitise, automate and scale with high-performance
               software.
             </p>
 

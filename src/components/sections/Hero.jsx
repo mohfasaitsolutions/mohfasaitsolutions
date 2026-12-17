@@ -45,7 +45,7 @@ export default function Hero() {
             style={{ animationDelay: '260ms' }}
           >
             We build AI solutions, web and mobile apps, CRM and ERP systems for businesses in
-            India, Dubai and the USA.
+            India, Dubai, the UK and the USA.
           </p>
 
           <div

@@ -13,7 +13,7 @@ const ASSURANCES = [
   'Zero-obligation strategy call',
   'NDA protected',
   'Response within 24 hours',
-  'India, Dubai & USA',
+  'India, Dubai, UK & USA',
 ];
 
 /* ==========================================================================
@@ -80,7 +80,7 @@ export default function CTA() {
               <p className="measure-lede mt-5 text-base md:mt-9 leading-relaxed text-paper/65 md:text-lg">
                 Let us talk about how Mohfasa IT Solutions can automate your operations, build
                 the AI layer your team is missing, and scale your technology across India,
-                Dubai and the USA.
+                Dubai, the UK and the USA.
               </p>
             </Reveal>
 

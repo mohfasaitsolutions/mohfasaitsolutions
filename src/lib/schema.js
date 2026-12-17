@@ -10,12 +10,12 @@ export const organization = {
   '@type': ['Organization', 'ProfessionalService'],
   '@id': ORG_ID,
   name: SITE.name,
-  alternateName: 'Mohfasa',
+  alternateName: ['Mohfasa', 'Mohfasa IT Solution', 'Mohfasa IT', 'Mohfasa Software'],
   url: abs('/'),
   logo: abs('/icon-512.png'),
   image: abs('/og.png'),
   description:
-    'Custom software development company in Bhopal, India, building AI automation, web and mobile apps, e-commerce, CRM and ERP systems for businesses in India, Dubai and the USA.',
+    'Custom software development company in Bhopal, India, building AI automation, web and mobile apps, e-commerce, CRM and ERP systems for businesses in India, Dubai, the UK and the USA.',
   email: SITE.email,
   telephone: '+919340401205',
   address: {
@@ -37,6 +37,7 @@ export const organization = {
   areaServed: [
     { '@type': 'Country', name: 'India' },
     { '@type': 'Country', name: 'United Arab Emirates' },
+    { '@type': 'Country', name: 'United Kingdom' },
     { '@type': 'Country', name: 'United States' },
   ],
   contactPoint: {

@@ -9,7 +9,7 @@ import { pageMeta } from '@/lib/site';
 export const metadata = pageMeta({
   title: 'Software Development Services',
   description:
-    'Custom software, AI automation, web and mobile apps, e-commerce, CRM, ERP, cloud and SEO services for businesses in India, Dubai and the USA.',
+    'Custom software, AI automation, web and mobile apps, e-commerce, CRM, ERP, cloud and SEO services for businesses in India, Dubai, the UK and the USA.',
   path: '/services',
 });
 

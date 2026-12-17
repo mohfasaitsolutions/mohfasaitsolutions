@@ -47,6 +47,50 @@ export const LOCATIONS = [
     ],
   },
   {
+    slug: 'uk',
+    name: 'UK',
+    area: { '@type': 'Country', name: 'United Kingdom' },
+    title: 'Software Development Company for UK Businesses',
+    description:
+      'An India-based software team for UK businesses: custom software, AI automation, web and mobile apps, built with UK GDPR in mind and a shared working afternoon.',
+    h1: 'A software team for UK businesses, a few hours ahead.',
+    lede: 'We build custom software, web apps and AI automation for companies in the UK, working remotely from India with a real overlap in the working day.',
+    facts: [
+      { term: 'Time difference', text: 'India is 5.5 hours ahead of London in winter and 4.5 hours in summer. Your morning is our afternoon.' },
+      { term: 'Where we are', text: 'Our team is in Bhopal, India, and works with UK clients remotely.' },
+      { term: 'How to start', text: 'A free call, an NDA if you want one, then a written scope priced in GBP.' },
+    ],
+    sections: [
+      {
+        h: 'A working day that overlaps',
+        p: [
+          'Unlike the US, the UK shares several hours of the working day with India. Calls fit your morning, questions get answered the same day, and work finished in our afternoon is waiting for you to review before lunch.',
+          'We agree a regular call slot at the start and send a short written update after each working day, so nothing depends on memory.',
+        ],
+      },
+      {
+        h: 'UK GDPR and where your data lives',
+        p: [
+          'If your software handles personal data about people in the UK, UK GDPR and the Data Protection Act 2018 apply. In practice that shapes consent, retention, access requests and where data is hosted.',
+          'We normally host UK client systems in a UK or EU cloud region, keep access to production data limited and logged, and can work under a data processing agreement your side provides. Your data protection adviser should confirm what applies to you.',
+        ],
+      },
+      {
+        h: 'Fitting the tools UK businesses already use',
+        p: [
+          'Most UK projects connect to something that is already there: Xero, QuickBooks or Sage for accounts, Stripe or GoCardless for payments, and Microsoft 365 or Google Workspace for everyday work. VAT-registered businesses also keep digital records under Making Tax Digital, so billing software should keep its figures clean and exportable.',
+          'We start by mapping those connections, because they usually decide the shape of the build more than the screens do.',
+        ],
+      },
+    ],
+    services: ['custom-software-development', 'ai-automation', 'web-development', 'crm-development'],
+    faqs: [
+      { q: 'Do you have an office in the UK?', a: 'No. Our team is based in Bhopal, India, and works with UK clients remotely. With a 4.5 to 5.5 hour difference, same-day calls are easy to arrange.' },
+      { q: 'Can you invoice in pounds?', a: 'Yes. We can quote and invoice in GBP, with payment milestones agreed before work starts.' },
+      { q: 'Who owns the code?', a: 'You do. The repository and cloud accounts can sit in your name from the first day, and ownership is written into the contract.' },
+    ],
+  },
+  {
     slug: 'dubai',
     name: 'Dubai',
     area: { '@type': 'City', name: 'Dubai' },

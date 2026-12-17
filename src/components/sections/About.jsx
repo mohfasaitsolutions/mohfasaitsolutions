@@ -72,9 +72,9 @@ export default function About() {
                   itemProp="description"
                 >
                   At Mohfasa IT Solutions we build technology that solves real business
-                  challenges. We are a custom software development company in India delivering
+                  challenges. We are a custom software development company in Bhopal, India, delivering
                   AI-powered automation, scalable web and mobile apps, CRM systems, ERP
-                  solutions and cloud infrastructure to clients in India, Dubai and the USA.
+                  solutions and cloud infrastructure to clients in India, Dubai, the UK and the USA.
                 </p>
               </Reveal>
 

@@ -16,7 +16,7 @@ import { pageMeta } from '@/lib/site';
 export const metadata = pageMeta({
   title: { absolute: 'Mohfasa IT Solutions | Custom Software & AI Development' },
   description:
-    'Custom software development company building AI solutions, web and mobile apps, CRM and ERP systems for businesses in India, Dubai and the USA.',
+    'Custom software development company building AI solutions, web and mobile apps, CRM and ERP systems for businesses in Bhopal, India, Dubai, the UK and the USA.',
   path: '/',
 });
 
