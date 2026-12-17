@@ -13,6 +13,7 @@ import ScrollProgress from '../ui/ScrollProgress';
 import ScrollToTop from '../ui/ScrollToTop';
 import { ConsultationProvider } from './Consultation';
 import MobileBar from './MobileBar';
+import CookieConsent from './CookieConsent';
 
 /* Everything that surrounds a page. Page content is passed through as children,
    so it stays server-rendered. */
@@ -61,6 +62,7 @@ export default function SiteShell({ children }) {
       <Footer />
       <ScrollToTop />
       <MobileBar />
+      <CookieConsent />
       <a
         href={SITE.whatsapp}
         target="_blank"

@@ -3,8 +3,10 @@ import PageHero from '@/components/page/PageHero';
 import JsonLd from '@/components/page/JsonLd';
 import { Faq, H2, Section, ServiceRows } from '@/components/page/parts';
 import CTA from '@/components/sections/CTA';
+import Link from 'next/link';
 import ConsultButton from '@/components/ui/ConsultButton';
 import { LOCATIONS, getLocation } from '@/content/locations';
+import { getPost } from '@/content/posts';
 import { getService } from '@/content/services';
 import { serviceSchema } from '@/lib/schema';
 import { pageMeta } from '@/lib/site';
@@ -77,6 +79,24 @@ export default async function LocationPage({ params }) {
           <ServiceRows services={location.services.map(getService)} />
         </div>
       </Section>
+
+      {location.posts?.length > 0 && (
+        <Section tone="bg-canvas-deep">
+          <h2 className={H2}>Guides for {location.name} clients</h2>
+          <ul className="mt-8 grid grid-cols-1 gap-x-12 gap-y-7 md:grid-cols-3">
+            {location.posts.map(getPost).filter(Boolean).map((post) => (
+              <li key={post.slug}>
+                <Link href={`/blog/${post.slug}`} className="group block">
+                  <span className="font-display text-xl leading-snug tracking-display text-ink underline decoration-rule-strong underline-offset-4 transition-colors group-hover:text-copper">
+                    {post.title}
+                  </span>
+                  <span className="mt-2 block text-base leading-relaxed text-ink-muted">{post.description}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )}
 
       <Faq items={location.faqs} />
       <CTA />

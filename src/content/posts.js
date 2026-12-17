@@ -3,6 +3,7 @@
 export const POSTS = [
   {
     slug: 'arabic-english-app-development-dubai',
+    location: 'dubai',
     title: 'Building a Bilingual Arabic and English App for Dubai',
     description:
       'What Dubai and UAE businesses should plan for in a bilingual Arabic and English website or app: right-to-left layouts, fonts, numbers, forms, content and testing.',
@@ -22,6 +23,7 @@ export const POSTS = [
   },
   {
     slug: 'outsourcing-software-development-uk-gdpr',
+    location: 'uk',
     title: 'Outsourcing Software Development from the UK: A GDPR Checklist',
     description:
       'What UK businesses should agree with an offshore software team about personal data: UK GDPR, data processing agreements, hosting regions, access and international transfers.',
@@ -41,6 +43,7 @@ export const POSTS = [
   },
   {
     slug: 'software-for-small-business-in-bhopal',
+    location: 'bhopal',
     title: 'Which Software Does a Small Business in Bhopal Actually Need?',
     description:
       'A practical guide for shops, clinics, restaurants, coaching institutes and traders in Bhopal: when a website, billing software, an app or a CRM is worth paying for.',

@@ -5,6 +5,7 @@ import JsonLd from '@/components/page/JsonLd';
 import { H2, Section, ServiceRows } from '@/components/page/parts';
 import CTA from '@/components/sections/CTA';
 import { POSTS, getPost, readingMinutes } from '@/content/posts';
+import { getLocation } from '@/content/locations';
 import { getService } from '@/content/services';
 import { articleSchema } from '@/lib/schema';
 import { SITE, pageMeta } from '@/lib/site';
@@ -42,6 +43,7 @@ const anchor = (heading) =>
 export default async function PostPage({ params }) {
   const post = getPost((await params).slug);
   if (!post) notFound();
+  const location = post.location ? getLocation(post.location) : null;
   const others = POSTS.filter((p) => p.slug !== post.slug).slice(0, 3);
 
   return (
@@ -117,6 +119,16 @@ export default async function PostPage({ params }) {
           <div className="mt-7">
             <ServiceRows services={[getService(post.service)]} />
           </div>
+          {location && (
+            <p className="mt-7 text-lg">
+              <Link
+                href={`/locations/${location.slug}`}
+                className="text-ink underline decoration-rule-strong underline-offset-4 transition-colors hover:text-copper"
+              >
+                How we work with clients in {location.name}
+              </Link>
+            </p>
+          )}
         </div>
       </Section>
       <CTA />

@@ -9,6 +9,7 @@ import { NAV_LINKS, SITE } from '@/lib/site';
 import { sendToWeb3Forms } from '@/lib/lead';
 import { SERVICES } from '@/content/services';
 import { LOCATIONS } from '@/content/locations';
+import { OPEN_CONSENT_EVENT } from '@/lib/consent';
 import LogoMohfasa from '../ui/LogoMohfasa';
 import { EASE_EXPO, useReducedMotion } from '../motion';
 
@@ -212,6 +213,16 @@ export default function Footer() {
             <Link href="/privacy-policy" className="transition-colors duration-400 hover:text-paper">
               Privacy Policy
             </Link>
+            <Link href="/terms" className="transition-colors duration-400 hover:text-paper">
+              Terms
+            </Link>
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new Event(OPEN_CONSENT_EVENT))}
+              className="transition-colors duration-400 hover:text-paper"
+            >
+              Cookie settings
+            </button>
           </div>
         </div>
       </div>

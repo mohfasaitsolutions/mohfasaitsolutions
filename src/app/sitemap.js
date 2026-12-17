@@ -20,6 +20,7 @@ export default function sitemap() {
     '/blog',
     '/contact',
     '/privacy-policy',
+    '/terms',
   ].map((path) => ({ url: abs(path), lastModified: UPDATED }));
 
   const posts = POSTS.map((p) => ({
