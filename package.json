@@ -17,6 +17,7 @@
     "start": "next start"
   },
   "dependencies": {
+    "@next/third-parties": "^16.5.1",
     "framer-motion": "^12.43.0",
     "lenis": "^1.1.18",
     "next": "^16.5.1",

@@ -1,3 +1,4 @@
+import { GoogleTagManager } from '@next/third-parties/google';
 import { Fraunces, JetBrains_Mono, Manrope } from 'next/font/google';
 import SiteShell from '@/components/layout/SiteShell';
 import JsonLd from '@/components/page/JsonLd';
@@ -34,6 +35,7 @@ export const viewport = { themeColor: '#F4F0E7' };
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${display.variable} ${sans.variable} ${mono.variable}`}>
+      <GoogleTagManager gtmId="GTM-KB3PJRZ4" />
       <body className="overflow-x-clip bg-canvas text-ink">
         {/* Scroll reveals start hidden. Without JavaScript, show everything. */}
         <noscript>
