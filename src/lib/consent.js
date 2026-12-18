@@ -6,6 +6,8 @@
    ad_* values and the policy together. */
 
 export const CONSENT_KEY = 'mohfasa-consent';
+const CHOSEN_AT_KEY = 'mohfasa-consent-at';
+const DAY = 24 * 60 * 60 * 1000;
 export const OPEN_CONSENT_EVENT = 'mohfasa:cookie-settings';
 
 const OPT_IN_REGIONS = [
@@ -39,6 +41,7 @@ export function readChoice() {
 export function saveChoice(value) {
   try {
     localStorage.setItem(CONSENT_KEY, value);
+    localStorage.setItem(CHOSEN_AT_KEY, String(Date.now()));
   } catch {}
   window.gtag?.('consent', 'update', { analytics_storage: value });
   if (value === 'denied') clearAnalyticsCookies();
@@ -54,4 +57,29 @@ function clearAnalyticsCookies() {
     document.cookie = expired;
     document.cookie = `${expired}; domain=.${host}`;
   });
+}
+
+/* Someone who rejected is asked once more after a while: 30 days in most
+   places, 6 months in Europe, where asking more often counts as nagging.
+   Europe is guessed from the browser's time zone; the stored "denied" stays
+   in force until they choose again, so a wrong guess never turns tracking on.
+   An accept is not asked again. */
+export function shouldAskAgain() {
+  try {
+    if (localStorage.getItem(CONSENT_KEY) !== 'denied') return false;
+    const at = Number(localStorage.getItem(CHOSEN_AT_KEY));
+    if (!at) {
+      // Rejected before dates were stored: start counting from now.
+      localStorage.setItem(CHOSEN_AT_KEY, String(Date.now()));
+      return false;
+    }
+    return Date.now() - at > (inEurope() ? 182 : 30) * DAY;
+  } catch {
+    return false;
+  }
+}
+
+function inEurope() {
+  const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+  return zone.startsWith('Europe/') || /^Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe)$/.test(zone);
 }

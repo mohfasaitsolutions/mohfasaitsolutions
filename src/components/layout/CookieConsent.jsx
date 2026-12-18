@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { OPEN_CONSENT_EVENT, readChoice, saveChoice } from '@/lib/consent';
+import { OPEN_CONSENT_EVENT, readChoice, saveChoice, shouldAskAgain } from '@/lib/consent';
 
 const BUTTON =
   'h-11 flex-1 rounded-control border border-espresso px-5 text-sm font-semibold text-ink transition-colors duration-400 hover:bg-espresso hover:text-paper active:translate-y-px';
@@ -12,7 +12,7 @@ export default function CookieConsent() {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    if (!readChoice()) setOpen(true);
+    if (!readChoice() || shouldAskAgain()) setOpen(true);
     const show = () => setOpen(true);
     window.addEventListener(OPEN_CONSENT_EVENT, show);
     return () => window.removeEventListener(OPEN_CONSENT_EVENT, show);
