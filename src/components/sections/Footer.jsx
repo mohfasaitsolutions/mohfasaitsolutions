@@ -180,12 +180,11 @@ export default function Footer() {
 
             <address className="mt-7 space-y-3 text-sm not-italic">
               <a
-                href="mailto:mohfasaitsolutions@gmail.com"
+                href={`mailto:${SITE.email}`}
                 className="flex items-center gap-3 text-paper/60 transition-colors duration-400 hover:text-paper"
-               
               >
                 <FiMail className="h-4 w-4 flex-shrink-0 text-copper" />
-                mohfasaitsolutions@gmail.com
+                {SITE.email}
               </a>
               <a
                 href="tel:+919340401205"

@@ -1,7 +1,7 @@
 export const SITE = {
   url: 'https://mohfasaitsolutions.com',
   name: 'Mohfasa IT Solutions',
-  email: 'mohfasaitsolutions@gmail.com',
+  email: 'info@mohfasaitsolutions.com',
   phone: '+91 93404 01205',
   phoneHref: 'tel:+919340401205',
   whatsapp: 'https://wa.me/919340401205',
