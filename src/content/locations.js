@@ -39,7 +39,7 @@ export const LOCATIONS = [
         ],
       },
     ],
-    posts: ['hire-software-development-company-in-india', 'ai-agents-for-business-where-to-start', 'custom-software-development-cost'],
+    posts: ['mvp-development-what-to-include', 'hire-dedicated-developers-from-india', 'hire-software-development-company-in-india'],
     services: ['ai-automation', 'custom-software-development', 'web-development', 'mobile-app-development'],
     faqs: [
       { q: 'Do you have an office in the USA?', a: 'No. Our team is based in Bhopal, India, and works with US clients remotely, with overlap hours agreed at the start.' },
@@ -84,7 +84,7 @@ export const LOCATIONS = [
         ],
       },
     ],
-    posts: ['outsourcing-software-development-uk-gdpr', 'hire-software-development-company-in-india', 'custom-software-development-cost'],
+    posts: ['outsourcing-software-development-uk-gdpr', 'hire-dedicated-developers-from-india', 'mvp-development-what-to-include'],
     services: ['custom-software-development', 'ai-automation', 'web-development', 'crm-development'],
     faqs: [
       { q: 'Do you have an office in the UK?', a: 'No. Our team is based in Bhopal, India, and works with UK clients remotely. With a 4.5 to 5.5 hour difference, same-day calls are easy to arrange.' },
@@ -128,7 +128,7 @@ export const LOCATIONS = [
         ],
       },
     ],
-    posts: ['arabic-english-app-development-dubai', 'hire-software-development-company-in-india', 'custom-crm-vs-ready-made-crm'],
+    posts: ['arabic-english-app-development-dubai', 'ecommerce-website-development-uae', 'whatsapp-ai-chatbot-for-business'],
     services: ['ecommerce-development', 'crm-development', 'ai-automation', 'web-development'],
     faqs: [
       { q: 'Do you have an office in Dubai?', a: 'No. Our team is based in Bhopal, India, and works with UAE clients remotely. With a 1.5 hour difference, same-day calls are easy to arrange.' },
@@ -172,7 +172,7 @@ export const LOCATIONS = [
         ],
       },
     ],
-    posts: ['hire-software-development-company-in-india', 'custom-crm-vs-ready-made-crm', 'hotel-booking-api-integration'],
+    posts: ['erp-for-small-manufacturers-india', 'whatsapp-ai-chatbot-for-business', 'hire-software-development-company-in-india'],
     services: ['erp-development', 'crm-development', 'ecommerce-development', 'custom-software-development'],
     faqs: [
       { q: 'Can your software connect to Tally?', a: 'In most cases, yes. The method depends on your Tally version and how it is hosted. We check that first, then agree which records sync and how often.' },
@@ -216,7 +216,7 @@ export const LOCATIONS = [
         ],
       },
     ],
-    posts: ['software-for-small-business-in-bhopal', 'custom-software-development-cost', 'custom-crm-vs-ready-made-crm'],
+    posts: ['software-for-small-business-in-bhopal', 'mobile-app-development-bhopal', 'erp-for-small-manufacturers-india'],
     services: ['web-development', 'erp-development', 'mobile-app-development', 'digital-growth'],
     faqs: [
       { q: 'Can we meet before starting a project?', a: 'Yes. Call or message us on +91 93404 01205 to arrange a time in Bhopal.' },

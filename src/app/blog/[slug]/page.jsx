@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import PageHero from '@/components/page/PageHero';
 import JsonLd from '@/components/page/JsonLd';
-import { H2, Section, ServiceRows } from '@/components/page/parts';
+import { Faq, H2, Section, ServiceRows } from '@/components/page/parts';
 import CTA from '@/components/sections/CTA';
 import { POSTS, getPost, readingMinutes } from '@/content/posts';
 import { getLocation } from '@/content/locations';
@@ -21,6 +21,7 @@ export async function generateMetadata({ params }) {
     description: post.description,
     path: `/blog/${post.slug}`,
     type: 'article',
+    ogImage: false,
     publishedTime: post.date,
     modifiedTime: post.updated || post.date,
   });
@@ -60,6 +61,11 @@ export default async function PostPage({ params }) {
         >
           <p className="text-sm text-ink-muted">
             By {SITE.name}, <time dateTime={post.date}>{formatDate(post.date)}</time>.{' '}
+            {post.updated && post.updated !== post.date && (
+              <>
+                Updated <time dateTime={post.updated}>{formatDate(post.updated)}</time>.{' '}
+              </>
+            )}
             {readingMinutes(post)} minute read.
           </p>
         </PageHero>
@@ -100,6 +106,8 @@ export default async function PostPage({ params }) {
           </div>
         </Section>
       </article>
+
+      {post.faqs?.length > 0 && <Faq items={post.faqs} title="Common questions" tone="bg-canvas" />}
 
       <Section tone="bg-canvas-deep" className="grid grid-cols-1 gap-x-16 gap-y-12 lg:grid-cols-12">
         <div className="lg:col-span-5">

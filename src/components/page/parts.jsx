@@ -17,9 +17,9 @@ export function Section({ children, className = '', tone = 'bg-canvas', ...rest 
 }
 
 /* Native <details>, so answers are in the HTML and work without JavaScript. */
-export function Faq({ items, title = 'Questions people ask first' }) {
+export function Faq({ items, title = 'Questions people ask first', tone = 'bg-canvas-deep' }) {
   return (
-    <Section tone="bg-canvas-deep" className="grid grid-cols-1 gap-x-16 gap-y-7 md:gap-y-10 lg:grid-cols-12">
+    <Section tone={tone} className="grid grid-cols-1 gap-x-16 gap-y-7 md:gap-y-10 lg:grid-cols-12">
       <JsonLd graph={[faqPage(items)]} />
       <h2 className={`${H2} lg:col-span-4`}>{title}</h2>
       <div className="space-y-3 lg:col-span-8">

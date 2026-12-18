@@ -19,7 +19,9 @@ export const NAV_LINKS = [
 
 /* Every indexable page builds its metadata here, so none can ship without a
    canonical URL or a share card. */
-export function pageMeta({ title, description, path, type = 'website', ...openGraph }) {
+/* Pass ogImage: false when the route has its own opengraph-image file: an
+   explicit image here would override it. */
+export function pageMeta({ title, description, path, type = 'website', ogImage = true, ...openGraph }) {
   return {
     title,
     description,
@@ -31,7 +33,7 @@ export function pageMeta({ title, description, path, type = 'website', ...openGr
       title: typeof title === 'string' ? title : title.absolute,
       description,
       url: path,
-      images: [{ url: '/og.png', width: 1200, height: 630, alt: SITE.name }],
+      ...(ogImage && { images: [{ url: '/og.png', width: 1200, height: 630, alt: SITE.name }] }),
       ...openGraph,
     },
     twitter: { card: 'summary_large_image' },

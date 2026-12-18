@@ -8,7 +8,7 @@ import { pageMeta } from '@/lib/site';
 export const metadata = pageMeta({
   title: 'Blog: Software, AI and Choosing Partners',
   description:
-    'Plain-language guides on software cost, AI agents, CRM choices, hotel booking APIs and hiring a development company in India.',
+    'Plain-language guides on software cost, AI agents, WhatsApp chatbots, ERP, e-commerce in the UAE, MVPs and hiring developers in India, for businesses in India, Dubai, the UK and the USA.',
   path: '/blog',
 });
 

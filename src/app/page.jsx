@@ -8,6 +8,7 @@ import TechMarquee from '@/components/sections/TechMarquee';
 import Statistics from '@/components/sections/Statistics';
 import Testimonials from '@/components/sections/Testimonials';
 import Leadership from '@/components/sections/Leadership';
+import LatestGuides from '@/components/sections/LatestGuides';
 import CTA from '@/components/sections/CTA';
 import { Faq } from '@/components/page/parts';
 import { HOME_FAQS } from '@/content/faqs';
@@ -33,6 +34,7 @@ export default function HomePage() {
       <Statistics />
       <Testimonials />
       <Leadership />
+      <LatestGuides />
       <Faq items={HOME_FAQS} title="Before you get in touch" />
       <CTA />
     </>
