@@ -25,7 +25,10 @@ export function pageMeta({ title, description, path, type = 'website', ogImage =
   return {
     title,
     description,
-    alternates: { canonical: path },
+    alternates: {
+      canonical: path,
+      types: { 'application/rss+xml': [{ url: '/feed.xml', title: `${SITE.name} guides` }] },
+    },
     openGraph: {
       type,
       siteName: SITE.name,

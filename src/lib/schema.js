@@ -94,8 +94,9 @@ export const articleSchema = (post) => ({
   description: post.description,
   datePublished: post.date,
   dateModified: post.updated || post.date,
-  image: abs('/og.png'),
+  image: abs(`/blog/${post.slug}/opengraph-image`),
   mainEntityOfPage: abs(`/blog/${post.slug}`),
+  inLanguage: 'en',
   author: { '@id': ORG_ID, '@type': 'Organization', name: SITE.name, url: abs('/about') },
   publisher: { '@id': ORG_ID },
 });

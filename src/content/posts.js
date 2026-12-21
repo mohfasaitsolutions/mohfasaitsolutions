@@ -1,6 +1,156 @@
+import { plain } from '@/lib/text';
+
 /* Blog articles. Add a post by adding an entry: the index, sitemap, metadata
    and structured data pick it up. Newest first. */
 export const POSTS = [
+  {
+    slug: 'flutter-vs-react-native',
+    title: 'Flutter or React Native: Which Should Your App Use?',
+    description:
+      'Flutter vs React Native for a business app: how each works, performance, team skills, native features, updates and cost, and when to build fully native instead.',
+    date: '2026-12-21',
+    service: 'mobile-app-development',
+    intro:
+      'Most business apps today are built once and shipped to both Android and iPhone. Flutter and React Native are the two main ways to do that. Both are mature, and the right choice depends more on your team and your product than on benchmarks.',
+    faqs: [
+      { q: 'Is Flutter faster than React Native?', a: 'For most business apps, users will not notice a difference. Both can run smoothly at normal frame rates. Performance problems usually come from how an app is built, such as heavy screens or slow server calls, not from the framework.' },
+      { q: 'Can one codebase really cover Android and iPhone?', a: 'For most screens, yes. Some features still need a little platform-specific code, such as certain payment, Bluetooth or background tasks, and both frameworks support that.' },
+      { q: 'When should an app be fully native?', a: 'When it depends heavily on the device: advanced camera or AR work, complex background processing, deep integration with the watch or car, or when you need each platform\'s newest features on day one.' },
+    ],
+    sections: [
+      { h: 'How each one works', p: ['Flutter, made by Google, uses the Dart language and draws every pixel of the interface with its own rendering engine. The app looks the same on every phone because Flutter paints it.', 'React Native, started by Meta, uses JavaScript or TypeScript and shows the phone\'s own native components. A React Native app picks up the look and behaviour of each platform more naturally.'] },
+      { h: 'Start with your team', p: ['If your company already has React developers for its website, React Native lets them share skills, tools and sometimes code between web and mobile. If you are starting fresh, Flutter is easy to learn and its tooling is consistent. A framework your team knows well beats a theoretically better one they do not.'] },
+      { h: 'Design and branding', p: ['Flutter suits apps with a strong custom design that should look identical everywhere. React Native suits apps that should feel like a normal Android or iPhone app, with each platform\'s familiar controls. Either can do both; this is about which takes less effort.'] },
+      { h: 'Native features', p: ['Camera, location, notifications, payments and biometrics are covered by well-maintained packages in both. For anything unusual, check that a maintained package exists before you choose, or budget for writing the native part yourself in Kotlin or Swift.'] },
+      { h: 'Updates after launch', p: ['Both frameworks release major versions regularly, and Android and iOS change every year. Plan a few days every quarter for upgrades. Skipping them for two years turns a routine update into a small rebuild.', 'React Native apps can ship some fixes without a store release through services such as Expo updates, within the app store rules. Flutter has third-party options for this too. Check the current rules before you rely on it.'] },
+      { h: 'What it means for cost', p: ['One cross-platform codebase usually costs noticeably less than two native apps, and every later change is made once. The saving is smaller if the app is mostly custom device features. Our guide to [what decides software cost](/blog/custom-software-development-cost) explains the bigger cost drivers, which are the same whichever framework you pick.'] },
+      { h: 'A quick way to decide', list: ['React developers in the team, or a React website: lean towards React Native.', 'A highly custom design, or no existing team: Flutter is a safe choice.', 'Heavy device features or platform-first experiences: consider fully native.', 'Unsure: build one difficult screen in your top choice as a short paid trial.'] },
+    ],
+  },
+  {
+    slug: 'shopify-vs-custom-ecommerce-website',
+    location: 'india',
+    title: 'Shopify or a Custom E-commerce Website: What Fits an Indian Business?',
+    description:
+      'Shopify vs a custom-built online store for businesses in India: monthly costs, apps, Razorpay and COD, GST invoices, shipping, B2B pricing, and when a custom store pays off.',
+    date: '2026-12-21',
+    service: 'ecommerce-development',
+    intro:
+      'Shopify can put a good store online in days, and for many Indian brands that is the right start. A custom store costs more up front but stops you paying for features you have to work around. Here is how to tell which side you are on.',
+    faqs: [
+      { q: 'Is Shopify good for small businesses in India?', a: 'Yes, for most businesses with a standard catalogue and retail customers. It handles hosting, security and checkout, and works with Indian payment gateways and shipping apps. Check its current plans and any transaction fees for India before you start.' },
+      { q: 'Can I move from Shopify to a custom store later?', a: 'Yes. Products, customers and orders can be exported. Plan redirects from your old product and category addresses so you keep your search rankings.' },
+      { q: 'Is WooCommerce a middle path?', a: 'It can be. WooCommerce runs on WordPress, gives more control than Shopify and has no platform fee, but you are responsible for hosting, updates and security.' },
+    ],
+    sections: [
+      { h: 'When Shopify is the right choice', p: ['Your products have a few variants such as size and colour, you sell mostly to consumers, and your process is order, pay, ship. Shopify does this well, and the time you save on building can go into products and marketing.'] },
+      { h: 'Count the full monthly cost', p: ['Compare more than the plan price. Add paid apps for reviews, filters, subscriptions, invoices and WhatsApp, which often cost more than the plan itself. Add any transaction fee for using a third-party payment gateway, and the theme. Work out the cost over three years, next to the cost of a custom build.'] },
+      { h: 'Payments, COD and GST', p: ['Indian customers expect UPI, cards and wallets through gateways such as Razorpay, PayU or Cashfree, and many still choose cash on delivery. COD needs rules: order limits, phone confirmation for new customers and a way to block repeat refusals.', 'Every order needs a GST invoice with the right HSN code and place of supply. Check that your store, or an app, produces them correctly, and that the numbers match your accounts.'] },
+      { h: 'When a custom store pays off', list: ['B2B or wholesale pricing that depends on the customer, quantity or contract.', 'A marketplace with several sellers and payouts.', 'Products configured from many options, or made to order.', 'Stock and orders that must sync with your ERP or Tally in real time.', 'App fees and workarounds that already cost more than a build would.'] },
+      { h: 'The middle path: headless', p: ['You can keep Shopify for products, checkout and orders and build your own front end on top of it. You get a faster, fully custom site while Shopify still handles payments and security. It costs more than a theme and less than a full build.'] },
+      { h: 'Shipping and returns', p: ['Aggregators such as Shiprocket connect one store to several couriers and print labels. Whichever platform you pick, set up pincode checks, delivery estimates and a clear returns flow before launch. Returns handled by phone and spreadsheet are where many stores lose money.'] },
+      { h: 'How we would decide', p: ['List your last month\'s orders and every manual step behind them. If Shopify and two or three apps cover them, start there. If the important steps happen outside the store, those steps are what a [custom e-commerce build](/services/ecommerce-development) should handle. Our [fashion e-commerce case study](/work/fashion-ecommerce-platform) shows one such build.'] },
+    ],
+  },
+  {
+    slug: 'website-redesign-without-losing-seo',
+    title: 'Redesigning Your Website Without Losing Google Rankings',
+    description:
+      'A practical SEO checklist for a website redesign or platform move: URL inventory, 301 redirects, content, staging, structured data, launch-day checks and what to watch in Search Console.',
+    date: '2026-12-21',
+    service: 'web-development',
+    intro:
+      'A new website can lose half its search traffic overnight, and it is almost always avoidable. Rankings belong to addresses and content. Keep those, or point the old ones clearly to the new, and Google follows.',
+    faqs: [
+      { q: 'Will a redesign always drop my rankings?', a: 'No. A short wobble of a few weeks is normal while Google recrawls. Large, lasting drops usually come from changed addresses without redirects, removed content or a site that was left blocked from search.' },
+      { q: 'Should I keep my old URLs?', a: 'If they are clean and readable, yes: keeping them is the safest option. If you must change them, redirect each old address to the closest new page with a permanent 301 redirect.' },
+      { q: 'How long should redirects stay in place?', a: 'Treat them as permanent. Links from other sites and bookmarks point to the old addresses for years.' },
+    ],
+    sections: [
+      { h: 'List every page that matters', p: ['Before design starts, export your pages from Google Search Console with their clicks and impressions, and crawl the current site to get every address. Mark the pages that bring traffic, leads or links. Those are the pages you cannot afford to lose.'] },
+      { h: 'Map old addresses to new ones', p: ['For every old URL, write down the new URL it becomes. Where pages are merged, point them to the page that now covers the topic. Do not send everything to the home page: Google treats that much like a missing page.', 'Set up the redirects as permanent 301s on the server, and test the full list before launch.'] },
+      { h: 'Keep the content that ranks', p: ['A cleaner design often trims text, and that text was often why the page ranked. Keep the headings, answers and detail on your best pages, and keep their titles and meta descriptions unless you have a reason to change them.'] },
+      { h: 'Keep the staging site out of Google', p: ['Protect the test site with a password, so it never gets indexed. Then check on launch day that the live site does not carry over a noindex tag or a robots.txt rule blocking search engines. This one mistake causes more lost rankings than any other.'] },
+      { h: 'Carry over the technical details', list: ['Canonical tags pointing to the new addresses.', 'An updated XML sitemap, submitted in Search Console.', 'Structured data such as organisation, breadcrumbs, FAQs and products.', 'Image alt text, internal links and the analytics tag.', 'Fast pages on mobile: check Core Web Vitals before launch, not after.'] },
+      { h: 'The first four weeks', p: ['Watch Search Console daily at first: pages indexed, crawl errors and 404s. Fix any missing redirect as soon as it shows up. Compare clicks for your key pages against the weeks before launch. If you also changed domain, use the Change of Address tool in Search Console.'] },
+      { h: 'Plan SEO into the project', p: ['SEO is cheapest at the start of a redesign, when addresses and page templates are still on paper. We include the URL map and redirects in our [web development](/services/web-development) projects, and our [SEO and digital growth](/services/digital-growth) work picks up from there.'] },
+    ],
+  },
+  {
+    slug: 'reduce-aws-cloud-costs',
+    location: 'usa',
+    title: 'How to Cut Your AWS Bill: Checks for Startups and Small Teams',
+    description:
+      'Practical ways for startups and small teams to reduce AWS costs: finding idle resources, rightsizing, scheduling, Savings Plans, storage, data transfer, logs and budget alerts.',
+    date: '2026-12-21',
+    service: 'cloud-devops',
+    intro:
+      'Cloud bills grow quietly: a test server left running, logs kept forever, a database sized for a launch that never came. Most small teams can cut a meaningful share of their AWS bill without touching their product. These are the checks we run first.',
+    faqs: [
+      { q: 'How much can we usually save?', a: 'It depends on how the account has been run. Accounts that have never been reviewed often have idle resources and oversized servers that are easy to remove. Measure first in Cost Explorer, then decide.' },
+      { q: 'Should we buy Savings Plans straight away?', a: 'Not before cleaning up. Commit only to the steady usage that remains after you remove waste and rightsize, or you lock in paying for things you do not need.' },
+      { q: 'Is moving to another cloud cheaper?', a: 'Rarely, once migration work is counted. Most savings come from how resources are used, which is the same problem on any cloud.' },
+    ],
+    sections: [
+      { h: 'Find out where the money goes', p: ['Open Cost Explorer and group the last three months by service, then by region. Most bills are dominated by a few lines: compute, databases, storage and data transfer. Start with the largest, not the most interesting.', 'Tag resources by project and environment, so next month you can see what production, staging and experiments each cost.'] },
+      { h: 'Remove what nobody uses', list: ['Stopped or forgotten servers, and disks left behind after servers were deleted.', 'Old snapshots and machine images.', 'Load balancers and databases from finished experiments.', 'Unused public IPv4 addresses, which AWS now charges for.', 'Resources running in a region nobody remembers choosing.'] },
+      { h: 'Rightsize what stays', p: ['Look at CPU and memory use over a few weeks. A server that never goes above 15% can usually move to a smaller size. AWS Compute Optimizer suggests sizes from real usage. Newer instance types, including Graviton, often give more for less money, but check that your software supports them.'] },
+      { h: 'Switch off test environments at night', p: ['Development and staging rarely need to run evenings and weekends. Scheduling them to stop outside working hours removes a large share of their running time. Containers and serverless functions that scale to zero help in the same way.'] },
+      { h: 'Storage, logs and data transfer', p: ['Set lifecycle rules to move old files to cheaper storage classes and delete what you no longer need. Set a retention period on CloudWatch logs instead of keeping them forever.', 'Check data transfer and NAT Gateway charges, which surprise many teams. Traffic between availability zones and out to the internet costs money; a CDN in front of your site often reduces it.'] },
+      { h: 'Commit only after cleaning up', p: ['Once usage is steady, Savings Plans or reserved capacity reduce the price of compute you will use anyway. Commit to a level below your current baseline, and review it every few months.'] },
+      { h: 'Keep it from creeping back', p: ['Set AWS Budgets alerts for the whole account and for each environment, so a mistake shows up in days, not at month end. Review the bill monthly for twenty minutes. If you want a second pair of eyes, our [cloud and DevOps team](/services/cloud-devops) reviews accounts for [US companies](/locations/usa) and others.'] },
+    ],
+  },
+  {
+    slug: 'real-estate-crm-dubai',
+    location: 'dubai',
+    title: 'CRM for Real Estate Brokers in Dubai: What It Needs to Handle',
+    description:
+      'What a real estate CRM in Dubai should handle: leads from portals, WhatsApp and ads, fast assignment to agents, listings and permits, off-plan payment plans, commissions and data protection.',
+    date: '2026-12-21',
+    service: 'crm-development',
+    intro:
+      'A Dubai brokerage can receive hundreds of enquiries a week from portals, ads and WhatsApp, and the agent who replies first usually wins. A CRM decides whether those leads become viewings or disappear into personal phones.',
+    faqs: [
+      { q: 'Can a CRM pull leads from Property Finder, Bayut and Dubizzle?', a: 'Usually, yes. Portals offer lead notifications by email, webhook or API depending on your account. A CRM can read these and create a lead with the listing it came from.' },
+      { q: 'Should a brokerage buy a CRM or build one?', a: 'Ready-made real estate CRMs suit many brokerages. Custom makes sense when you also run off-plan sales with payment plans, manage properties, or want the CRM tied closely to your own website and reports.' },
+      { q: 'How do we keep leads when an agent leaves?', a: 'Keep all conversations and contacts in company systems, not personal phones. Use a shared WhatsApp Business setup connected to the CRM, and reassign the agent\'s leads on the day they leave.' },
+    ],
+    sections: [
+      { h: 'Every lead in one place', p: ['Leads arrive from property portals, your website, Meta and Google ads, WhatsApp and walk-ins. The CRM should capture all of them automatically, with the listing or campaign each came from. Without that, you cannot tell which portal or ad is worth its cost.'] },
+      { h: 'Speed of response', p: ['Assign each lead to an agent within seconds, by area, language, property type or rotation. Alert the agent on their phone, and move the lead to someone else if nobody responds within the time you set. Track first-response time per agent; it is one of the most useful numbers a brokerage can watch.'] },
+      { h: 'WhatsApp is the main channel', p: ['Most buyers and tenants want to talk on WhatsApp. Connect it to the CRM so messages are saved against the lead and stay with the company. Our guide to [WhatsApp chatbots for business](/blog/whatsapp-ai-chatbot-for-business) explains the platform, its rules and how an assistant can answer basic questions first.'] },
+      { h: 'Listings and compliance', p: ['Keep listings in the CRM with owner details, documents and status, and publish to portals from one place. Property advertising in Dubai needs the right permits and licensed agents, so store permit and agent registration numbers with each listing. Check current Dubai Land Department and RERA requirements with your compliance adviser.'] },
+      { h: 'Off-plan and payment plans', p: ['Off-plan deals carry payment schedules over months or years. A CRM that tracks each instalment, sends reminders and shows what is due across all buyers saves a great deal of spreadsheet work. This is where ready-made CRMs most often fall short.'] },
+      { h: 'Commissions and reports', list: ['Commission splits between agents, teams and referral partners.', 'Leads, viewings, offers and deals per agent and source.', 'Cost per lead and cost per deal for each portal and campaign.', 'Rental renewals coming up in the next ninety days.'] },
+      { h: 'Data protection', p: ['UAE federal data protection law sets rules on collecting and using personal data, and some free zones have their own. Collect only what you need, control which agents see which clients, and keep an export and deletion process ready. Ask your legal adviser which rules apply to your licence.'] },
+      { h: 'Choosing the setup', p: ['Start by writing down how a lead becomes a deal in your brokerage today. If a ready-made CRM fits it, use it; our comparison of [custom and ready-made CRMs](/blog/custom-crm-vs-ready-made-crm) will help. If not, we build [custom CRMs](/services/crm-development) for brokerages and other businesses [in Dubai](/locations/dubai).'] },
+    ],
+  },
+  {
+    slug: 'ai-automation-for-small-business-uk',
+    location: 'uk',
+    title: 'AI Automation for UK Small Businesses: Where It Pays Off',
+    description:
+      'Practical AI automation for UK small businesses: email and enquiry handling, invoices into Xero or QuickBooks, quotes and reports, plus UK GDPR points, costs and a safe way to start.',
+    date: '2026-12-21',
+    service: 'ai-automation',
+    intro:
+      'For a small business, AI is most useful on the dull, repetitive work that eats an hour of everyone\'s day. It is least useful as a big project with a vague goal. These are the jobs where we see it pay off, and the UK rules to keep in mind.',
+    faqs: [
+      { q: 'Is it legal to use AI with customer data in the UK?', a: 'Yes, if you follow UK GDPR: have a lawful basis, tell people how their data is used, limit what you send, and have a proper agreement with the AI provider. For high-risk uses, carry out a data protection impact assessment.' },
+      { q: 'Will AI replace staff in a small business?', a: 'In practice it usually removes tasks, not people. Staff spend less time on copying, sorting and first drafts, and more on customers and decisions.' },
+      { q: 'How much does AI automation cost to run?', a: 'AI services are charged by use, so the cost depends on volume and how much text each task involves. Measure the cost per task during a pilot and compare it with the staff time it saves.' },
+    ],
+    sections: [
+      { h: 'Jobs where AI earns its keep', list: ['Sorting the shared inbox and drafting replies to common questions.', 'Reading supplier invoices and receipts and preparing them for Xero or QuickBooks.', 'Turning call or meeting notes into summaries and follow-up tasks.', 'Drafting quotes and proposals from your own templates and price list.', 'Answering customer questions on your website from approved content.', 'Qualifying new enquiries and passing good leads to the right person.'] },
+      { h: 'Connect it to the tools you already use', p: ['Most of the value comes from linking AI to software you have: Microsoft 365 or Google Workspace, your accounting package, CRM and website forms. A tool that needs copying and pasting will be dropped within a month. One that works inside your inbox or CRM gets used.'] },
+      { h: 'Keep a person in the loop', p: ['Start with AI drafting and a person approving. Let it act alone only on work it gets right consistently, and never on refunds, legal commitments or anything that cannot be undone. Our guide to [starting with AI agents](/blog/ai-agents-for-business-where-to-start) walks through this step by step.'] },
+      { h: 'UK GDPR points to settle first', list: ['Know which personal data each automation sends to the AI service.', 'Check where the provider processes data and whether it uses it for training.', 'Sign the provider\'s data processing terms.', 'Update your privacy notice to describe the processing.', 'Do a data protection impact assessment for high-risk uses, as the ICO advises.'] },
+      { h: 'Count the cost honestly', p: ['There is a build cost to connect systems and test the automation on your real data, and a running cost per use. Compare both with the hours the task takes today. A task done ten times a day is a better candidate than one done ten times a year.'] },
+      { h: 'A safe way to start', p: ['Pick one task with plenty of real examples and an easy way to check the result. Run it for four weeks with approval, measure time saved and errors, then decide whether to extend it. If you use an outside team, our [UK GDPR checklist for outsourcing](/blog/outsourcing-software-development-uk-gdpr) covers the contract side. We build [AI automation](/services/ai-automation) for [UK businesses](/locations/uk) this way.'] },
+    ],
+  },
   {
     slug: 'whatsapp-ai-chatbot-for-business',
     location: 'india',
@@ -17,12 +167,12 @@ export const POSTS = [
       { q: 'How quickly can a WhatsApp bot go live?', a: 'A narrow bot that answers common questions and passes leads to your team can be ready fairly quickly. Meta business verification, template approval and integration with your systems usually decide the timeline.' },
     ],
     sections: [
-      { h: 'The pieces involved', p: ['A business WhatsApp chatbot runs on the WhatsApp Business Platform, the API version of WhatsApp. You connect a phone number to it, either directly through Meta or through a provider, and verify your business with Meta.', 'Behind the number sits your software: it receives each message, decides what to do, asks an AI model for help where useful, and replies. It can also look things up in your CRM, booking system or order database.'] },
+      { h: 'The pieces involved', p: ['A business WhatsApp chatbot runs on the WhatsApp Business Platform, the API version of WhatsApp. You connect a phone number to it, either directly through Meta or through a provider, and verify your business with Meta.', 'Behind the number sits your software: it receives each message, decides what to do, asks an AI model for help where useful, and replies. It can also look things up in your [CRM](/services/crm-development), booking system or order database.'] },
       { h: 'What it should do first', list: ['Answer the questions your team gets every day: prices, timings, location, documents needed.', 'Collect the details of a new enquiry and pass it to the right person.', 'Give order, booking or appointment status from your own system.', 'Send reminders and confirmations the customer has agreed to receive.'] },
       { h: 'Where a person must take over', p: ['Complaints, refunds, unusual requests and anything the bot is unsure about should go to a person, with the conversation so far attached. Tell customers how to reach a human, and make sure someone actually replies during working hours.'] },
       { h: 'The running cost has two parts', p: ['First, Meta charges for certain messages. Marketing, utility and authentication template messages are charged at rates that depend on the category and the customer\'s country. Replies inside the customer service window, which opens when the customer messages you, are generally free. Meta changes these rules from time to time, so check its current pricing page.', 'Second, the AI model is charged by usage. Short answers cost little; long conversations with many lookups cost more. Measure the cost per resolved conversation during a pilot before rolling it out.'] },
       { h: 'Rules worth knowing before launch', list: ['Customers must opt in before you send them messages they did not ask for.', 'Messages you start, outside the service window, must use templates that Meta approves.', 'Spammy or misleading messages lower your quality rating and can limit your number.', 'Store chat data with the same care as any other personal data.'] },
-      { h: 'A sensible way to start', p: ['Pick one job, such as answering pre-sales questions, and run the bot on it for a few weeks. Read real conversations every week, correct its knowledge, and only then add more jobs. A bot that does one thing reliably earns more trust than one that tries to do everything.'] },
+      { h: 'A sensible way to start', p: ['Pick one job, such as answering pre-sales questions, and run the bot on it for a few weeks. Read real conversations every week, correct its knowledge, and only then add more jobs. Our guide to [starting with AI agents](/blog/ai-agents-for-business-where-to-start) uses the same approach for work beyond WhatsApp. A bot that does one thing reliably earns more trust than one that tries to do everything.'] },
     ],
   },
   {
@@ -45,7 +195,7 @@ export const POSTS = [
       { h: 'Payments customers expect', p: ['Card payments through a local or international gateway are the base. Apple Pay and Google Pay matter on mobile. Buy now, pay later services such as Tabby and Tamara are widely used in the region and can lift conversion on higher-value baskets.', 'Cash on delivery is still common. It brings in buyers who do not trust a new store yet, but raises the cost of failed deliveries, so many stores limit it by order value or area.'] },
       { h: 'VAT and invoices', p: ['The UAE standard VAT rate is 5%. Show consumer prices with VAT included, issue proper tax invoices, and keep records that match your returns. The UAE is also introducing electronic invoicing in phases, so choose order and invoice software that can produce structured invoice data. Ask your tax adviser which dates apply to you.'] },
       { h: 'Addresses and delivery', p: ['Many UAE addresses are described by building, area and landmark rather than a street number. Let customers drop a pin on a map, ask for a mobile number, and confirm details on WhatsApp before dispatch. Offer delivery slots if you can: same-day and next-day delivery are normal expectations in Dubai.'] },
-      { h: 'English and Arabic', p: ['A bilingual store needs both languages in the product data, not only in the menus. Plan Arabic product names, descriptions and search terms, and test the right-to-left layout on phones.'] },
+      { h: 'English and Arabic', p: ['A bilingual store needs both languages in the product data, not only in the menus. Plan Arabic product names, descriptions and search terms, and test the right-to-left layout on phones. Our guide to [building a bilingual Arabic and English app](/blog/arabic-english-app-development-dubai) covers the layout work in detail.'] },
       { h: 'A short pre-launch checklist', list: ['Gateway approved and tested with real cards, including refunds.', 'Prices in AED with VAT included.', 'Delivery fees shown before checkout.', 'Cash on delivery rules decided.', 'Returns policy written in plain language.', 'Order confirmations on email and WhatsApp.'] },
     ],
   },
@@ -65,10 +215,10 @@ export const POSTS = [
       { q: 'How many hours overlap do we get?', a: 'With the UK, India shares several hours of the working day. With the US East Coast, plan for a fixed overlap window, usually your morning and the team\'s evening.' },
     ],
     sections: [
-      { h: 'Dedicated team or fixed project?', p: ['A fixed project suits a defined piece of work: a first version, an integration, a rebuild. A dedicated team suits a product that keeps evolving, where you want the same people learning your codebase month after month.', 'Many startups begin with a fixed first version, then keep the people who built it as a dedicated team.'] },
+      { h: 'Dedicated team or fixed project?', p: ['A fixed project suits a defined piece of work: a first version, an integration, a rebuild. A dedicated team suits a product that keeps evolving, where you want the same people learning your codebase month after month.', 'Many startups begin with a fixed [first version](/blog/mvp-development-what-to-include), then keep the people who built it as a dedicated team.'] },
       { h: 'Meet the actual developers', p: ['Interview the people who will write your code, not only the account manager. Ask them to talk through something they built recently and a mistake they learned from. Ask who replaces them if they leave.'] },
       { h: 'Make them part of your team', list: ['Give them access to your repository, tickets and team chat, not a separate channel.', 'Include them in planning and demos.', 'Review their code the same way you review your own team\'s.', 'Share the reason behind features, not only the specification.'] },
-      { h: 'Get the paperwork right', p: ['The contract should cover intellectual property assignment, confidentiality, data protection, payment terms, notice periods and handover on exit. UK companies handling personal data need a data processing agreement as well. Your own lawyer should review it.'] },
+      { h: 'Get the paperwork right', p: ['The contract should cover intellectual property assignment, confidentiality, data protection, payment terms, notice periods and handover on exit. UK companies handling personal data need a data processing agreement as well; our [UK GDPR checklist for outsourcing](/blog/outsourcing-software-development-uk-gdpr) lists what to cover. Your own lawyer should review it.'] },
       { h: 'Plan the time difference', p: ['India is 4.5 to 5.5 hours ahead of London and 9.5 to 10.5 hours ahead of New York. With the UK, the overlap is comfortable. With the US, fix a daily overlap window and ask for a written update at the end of each Indian working day, so your morning starts with progress rather than questions.'] },
       { h: 'Start with a paid trial', p: ['Two to four weeks on real, bounded work tells you how the team communicates, estimates and handles unclear requirements. Judge them on how they raise problems as much as on the code.'] },
     ],
@@ -92,7 +242,7 @@ export const POSTS = [
       { h: 'Signs you have outgrown your current setup', list: ['Nobody knows the real stock of raw material without walking to the store.', 'Production plans live in one person\'s spreadsheet.', 'You find out a material is short after the job has started.', 'Costing a product takes a day of collecting numbers.', 'Job work sent to other units is tracked on paper.'] },
       { h: 'What an ERP should cover for a manufacturer', p: ['At its core: bills of materials, work orders, raw material issue and return, work in progress, finished goods, and dispatch. Add purchase planning, quality checks and batch or lot tracking if your products need them.', 'The test is simple: from a customer order, can you see what needs to be made, what material it needs, whether you have it, and when it will ship?'] },
       { h: 'GST details that matter', p: ['The system has to apply the right GST, HSN codes and place of supply. Businesses above the turnover limit must issue e-invoices with an IRN from the invoice registration portal, and goods movements above the threshold need e-way bills. If you send material for job work, the records should support your job work returns.'] },
-      { h: 'Keep Tally, connect it', p: ['You do not have to move your accounts. A common setup keeps Tally for the books and connects the ERP to it, so sales, purchases and stock values arrive in Tally without double entry. How the connection works depends on your Tally version and hosting, so check that first.'] },
+      { h: 'Keep Tally, connect it', p: ['You do not have to move your accounts. A common setup keeps Tally for the books and connects the [ERP](/services/erp-development) to it, so sales, purchases and stock values arrive in Tally without double entry. How the connection works depends on your Tally version and hosting, so check that first.'] },
       { h: 'Built for the shop floor', p: ['Supervisors will use the ERP on a tablet or phone, often with gloves, noise and a weak signal. Large buttons, few fields, barcode scanning and Hindi labels make the difference between data that is entered and data that is skipped.'] },
       { h: 'Roll it out in stages', p: ['Start with stock and purchase, because accurate stock is what everything else depends on. Then add production, then costing. Each stage should be working and trusted before the next one starts.'] },
     ],
@@ -113,8 +263,8 @@ export const POSTS = [
       { q: 'Will my app need maintenance after launch?', a: 'Yes. Android and iOS update every year, and app stores require apps to keep up with newer versions. Plan for regular updates, security fixes and server hosting.' },
     ],
     sections: [
-      { h: 'Do you need an app at all?', p: ['An app is worth it when customers use it often: ordering, booking, tracking, learning or managing staff in the field. If people will visit once or twice, a fast mobile website is cheaper and easier to find on Google.'] },
-      { h: 'Android, iPhone or both?', p: ['Most customers in Bhopal use Android phones, many of them entry-level models. Starting on Android often makes sense. Cross-platform frameworks such as Flutter and React Native let one codebase run on both, which keeps the iPhone option open at a lower cost.'] },
+      { h: 'Do you need an app at all?', p: ['An app is worth it when customers use it often: ordering, booking, tracking, learning or managing staff in the field. If people will visit once or twice, a fast [mobile website](/services/web-development) is cheaper and easier to find on Google.'] },
+      { h: 'Android, iPhone or both?', p: ['Most customers in Bhopal use Android phones, many of them entry-level models. Starting on Android often makes sense. Cross-platform frameworks such as [Flutter and React Native](/blog/flutter-vs-react-native) let one codebase run on both, which keeps the iPhone option open at a lower cost.'] },
       { h: 'Ask about the parts you do not see', list: ['The admin panel where your team manages orders, users and content.', 'The server and database, and who pays for hosting.', 'Push notifications, payments and SMS or WhatsApp messages.', 'Hindi and English text.', 'Testing on low-cost Android phones and slow networks.'] },
       { h: 'Ownership questions', list: ['Will the Play Store and App Store accounts be in my business name?', 'Will I receive the full source code?', 'Who owns the server and domain accounts?', 'What happens if we stop working together?'] },
       { h: 'Look at apps they have published', p: ['Ask for apps you can download and try today. Check how they open on an ordinary phone, how they handle no internet, and how recently they were updated.'] },
@@ -142,7 +292,7 @@ export const POSTS = [
       { h: 'What to leave out', list: ['Admin dashboards beyond the minimum your team needs.', 'Multiple user roles, if one will do.', 'Settings pages and customisation.', 'Native apps, if a mobile web app can test the idea.', 'Integrations nobody has asked for yet.'] },
       { h: 'What not to skip', list: ['Security basics: authentication, encrypted connections, backups.', 'Analytics that show whether people complete the core job.', 'A simple way for users to send feedback.', 'Clean code and a repository in your name.'] },
       { h: 'Decide how you will judge it', p: ['Before building, agree what result would mean the idea works: a share of users completing the core job, people coming back, or paying. Without a test, every result looks encouraging.'] },
-      { h: 'Plan the second version now', p: ['Keep a list of everything you cut. After launch, real usage will tell you which items matter. Usually it is fewer than expected, and something nobody predicted takes their place.'] },
+      { h: 'Plan the second version now', p: ['Keep a list of everything you cut. It is also the clearest way to [control what the build costs](/blog/custom-software-development-cost). After launch, real usage will tell you which items matter. Usually it is fewer than expected, and something nobody predicted takes their place.'] },
     ],
   },
   {
@@ -167,7 +317,7 @@ export const POSTS = [
       { h: 'Forms, names and addresses', p: ['Let people type in either language. Names may not split neatly into first and last. UAE addresses often use building, area and landmark rather than a street number, and many customers will expect to confirm details on WhatsApp.'] },
       { h: 'Content is a separate job', p: ['Machine translation is a draft, not a finished text. Plan for a native Arabic writer or reviewer to approve the final wording, especially for legal pages, prices and marketing copy. Keep both languages in one content system so they never drift apart.'] },
       { h: 'Search in both languages', p: ['People in the UAE search in English and in Arabic. Each language version needs its own page address, titles and descriptions, with hreflang tags telling Google which page is which. Otherwise one version can push the other out of the results.'] },
-      { h: 'A checklist before launch', list: ['Every screen checked in both directions, on a phone.', 'Mixed text tested: Arabic sentences with numbers, codes and English brand names.', 'Arabic copy approved by a native speaker.', 'AED prices and 5% VAT shown correctly.', 'Language choice remembered between visits.'] },
+      { h: 'A checklist before launch', list: ['Every screen checked in both directions, on a phone.', 'Mixed text tested: Arabic sentences with numbers, codes and English brand names.', 'Arabic copy approved by a native speaker.', 'AED prices and 5% VAT shown correctly (see our guide to [e-commerce in the UAE](/blog/ecommerce-website-development-uae)).', 'Language choice remembered between visits.'] },
     ],
   },
   {
@@ -191,7 +341,7 @@ export const POSTS = [
       { h: 'Decide where the data lives', p: ['Hosting in a UK or EU cloud region keeps the data itself in a familiar legal setting. If anyone abroad can view or process it, that can count as an international transfer, and you may need safeguards such as the International Data Transfer Agreement or the UK addendum to the EU standard contractual clauses. Your data protection adviser can tell you what fits.'] },
       { h: 'Build privacy into the product', list: ['Collect only the fields you need.', 'Record consent where you rely on it.', 'Set retention periods and delete data when they end.', 'Make access and deletion requests easy to answer.', 'Encrypt data in transit and at rest.'] },
       { h: 'Plan for something going wrong', p: ['Agree how quickly the team must tell you about a security incident. Under UK GDPR, a reportable breach must usually reach the ICO within 72 hours of you becoming aware of it, so your supplier cannot take a week to mention it.'] },
-      { h: 'Own the accounts and the code', p: ['Keep the cloud account, repository and domain in your company name, with the supplier invited as a user. If you change supplier, you remove their access and nothing is held hostage.'] },
+      { h: 'Own the accounts and the code', p: ['Keep the cloud account, repository and domain in your company name, with the supplier invited as a user. If you change supplier, you remove their access and nothing is held hostage. For setting up the team itself, see [hiring dedicated developers from India](/blog/hire-dedicated-developers-from-india).'] },
       { h: 'Questions to ask any offshore team', list: ['Who will be able to see personal data, and from where?', 'Will you sign our data processing agreement?', 'Which cloud region will you host in?', 'How do you handle test data?', 'How soon will you tell us about a security incident?'] },
     ],
   },
@@ -212,10 +362,10 @@ export const POSTS = [
     ],
     sections: [
       { h: 'Start with being found', p: ['Before any software, make sure customers can find you. A complete Google Business Profile with your correct address, hours, phone number and photos brings more calls than most websites do. It is free, and you can set it up yourself.'] },
-      { h: 'When a website is worth it', p: ['A small, fast website pays off when customers compare options before calling: clinics, coaching institutes, hotels, interior designers, builders and B2B suppliers. It should list your services, show real photos, give your location and have a WhatsApp button. Five good pages beat thirty empty ones.'] },
+      { h: 'When a website is worth it', p: ['A small, fast [website](/services/web-development) pays off when customers compare options before calling: clinics, coaching institutes, hotels, interior designers, builders and B2B suppliers. It should list your services, show real photos, give your location and have a WhatsApp button. Five good pages beat thirty empty ones.'] },
       { h: 'Billing and stock', p: ['If you still write bills by hand or track stock in a register, GST-ready billing software is usually the first real saving. Many ready-made tools are good enough for one shop. Custom software makes sense when you have several branches, a warehouse, special pricing rules or a process the ready-made tools cannot follow.'] },
-      { h: 'An app, or not?', p: ['Customers rarely install an app for a business they visit once a month. An app is worth building when people order or book often, such as food, groceries, salons or a coaching institute with daily updates. Otherwise a mobile-friendly website does the same job for less.'] },
-      { h: 'Keeping track of enquiries', p: ['If leads come from calls, WhatsApp, Instagram and walk-ins, they get lost. A simple CRM, even a shared sheet at first, that records every enquiry and the next follow-up date often brings in more business than advertising does.'] },
+      { h: 'An app, or not?', p: ['Customers rarely install an app for a business they visit once a month. An app is worth building when people order or book often, such as food, groceries, salons or a coaching institute with daily updates. Otherwise a mobile-friendly website does the same job for less. If you do need one, read [what to ask before hiring an app developer in Bhopal](/blog/mobile-app-development-bhopal).'] },
+      { h: 'Keeping track of enquiries', p: ['If leads come from calls, WhatsApp, Instagram and walk-ins, they get lost. A simple [CRM](/blog/custom-crm-vs-ready-made-crm), even a shared sheet at first, that records every enquiry and the next follow-up date often brings in more business than advertising does.'] },
       { h: 'A sensible order', list: ['Google Business Profile and reviews.', 'A small website with WhatsApp contact.', 'Billing and stock software.', 'Enquiry tracking or a CRM.', 'An app or custom system, once the basics work.'] },
       { h: 'Get help locally', p: ['A team in Bhopal can visit, see how your counter, kitchen or office actually works, and train your staff in person in Hindi or English. Ask any company you speak to for a small first step, not a large package.'] },
     ],
@@ -243,7 +393,7 @@ export const POSTS = [
       { h: 'What happens after launch', p: ['Software keeps costing money after it goes live: hosting, security updates, fixes and improvements. Ask for an estimate of the yearly running cost next to the build cost. The cheapest build is sometimes the most expensive to keep.'] },
       { h: 'Fixed price or time and materials?', p: ['A fixed price suits a small, well-defined project. The risk sits with the supplier, so the quote includes a margin for the unknown, and changes are charged separately.', 'Time and materials suits a product that will change as you learn. You pay for the work done, so you need regular demos and the right to stop. Many projects mix the two: a fixed-price discovery stage, then development in short paid stages.'] },
       { h: 'How to get quotes you can compare', list: ['Send every company the same two-page brief.', 'State the problem and the result you want, not only a list of features.', 'Ask what is excluded from the price.', 'Ask which assumptions would change the number.', 'Ask to pay by milestone, with working software at each one.'] },
-      { h: 'A smaller first version is the best discount', p: ['The most reliable way to reduce cost is to build less at first. Pick the part that solves the most expensive problem, use it, then decide what comes next. Features that looked essential on paper often turn out not to be.'] },
+      { h: 'A smaller first version is the best discount', p: ['The most reliable way to reduce cost is to [build less at first](/blog/mvp-development-what-to-include). Pick the part that solves the most expensive problem, use it, then decide what comes next. Features that looked essential on paper often turn out not to be.'] },
     ],
   },
   {
@@ -268,8 +418,8 @@ export const POSTS = [
       { h: 'Put these points in the contract', list: ['Who owns the code, and from what moment.', 'Confidentiality, for both sides.', 'Payment by milestone, linked to working software.', 'How changes are requested and priced.', 'What support is included after launch.', 'How either side can end the agreement, and what is handed over.'] },
       { h: 'Plan the time zone properly', p: ['India is 1.5 hours ahead of Dubai, so UAE clients share most of the day. London is 4.5 to 5.5 hours behind, which still leaves a shared morning. For New York the gap is 9.5 to 10.5 hours, depending on daylight saving. That works if you fix an overlap window and insist on written updates. It fails if every question waits for a call.'] },
       { h: 'Start with something small', p: ['A paid trial of two to four weeks tells you more than any proposal. Choose a real piece of work with a clear finish. Watch how the team handles unclear requirements and bad news.'] },
-      { h: 'Red flags', list: ['A firm price before anyone has asked about your users.', 'Yes to every request, with no questions.', 'No working demo for weeks at a time.', 'Reluctance to give you access to the code.', 'A guarantee of Google rankings or a set number of downloads.'] },
-      { h: 'What a good answer sounds like', p: ['Good partners disagree with you sometimes. If a company tells you a feature is not worth its cost, or that a ready-made tool would do, it is thinking about your result and not only its invoice.'] },
+      { h: 'Red flags', list: ['A firm price before anyone has asked about your users (see [what decides the cost of custom software](/blog/custom-software-development-cost)).', 'Yes to every request, with no questions.', 'No working demo for weeks at a time.', 'Reluctance to give you access to the code.', 'A guarantee of Google rankings or a set number of downloads.'] },
+      { h: 'What a good answer sounds like', p: ['Good partners disagree with you sometimes. If a company tells you a feature is not worth its cost, or that a [ready-made tool](/blog/custom-crm-vs-ready-made-crm) would do, it is thinking about your result and not only its invoice.'] },
     ],
   },
   {
@@ -288,7 +438,7 @@ export const POSTS = [
     ],
     sections: [
       { h: 'What makes something an agent', p: ['A chatbot answers. An agent does something: it looks up an order, updates a record, books a slot or drafts a reply in your helpdesk. That ability to act is what makes agents useful, and also why they need limits.'] },
-      { h: 'Tasks that suit an agent', p: ['Look for work that is frequent, follows a pattern and is easy to check.'], list: ['Answering common customer questions from approved content.', 'Reading invoices, forms or CVs and entering the details.', 'Sorting incoming enquiries and asking the first few questions.', 'Summarising calls and updating the CRM.', 'Finding answers in internal documents.'] },
+      { h: 'Tasks that suit an agent', p: ['Look for work that is frequent, follows a pattern and is easy to check.'], list: ['Answering common customer questions from approved content, for example on [WhatsApp](/blog/whatsapp-ai-chatbot-for-business).', 'Reading invoices, forms or CVs and entering the details.', 'Sorting incoming enquiries and asking the first few questions.', 'Summarising calls and updating the CRM.', 'Finding answers in internal documents.'] },
       { h: 'Tasks to leave alone for now', p: ['Avoid starting with rare decisions that carry serious consequences, such as legal commitments, medical advice or large payments. Avoid tasks where nobody can agree what a good answer looks like, because you will not be able to measure the agent either.'] },
       { h: 'Step one: collect real examples', p: ['Gather fifty to a hundred real cases with the correct result for each. This is dull work, and it is the most valuable part of the project. It becomes the test every version has to pass.'] },
       { h: 'Step two: let it draft, not send', p: ['Run the agent beside your team. It prepares an answer and a person approves or corrects it. The corrections show you where it is weak, and customers are never exposed to a bad reply.'] },
@@ -318,7 +468,7 @@ export const POSTS = [
       { h: 'The dangerous moment: paid, but not booked', p: ['Suppose payment succeeds and the booking request times out. You do not know whether the hotel has the reservation. Trying again blindly can create two bookings.'], list: ['Save every booking attempt before calling the supplier.', 'After a timeout, check the status before trying again.', 'Set a rule for automatic refunds.', 'Alert a person when a case stays unresolved.'] },
       { h: 'Cancellation rules are part of the product', p: ['Each rate carries its own cancellation policy, with deadlines and charges. Show it before payment in plain language, and store the exact policy that applied at the time of booking. It will settle most disputes.'] },
       { h: 'The same hotel, listed twice', p: ['If you use more than one supplier, the same property appears under different names and codes. Matching them takes a mix of location, name and manual review. With a single supplier you can leave this until later.'] },
-      { h: 'Plan the back office too', p: ['Your team needs to find bookings, resend vouchers, process refunds and compare supplier invoices with payments received. Leave this out and they will be doing it in spreadsheets from the first week.'] },
+      { h: 'Plan the back office too', p: ['Your team needs to find bookings, resend vouchers, process refunds and compare supplier invoices with payments received. Leave this out and they will be doing it in spreadsheets from the first week. For an example, see the [hotel booking site we built on the TBO API](/work/hotel-booking-platform).'] },
       { h: 'Before you sign with a supplier', list: ['What deposit or credit terms apply?', 'Is there a test environment with realistic data?', 'What certification is needed before going live?', 'What are the request limits?', 'Who do you call when a guest is at reception and the hotel cannot find the booking?'] },
     ],
   },
@@ -340,7 +490,7 @@ export const POSTS = [
       { h: 'Choose ready-made when your process is ordinary', p: ['If you capture leads, call them, send a quote and close the deal, products such as HubSpot, Zoho and Salesforce already do this well. You can start this week, and someone else maintains it.', 'The usual reason these fail is poor setup, not missing features. Spend a little time removing fields and stages you do not need.'] },
       { h: 'Choose custom when the CRM is your operation', p: ['Custom starts to make sense when a customer record is only the beginning.'], list: ['A sale triggers production, site visits, inspections or donor reports.', 'Pricing depends on rules a standard product cannot express.', 'Many people need access, and per-user fees add up.', 'Data has to stay on infrastructure you control.', 'You already pay for several add-ons to make a standard CRM fit.'] },
       { h: 'Compare the cost over three years', p: ['Comparing a monthly fee with a build price is misleading. Look at three years for both.'], list: ['Ready-made: licences for every user, add-ons, setup, and staff time spent on workarounds.', 'Custom: build, hosting, maintenance and improvements.'] },
-      { h: 'The middle path', p: ['You can keep a standard CRM for the sales pipeline and build only what is missing, connected through its API. Quotation tools, customer portals and reporting are common examples. It is cheaper than a full build, and easy to undo if your needs change.'] },
+      { h: 'The middle path', p: ['You can keep a standard CRM for the sales pipeline and [build only what is missing](/services/crm-development), connected through its API. Quotation tools, customer portals and reporting are common examples. It is cheaper than a full build, and easy to undo if your needs change.'] },
       { h: 'A quick test', p: ['Write down your last ten sales, step by step, including what happened after the customer said yes. Then try to run two of them through a free trial of a ready-made CRM.', 'If it fits with small changes, buy it. If you keep leaving the tool to do the important part somewhere else, that part is what you should build.'] },
       { h: 'Whichever you choose', p: ['Give one person responsibility for the CRM. Keep required fields to a minimum. Make sure the team gets something back, such as reminders or a faster quote. A CRM that only helps the manager will be empty within three months.'] },
     ],
@@ -349,9 +499,23 @@ export const POSTS = [
 
 export const getPost = (slug) => POSTS.find((p) => p.slug === slug);
 
-export const readingMinutes = (post) => {
-  const words = [post.intro, ...post.sections.flatMap((s) => [s.h, ...(s.p || []), ...(s.list || [])])]
-    .join(' ')
-    .split(/\s+/).length;
-  return Math.max(1, Math.round(words / 220));
-};
+/* Plain text of a post, links reduced to their words. */
+export const postText = (post) =>
+  [post.intro, ...post.sections.flatMap((s) => [s.h, ...(s.p || []), ...(s.list || [])])]
+    .map(plain)
+    .join(' ');
+
+export const readingMinutes = (post) =>
+  Math.max(1, Math.round(postText(post).split(/\s+/).length / 220));
+
+/* Guides on the same service first, then the same market, then the newest.
+   The sort is stable, so ties keep POSTS order (newest first). */
+export const relatedPosts = (post, count = 3) =>
+  POSTS.filter((p) => p.slug !== post.slug)
+    .map((p) => ({
+      p,
+      score: (p.service === post.service ? 2 : 0) + (post.location && p.location === post.location ? 1 : 0),
+    }))
+    .sort((a, b) => b.score - a.score)
+    .slice(0, count)
+    .map(({ p }) => p);

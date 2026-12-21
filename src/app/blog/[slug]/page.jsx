@@ -4,7 +4,8 @@ import PageHero from '@/components/page/PageHero';
 import JsonLd from '@/components/page/JsonLd';
 import { Faq, H2, Section, ServiceRows } from '@/components/page/parts';
 import CTA from '@/components/sections/CTA';
-import { POSTS, getPost, readingMinutes } from '@/content/posts';
+import RichText from '@/components/page/RichText';
+import { POSTS, getPost, readingMinutes, relatedPosts } from '@/content/posts';
 import { getLocation } from '@/content/locations';
 import { getService } from '@/content/services';
 import { articleSchema } from '@/lib/schema';
@@ -45,7 +46,7 @@ export default async function PostPage({ params }) {
   const post = getPost((await params).slug);
   if (!post) notFound();
   const location = post.location ? getLocation(post.location) : null;
-  const others = POSTS.filter((p) => p.slug !== post.slug).slice(0, 3);
+  const others = relatedPosts(post);
 
   return (
     <>
@@ -91,12 +92,16 @@ export default async function PostPage({ params }) {
                 </h2>
                 <div className="mt-4 max-w-[65ch] space-y-4 text-lg leading-relaxed text-ink-muted">
                   {s.p?.map((p) => (
-                    <p key={p}>{p}</p>
+                    <p key={p}>
+                      <RichText text={p} />
+                    </p>
                   ))}
                   {s.list && (
                     <ul className="list-disc space-y-2.5 pl-5 marker:text-copper">
                       {s.list.map((item) => (
-                        <li key={item}>{item}</li>
+                        <li key={item}>
+                          <RichText text={item} />
+                        </li>
                       ))}
                     </ul>
                   )}
