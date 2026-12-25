@@ -26,7 +26,7 @@ export default function ContactPage() {
           <h2 className="mb-6 font-display text-2xl leading-tight tracking-display text-ink">
             Send your requirement
           </h2>
-          <LeadForm />
+          <LeadForm formName="contact_page" />
         </div>
       }
     >

@@ -85,6 +85,8 @@ function getLanding() {
   }
 }
 
+/* Resolves true once at least one delivery succeeded, false for a bot caught
+   by the honeypot. */
 export async function submitLead({ name, phone, email, service, message, website }) {
   const landing = getLanding();
   const lead = {
@@ -98,7 +100,7 @@ export async function submitLead({ name, phone, email, service, message, website
     referrer: landing.referrer || '',
     website, // honeypot: people never see it, bots fill it in
   };
-  if (lead.website) return;
+  if (lead.website) return false;
 
   const digits = phone.replace(/\D/g, '');
   const results = await Promise.allSettled([
@@ -119,4 +121,5 @@ export async function submitLead({ name, phone, email, service, message, website
   ]);
 
   if (results.every((r) => r.status === 'rejected')) throw results[0].reason;
+  return true;
 }

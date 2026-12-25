@@ -1,3 +1,4 @@
+import RichText from '@/components/page/RichText';
 import { notFound } from 'next/navigation';
 import PageHero from '@/components/page/PageHero';
 import JsonLd from '@/components/page/JsonLd';
@@ -66,7 +67,9 @@ export default async function LocationPage({ params }) {
               </h2>
               <div className="max-w-[65ch] space-y-5 text-lg leading-relaxed text-ink-muted lg:col-span-7">
                 {s.p.map((p) => (
-                  <p key={p}>{p}</p>
+                  <p key={p}>
+                    <RichText text={p} />
+                  </p>
                 ))}
               </div>
             </div>

@@ -27,7 +27,7 @@ export const SERVICES = [
     ],
     approachTitle: 'Start with the process that hurts most',
     approach: [
-      'Replacing everything at once is the most common way custom software projects fail. We look for the single process that costs you the most time or money, build that first, and put it in front of real users.',
+      'Replacing everything at once is the most common way custom software projects fail. We look for the single process that costs you the most time or money, build that first as a [focused first version](/blog/mvp-development-what-to-include), and put it in front of real users.',
       'Once that part is in daily use, the next module is easier to define, because people are reacting to something real rather than imagining it. You can also stop at any module and still have a working system.',
     ],
     faqs: [
@@ -101,7 +101,7 @@ export const SERVICES = [
     ],
     approachTitle: 'Speed and search are design decisions',
     approach: [
-      'A site cannot be made fast at the end. We set limits for page weight early, size images properly and avoid loading scripts that nobody needs. The same choices make pages easier for search engines to read.',
+      'A site cannot be made fast at the end. We set limits for page weight early, size images properly and avoid loading scripts that nobody needs. The same choices make pages easier for search engines to read, and they are one reason to [compare Next.js and WordPress](/blog/nextjs-vs-wordpress-business-website) before choosing a platform.',
       'If you already have a website, we map every old address to its new one before launch. Skipping that step is one of the easiest ways to lose search traffic you spent years earning.',
     ],
     faqs: [
@@ -138,8 +138,8 @@ export const SERVICES = [
     ],
     approachTitle: 'Shopify or custom? It depends on your catalogue',
     approach: [
-      'For a straightforward catalogue, Shopify gets you selling quickly and we will recommend it. A custom build earns its cost when you have unusual pricing, a B2B approval process, many sellers or a product that does not fit a standard template.',
-      'Either way, we spend real attention on the admin side. A store is updated every day, and if that is slow or confusing the storefront goes stale.',
+      'For a straightforward catalogue, Shopify gets you selling quickly and we will recommend it; our [Shopify vs custom e-commerce comparison](/blog/shopify-vs-custom-ecommerce-website) shows where the line falls. A custom build earns its cost when you have unusual pricing, a B2B approval process, many sellers or a product that does not fit a standard template.',
+      'Either way, we spend real attention on the admin side, as we did for the [fashion e-commerce platform](/work/fashion-ecommerce-platform) whose team manages products and content in its own panel. A store is updated every day, and if that is slow or confusing the storefront goes stale.',
     ],
     faqs: [
       { q: 'Which payment gateways can you integrate?', a: 'It depends on where you sell. Common choices are Razorpay and UPI in India, Telr, Network International or Stripe in the UAE, and Stripe or PayPal in the USA. We confirm availability for your business type first.' },
@@ -213,7 +213,7 @@ export const SERVICES = [
     approachTitle: 'Adoption is the hard part',
     approach: [
       'CRM projects often fail because the tool asks salespeople for more than it gives them. We watch how your team works, remove fields that nobody uses in a decision, and make logging an update quick from a phone.',
-      'We also help you decide whether custom is right. If a standard CRM with good setup would do the job, that is the cheaper answer.',
+      'We also help you decide whether custom is right. If a standard CRM with good setup would do the job, that is the cheaper answer. Our guide to [choosing a custom or ready-made CRM](/blog/custom-crm-vs-ready-made-crm) walks through the test.',
     ],
     faqs: [
       { q: 'Should I choose a custom CRM or Salesforce, HubSpot or Zoho?', a: 'A standard CRM suits a standard sales process. Custom fits better when your process is unusual, when per-user fees are high for your team size, or when the CRM has to be part of a larger internal system.' },
@@ -286,7 +286,7 @@ export const SERVICES = [
     ],
     approachTitle: 'The simplest setup that will hold',
     approach: [
-      'Not every product needs Kubernetes. Complex infrastructure has to be maintained, and for many companies a small managed setup is cheaper and more dependable. We start with the simplest design that meets your traffic and recovery needs.',
+      'Not every product needs Kubernetes. Complex infrastructure has to be maintained, and for many companies a small managed setup is cheaper and more dependable. We start with the simplest design that meets your traffic and recovery needs, then [review the AWS bill](/blog/reduce-aws-cloud-costs) so costs do not creep up.',
       'Accounts stay in your name, and everything is documented, so you are never locked in to us.',
     ],
     faqs: [

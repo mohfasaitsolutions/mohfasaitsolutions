@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useState } from 'react';
 import { FiAlertCircle, FiCheckCircle, FiLoader } from 'react-icons/fi';
+import { track } from '@/lib/analytics';
 import { SITE } from '@/lib/site';
 import { DIAL_CODES, SERVICE_OPTIONS, submitLead } from '@/lib/lead';
 
@@ -26,7 +27,8 @@ function guessDialCode() {
    Name, phone and requirement are required; email is optional on purpose.
    ========================================================================== */
 
-export default function LeadForm({ autoFocus = false }) {
+/* formName labels the lead in analytics: where the form was, never what was typed. */
+export default function LeadForm({ autoFocus = false, formName = 'lead_form' }) {
   const id = useId();
   const [form, setForm] = useState(EMPTY);
   const [code, setCode] = useState('+91');
@@ -54,7 +56,8 @@ export default function LeadForm({ autoFocus = false }) {
     setPhoneError('');
     setStatus('sending');
     try {
-      await submitLead({ ...form, phone, service: form.service || 'Not sure yet' });
+      const sent = await submitLead({ ...form, phone, service: form.service || 'Not sure yet' });
+      if (sent) track('generate_lead', { form_name: formName });
       setStatus('done');
     } catch (err) {
       console.error('Lead form error:', err);

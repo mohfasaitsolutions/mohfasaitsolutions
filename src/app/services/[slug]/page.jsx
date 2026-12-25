@@ -1,3 +1,4 @@
+import RichText from '@/components/page/RichText';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import PageHero from '@/components/page/PageHero';
@@ -82,7 +83,9 @@ export default async function ServicePage({ params }) {
           <h2 className={H2}>{service.approachTitle}</h2>
           <div className="mt-7 space-y-5 text-lg leading-relaxed text-ink-muted">
             {service.approach.map((p) => (
-              <p key={p}>{p}</p>
+              <p key={p}>
+                <RichText text={p} />
+              </p>
             ))}
           </div>
         </Reveal>

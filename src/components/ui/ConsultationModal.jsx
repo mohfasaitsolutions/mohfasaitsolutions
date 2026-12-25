@@ -82,7 +82,7 @@ export default function ConsultationModal({ isOpen, onClose }) {
             <p className="mb-7 mt-3 text-sm leading-relaxed text-ink-muted">
               Tell us what you need and we will call you back within 24 hours.
             </p>
-            <LeadForm autoFocus />
+            <LeadForm autoFocus formName="consultation_modal" />
           </motion.div>
         </div>
       )}

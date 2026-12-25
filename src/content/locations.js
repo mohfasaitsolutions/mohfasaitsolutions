@@ -80,7 +80,7 @@ export const LOCATIONS = [
         h: 'Fitting the tools UK businesses already use',
         p: [
           'Most UK projects connect to something that is already there: Xero, QuickBooks or Sage for accounts, Stripe or GoCardless for payments, and Microsoft 365 or Google Workspace for everyday work. VAT-registered businesses also keep digital records under Making Tax Digital, so billing software should keep its figures clean and exportable.',
-          'We start by mapping those connections, because they usually decide the shape of the build more than the screens do.',
+          'We start by mapping those connections, because they usually decide the shape of the build more than the screens do. [AI automation for UK small businesses](/blog/ai-automation-for-small-business-uk) pays off for the same reason: it works inside those tools.',
         ],
       },
     ],
@@ -124,7 +124,7 @@ export const LOCATIONS = [
       {
         h: 'Where custom software helps most',
         p: [
-          'Trading and retail companies often need e-commerce, inventory and CRM working as one. Hospitality and travel businesses need booking systems and the integrations behind them. Service companies gain most from automation, so that enquiries on WhatsApp and the website get an answer at any hour.',
+          'Trading and retail companies often need e-commerce, inventory and CRM working as one. Hospitality and travel businesses need [booking systems and the supplier integrations behind them](/blog/hotel-booking-api-integration). Service companies gain most from automation, so that enquiries on WhatsApp and the website get an answer at any hour.',
         ],
       },
     ],
@@ -161,7 +161,7 @@ export const LOCATIONS = [
       {
         h: 'Proof close to home',
         p: [
-          "For one client we built a hotel booking platform covering hotels across India, using TBO's hotel API. It went live and started earning revenue.",
+          "For one client we built a [hotel booking platform](/work/hotel-booking-platform) covering hotels across India, using TBO's hotel API. It went live and started earning revenue.",
           'That kind of project is typical of what we like: complicated data behind the scenes, and a simple screen in front of the customer.',
         ],
       },
@@ -205,7 +205,7 @@ export const LOCATIONS = [
       {
         h: 'Who we can help',
         p: [
-          'Clinics that need appointments and records. Restaurants and hotels that want direct orders and bookings. Traders and manufacturers who need stock and billing under control. Coaching institutes managing fees and attendance, and NGOs tracking donors and programmes.',
+          'Clinics that need [appointments and patient records](/blog/clinic-management-software-india). Restaurants and hotels that want [direct orders](/blog/restaurant-online-ordering-system-india) and bookings. Traders and manufacturers who need stock and billing under control. [Coaching institutes managing fees and attendance](/blog/coaching-institute-app-bhopal), and NGOs tracking donors and programmes.',
           'If your business is not on that list, call us anyway. The first conversation is free.',
         ],
       },

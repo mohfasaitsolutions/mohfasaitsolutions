@@ -16,6 +16,7 @@ export default {
     return [
       { source: '/home', destination: '/', permanent: true },
       { source: '/index.html', destination: '/', permanent: true },
+      { source: '/terms-of-service', destination: '/terms', permanent: true },
     ];
   },
 };

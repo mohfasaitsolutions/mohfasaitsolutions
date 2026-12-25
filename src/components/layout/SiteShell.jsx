@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import Lenis from 'lenis';
 import { FaWhatsapp } from 'react-icons/fa6';
 import { SITE } from '@/lib/site';
+import { trackContactClicks } from '@/lib/analytics';
 import { rememberLanding } from '@/lib/lead';
 import { useReducedMotion } from '../motion';
 import Navbar from '../sections/Navbar';
@@ -23,6 +24,7 @@ export default function SiteShell({ children }) {
   const lenisRef = useRef(null);
 
   useEffect(() => rememberLanding(), []);
+  useEffect(() => trackContactClicks(), []);
 
   useEffect(() => {
     if (reduced) return;
