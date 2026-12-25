@@ -4,10 +4,165 @@ import { plain } from '@/lib/text';
    and structured data pick it up. Newest first. */
 export const POSTS = [
   {
+    slug: 'restaurant-online-ordering-system-india',
+    location: 'india',
+    seoTitle: 'Restaurant Online Ordering System in India',
+    title: 'Your Own Online Ordering System: A Guide for Indian Restaurants',
+    description:
+      'How Indian restaurants and cloud kitchens take orders directly: website and WhatsApp ordering, UPI, delivery, POS sync, FSSAI details and regulars.',
+    date: '2026-12-25',
+    service: 'ecommerce-development',
+    intro:
+      'Food delivery apps bring new customers, but they charge a commission on every order and keep the customer data. Many restaurants now run their own ordering channel alongside them, for regulars who already know the food. This is what that takes.',
+    faqs: [
+      { q: 'Should we leave Zomato and Swiggy?', a: 'Usually not. Aggregators are good at bringing new customers. Your own channel is for repeat customers, who can order directly once they know you, so you keep more of each order and the relationship.' },
+      { q: 'Do we need an app, or is a website enough?', a: 'Start with a fast mobile website and WhatsApp ordering. Customers do not install an app for one restaurant unless they order very often. Add an app later if your regulars ask for one.' },
+      { q: 'How do we deliver orders ourselves?', a: 'Use your own riders for nearby orders, or book a hyperlocal delivery service through its API for each order. Many restaurants mix both, depending on distance and time of day.' },
+    ],
+    sections: [
+      { h: 'Why restaurants build their own channel', p: ['Every aggregator order pays a commission, and you usually cannot contact that customer again. An order placed on your own site or WhatsApp costs only the payment fee and delivery, and the customer becomes someone you can message about new dishes and offers, with their permission.'] },
+      { h: 'What the ordering site needs', list: ['A menu you can edit yourself: items, prices, photos, add-ons and sold-out switches.', 'Delivery areas by pincode or distance, with minimum order and charges.', 'Payment by UPI and cards through a gateway such as Razorpay, PayU or Cashfree, plus cash on delivery if you want it.', 'Order updates for the customer by SMS or WhatsApp.', 'Opening hours and kitchen pause, so orders stop when you are busy.'] },
+      { h: 'WhatsApp ordering', p: ['Many customers would rather send a message than open a website. A WhatsApp catalogue or ordering flow linked to your menu takes the order, sends a payment link and confirms it. Our guide to [WhatsApp chatbots for business](/blog/whatsapp-ai-chatbot-for-business) explains the platform and its message charges.'] },
+      { h: 'Connect it to the kitchen', p: ['Orders should reach the kitchen the same way aggregator orders do: on your POS or a kitchen display, with a printed ticket. Retyping orders by hand causes mistakes at the busiest hour. Check whether your POS offers an API or an online-ordering integration before you build.'] },
+      { h: 'Rules and details to get right', p: ['Show your FSSAI licence number and the legal details of your business on the site, issue proper GST bills, and keep your price list and taxes consistent with your POS. Check current FSSAI guidance for online food sellers with your adviser.', 'The Open Network for Digital Commerce, ONDC, is another way to receive orders through buyer apps with different commercial terms. It is worth a look alongside your own channel.'] },
+      { h: 'Bring regulars across', list: ['Put a card with a QR code for direct ordering in every delivery bag.', 'Offer a small reason to order direct, such as a free side dish.', 'Remember addresses and past orders so a repeat order takes seconds.', 'Send occasional offers only to customers who opted in.'] },
+      { h: 'Where to start', p: ['Launch with a simple ordering site and WhatsApp for one outlet, then measure how many orders come direct after two months. If it works, add loyalty, more outlets and an app. We build these as [e-commerce projects](/services/ecommerce-development) for restaurants [across India](/locations/india).'] },
+    ],
+  },
+  {
+    slug: 'coaching-institute-app-bhopal',
+    location: 'bhopal',
+    seoTitle: 'Coaching Institute App and Software, Bhopal',
+    title: 'An App for Your Coaching Institute in Bhopal: What It Should Do',
+    description:
+      'What a Bhopal coaching institute needs from an app: batches, attendance, fees and UPI reminders, tests, recorded lectures, parent updates and Hindi.',
+    date: '2026-12-25',
+    service: 'mobile-app-development',
+    intro:
+      'Bhopal has hundreds of coaching institutes, from school tuition to competitive exam preparation. The ones that run on registers and WhatsApp groups lose time on fees, attendance and parent calls. An app can take that work off the front desk, if it is planned around how the institute actually runs.',
+    faqs: [
+      { q: 'Should we use a ready-made coaching app or get one built?', a: 'Ready-made platforms are quick and affordable for standard needs such as fees, attendance and video lectures. A custom app makes sense when you want your own brand in the store, your own test format, or integration with your existing systems.' },
+      { q: 'Can recorded lectures be protected from copying?', a: 'They can be made harder to copy: streamed rather than downloaded, watermarked with the student\'s name, and limited to one device. No app can fully stop someone recording a screen with another phone.' },
+      { q: 'Will the app work on cheap phones?', a: 'It should. Most students use entry-level Android phones on mobile data. Test on those phones and keep video quality adjustable.' },
+    ],
+    sections: [
+      { h: 'Start with the office work', p: ['The biggest saving is usually not online classes but administration: admissions, batches, attendance, fee collection and reminders. If the front desk spends its afternoons calling parents about fees, start there.'] },
+      { h: 'Features most institutes need', list: ['Admissions and batch allocation, with timetable and room.', 'Attendance by the teacher on a phone, with absence alerts to parents.', 'Fee plans, instalments, UPI payment links and automatic reminders.', 'Tests, results and rank lists, with progress over time.', 'Notes, assignments and recorded lectures per batch.', 'Notices and holiday announcements.'] },
+      { h: 'Parents are users too', p: ['For school-age students, parents pay the fees and want updates. Give them their own login or WhatsApp messages for attendance, test marks and fee due dates. It cuts phone calls to the office and builds trust.'] },
+      { h: 'Hindi, English and low-cost phones', p: ['Offer the interface in Hindi and English, and let teachers post notices in either. Keep the app small, make videos adjustable for slow connections, and let students download notes for offline reading.'] },
+      { h: 'Children\'s data needs care', p: ['Many students are under eighteen. India\'s Digital Personal Data Protection Act sets stricter rules for children\'s data, including parental consent, and its rules are being brought in step by step. Collect only what you need and check the current requirements before launch.'] },
+      { h: 'Ownership and running cost', p: ['If the app carries your institute\'s name, the Play Store account, domain and source code should be in your name. Ask what hosting, video streaming and SMS or WhatsApp messages cost each month, because video is usually the largest running cost. Our guide on [hiring an app developer in Bhopal](/blog/mobile-app-development-bhopal) lists the other questions to ask.'] },
+      { h: 'A sensible first version', p: ['Launch fees, attendance and parent updates for one branch first. Add tests and lectures once staff use it daily. We build [mobile apps](/services/mobile-app-development) for institutes and businesses [in Bhopal](/locations/bhopal), and can visit your centre to see how it runs.'] },
+    ],
+  },
+  {
+    slug: 'clinic-management-software-india',
+    location: 'india',
+    seoTitle: 'Clinic Management Software in India: A Guide',
+    title: 'Clinic Management Software in India: What to Look For',
+    description:
+      'What clinic management software in India should cover: appointments, records, prescriptions, billing, pharmacy, lab, reminders, ABDM and privacy.',
+    date: '2026-12-25',
+    service: 'custom-software-development',
+    intro:
+      'Clinics, diagnostic centres and small hospitals still run on paper files and a reception register more often than you would think. Good software saves the front desk time and the doctor clicks, but only if it fits the way patients move through your clinic.',
+    faqs: [
+      { q: 'Is ready-made clinic software enough?', a: 'For a single doctor or a small clinic, often yes. Custom software makes sense for multi-specialty clinics, chains, diagnostic centres or anyone with unusual workflows, packages or integrations.' },
+      { q: 'What is ABDM and do we need it?', a: 'The Ayushman Bharat Digital Mission links patients\' health records through ABHA IDs. Connecting your software to it is optional for many clinics but increasingly useful. It requires integration and approval under the National Health Authority\'s process.' },
+      { q: 'Can patients get reports on WhatsApp?', a: 'Yes. Reports and appointment reminders can be sent on WhatsApp through the Business Platform, with the patient\'s consent. Treat these messages as sensitive health data.' },
+    ],
+    sections: [
+      { h: 'Follow the patient\'s path', p: ['Map one visit from start to end: booking, arrival, waiting, consultation, prescription, tests, billing and follow-up. The software should make each step faster for whoever does it, not add typing. Watch a busy morning at reception before choosing anything.'] },
+      { h: 'What the core system covers', list: ['Appointments by phone, website and walk-in, with a queue the doctor can see.', 'Patient records with history, allergies and past prescriptions.', 'Digital prescriptions with templates for common cases.', 'Billing for consultations, procedures and packages, with GST where it applies.', 'Lab orders and reports attached to the patient record.', 'Pharmacy stock with batch and expiry tracking, if you run one.'] },
+      { h: 'Keep the doctor\'s screen simple', p: ['Doctors will not type long notes between patients. Use templates, favourites, voice dictation where it helps, and one screen that shows what matters for this visit. Software doctors avoid ends up as an expensive appointment book.'] },
+      { h: 'Reminders and follow-ups', p: ['Automatic reminders for appointments, follow-up visits and repeat tests reduce no-shows. Send them by SMS or WhatsApp only to patients who agreed to receive them, and keep the wording free of medical details unless the patient expects them.'] },
+      { h: 'ABDM, teleconsultation and records', p: ['If you want to create or link ABHA IDs and share records digitally, plan the ABDM integration from the start. For video consultations, follow the Telemedicine Practice Guidelines on consent, identity and prescriptions. Check the current requirements for both before you launch.'] },
+      { h: 'Privacy and security', p: ['Health data is among the most sensitive personal data. Under India\'s Digital Personal Data Protection Act you need clear consent, limited access and reasonable security. Give each staff member their own login and role, log who viewed which record, back up daily and test the restore.'] },
+      { h: 'Choosing the setup', p: ['Try two or three ready-made products with a real day of appointments. If they fit, buy one. If you keep working around them, [custom software](/services/custom-software-development) built around your clinic may cost less over three years. Our guide on [what decides software cost](/blog/custom-software-development-cost) helps you compare quotes.'] },
+    ],
+  },
+  {
+    slug: 'nextjs-vs-wordpress-business-website',
+    seoTitle: 'Next.js vs WordPress for a Business Website',
+    title: 'Next.js or WordPress for Your Business Website?',
+    description:
+      'Next.js vs WordPress for a business website: editing, speed, SEO, security, plugins, hosting and running cost, plus the headless option that combines both.',
+    date: '2026-12-25',
+    service: 'web-development',
+    intro:
+      'WordPress runs a large share of the web, and Next.js powers many fast modern sites, including this one. Both can rank well and both can be a poor choice for the wrong business. The deciding questions are who edits the site and what it has to do.',
+    faqs: [
+      { q: 'Is Next.js better for SEO than WordPress?', a: 'Neither ranks better by itself. Next.js makes it easier to build very fast pages, which helps, but content, structure and links matter far more. A well-built WordPress site can rank just as well.' },
+      { q: 'Can my team edit a Next.js site?', a: 'Yes, if it is connected to a content management system, such as a headless CMS or WordPress itself. Without one, text changes need a developer.' },
+      { q: 'Is WordPress insecure?', a: 'WordPress core is well maintained. Most problems come from outdated plugins and themes, weak passwords and cheap hosting. Keep everything updated and use few, reputable plugins.' },
+    ],
+    sections: [
+      { h: 'Choose WordPress when', list: ['Your marketing team publishes often and wants to edit without a developer.', 'The site is mostly pages, a blog and forms.', 'You need a plugin ecosystem for things like bookings or memberships.', 'Budget for the first version is tight.'] },
+      { h: 'Choose Next.js when', list: ['The website is part of a product, with logins, dashboards or data from your own systems.', 'Speed matters a lot, for example for ads or mobile visitors on slow networks.', 'You want a custom design without fighting a theme.', 'Developers are already part of your team.'] },
+      { h: 'Speed and Core Web Vitals', p: ['Next.js can generate pages in advance and serve them from a CDN, so they load very fast. WordPress can be fast too, with good hosting, caching and a light theme, but heavy page builders and many plugins slow it down. Measure your current site with PageSpeed Insights before deciding.'] },
+      { h: 'Security and maintenance', p: ['A WordPress site needs regular core, theme and plugin updates, and someone to apply them. A Next.js site has fewer moving parts on the server, but its framework and packages also need updates. Budget for maintenance with either; our guide to [maintenance contracts](/blog/software-maintenance-contract-what-to-include) explains what to include.'] },
+      { h: 'The headless option', p: ['You can keep WordPress as the editing tool and build the public site in Next.js, reading content through WordPress\'s API. Editors keep a familiar dashboard and visitors get a fast site. It costs more to build and needs a developer for design changes, so it suits larger sites.'] },
+      { h: 'If you are switching', p: ['Moving platforms is when rankings are most at risk. Keep your URLs or redirect each one, and carry over titles and content. Follow our [website redesign SEO checklist](/blog/website-redesign-without-losing-seo) before launch.'] },
+      { h: 'How we decide with clients', p: ['We ask who will edit the site, how often, and what it must connect to. Simple marketing sites often stay on WordPress; product sites and portals usually suit Next.js. Either way we build them as part of our [web development](/services/web-development) work.'] },
+    ],
+  },
+  {
+    slug: 'ai-voice-agent-for-business',
+    location: 'usa',
+    seoTitle: 'AI Voice Agents for Business Phone Calls',
+    title: 'AI Voice Agents for Business: Answering Calls Without a Script',
+    description:
+      'How AI voice agents handle business calls: how they work, good first uses, latency, handover to staff, call recording consent and US calling rules.',
+    date: '2026-12-25',
+    service: 'ai-automation',
+    intro:
+      'AI voice agents can now hold a natural phone conversation: answering questions, booking appointments and taking messages at any hour. They work best on narrow, common calls, with a clear path to a person. Here is how they work and what to check before putting one on your phone line.',
+    faqs: [
+      { q: 'Will callers know they are talking to AI?', a: 'They should. Tell callers at the start that they are speaking with an automated assistant, and offer a way to reach a person. Being open avoids complaints and, in some places, legal problems.' },
+      { q: 'Can a voice agent make outbound calls?', a: 'Technically yes, but outbound automated calls are tightly regulated. In the US, the FCC treats AI-generated voices as artificial voices under the TCPA, which generally requires prior consent. Get legal advice before any outbound use.' },
+      { q: 'How fast does a voice agent respond?', a: 'A well-built agent replies within about a second, which feels natural. Slow replies, from long processing or distant servers, are the most common reason callers hang up.' },
+    ],
+    sections: [
+      { h: 'How a voice agent works', p: ['A telephony provider connects the call to your software. Speech recognition turns the caller\'s words into text, an AI model decides what to say or do, and a speech engine turns the reply back into a voice. Along the way, the agent can look things up in your booking system or CRM.'] },
+      { h: 'Good first jobs', list: ['Answering after-hours calls and taking detailed messages.', 'Booking, moving and confirming appointments.', 'Common questions: hours, prices, location, order status.', 'Qualifying sales enquiries and passing hot leads to a person straight away.'] },
+      { h: 'What makes it feel natural', p: ['Short replies, fast responses and the ability to be interrupted matter more than a perfect voice. The agent should confirm important details such as dates and phone numbers by reading them back, and handle a bad line or background noise without guessing.'] },
+      { h: 'Handing over to a person', p: ['Set clear rules for transfer: when the caller asks, when the agent is unsure, and for complaints, emergencies or payments. Pass a summary of the call to the person who picks up, so the caller does not repeat themselves.'] },
+      { h: 'Recording and consent', p: ['Most voice agents record or transcribe calls. Recording laws differ by country and, in the US, by state; some states require every party to consent. Announce recording at the start of the call and check the rules where your callers are. US businesses using AI for outbound calls also need to follow the TCPA and FCC rules.'] },
+      { h: 'Measure before you scale', p: ['Track calls handled without a person, transfers, hang-ups and booking mistakes, and listen to a sample of calls every week. Compare the cost per handled call with what the call costs today. Our guide to [starting with AI agents](/blog/ai-agents-for-business-where-to-start) sets out the same step-by-step approach.'] },
+      { h: 'What we have built', p: ['We have built voice agents that research, report and act on what they find, such as the [AI voice trading agent](/work/ai-voice-trading-agent) for a client in Germany. We build [AI automation](/services/ai-automation) for businesses in the [USA](/locations/usa) and elsewhere.'] },
+    ],
+  },
+  {
+    slug: 'software-maintenance-contract-what-to-include',
+    seoTitle: 'Software Maintenance Contract: What to Include',
+    title: 'Software Maintenance and Support Contracts: What to Include',
+    description:
+      'What a software maintenance or AMC contract should include: hosting, monitoring, security updates, bug-fix times, small changes, backups and exit.',
+    date: '2026-12-25',
+    service: 'custom-software-development',
+    intro:
+      'Software keeps needing work after launch: servers, security updates, bugs and small changes. A maintenance contract, often called an AMC in India, decides who does that work, how fast and at what price. A vague one leads to arguments the first time something breaks.',
+    faqs: [
+      { q: 'How much should maintenance cost?', a: 'It depends on the size of the system, how critical it is and how fast you need responses. Ask for a monthly or yearly price with a clear scope, and an hourly rate for work outside it.' },
+      { q: 'Is a bug fix the same as a change?', a: 'No, and the contract should define both. A bug is the software not doing what was agreed. A change is something new or different. Bugs are usually covered; changes usually come from a bank of hours or are quoted.' },
+      { q: 'Can we switch maintenance provider later?', a: 'Yes, if you own the code, accounts and documentation. Make sure the contract requires a proper handover when it ends.' },
+    ],
+    sections: [
+      { h: 'Hosting and monitoring', p: ['State who pays for and manages the servers, domain, email and third-party services. Ask for uptime monitoring with alerts, so problems are noticed before customers report them, and a monthly report of incidents.'] },
+      { h: 'Security and updates', p: ['Frameworks, libraries, operating systems and mobile platforms all release updates. The contract should cover applying security patches promptly and routine upgrades on a schedule, so the system never falls years behind.'] },
+      { h: 'Bug fixes with response times', p: ['Define severity levels and a response time for each.'], list: ['Critical: the system is down or data is at risk. Response within hours, any day.', 'High: an important feature is broken with no workaround. Response the next working day.', 'Normal: a problem with a workaround. Fixed in the next planned release.'] },
+      { h: 'Small changes', p: ['Most businesses want small improvements every month: a new report, a field, a text change. A bank of hours each month, with unused hours rules agreed in advance, keeps this simple and avoids quoting every small task.'] },
+      { h: 'Backups you have tested', p: ['Ask how often data is backed up, where the copies are kept, how long they are kept, and when a restore was last tested. A backup that has never been restored is a hope, not a plan.'] },
+      { h: 'What is not included', p: ['Exclusions avoid disputes: new modules, redesigns, problems caused by changes made by others, and third-party service outages are typical. Write them down, along with the rate for out-of-scope work.'] },
+      { h: 'Exit and handover', p: ['Keep the repository, cloud and store accounts in your name from day one, as we recommend in our guide to [hiring a software company in India](/blog/hire-software-development-company-in-india). On exit, the provider should hand over documentation, credentials and a walkthrough. Maintenance is part of every [custom software project](/services/custom-software-development) we deliver.'] },
+    ],
+  },
+  {
     slug: 'flutter-vs-react-native',
+    seoTitle: 'Flutter vs React Native for Business Apps',
     title: 'Flutter or React Native: Which Should Your App Use?',
     description:
-      'Flutter vs React Native for a business app: how each works, performance, team skills, native features, updates and cost, and when to build fully native instead.',
+      'Flutter vs React Native for a business app: how each works, performance, team skills, native features, updates, cost, and when to go fully native.',
     date: '2026-12-21',
     service: 'mobile-app-development',
     intro:
@@ -30,9 +185,10 @@ export const POSTS = [
   {
     slug: 'shopify-vs-custom-ecommerce-website',
     location: 'india',
+    seoTitle: 'Shopify vs Custom E-commerce in India',
     title: 'Shopify or a Custom E-commerce Website: What Fits an Indian Business?',
     description:
-      'Shopify vs a custom-built online store for businesses in India: monthly costs, apps, Razorpay and COD, GST invoices, shipping, B2B pricing, and when a custom store pays off.',
+      'Shopify or a custom online store for an Indian business: monthly costs, apps, Razorpay and COD, GST invoices, B2B pricing and when custom pays off.',
     date: '2026-12-21',
     service: 'ecommerce-development',
     intro:
@@ -54,9 +210,10 @@ export const POSTS = [
   },
   {
     slug: 'website-redesign-without-losing-seo',
+    seoTitle: 'Website Redesign Without Losing SEO',
     title: 'Redesigning Your Website Without Losing Google Rankings',
     description:
-      'A practical SEO checklist for a website redesign or platform move: URL inventory, 301 redirects, content, staging, structured data, launch-day checks and what to watch in Search Console.',
+      'An SEO checklist for a website redesign: URL inventory, 301 redirects, keeping content that ranks, staging, launch checks and Search Console.',
     date: '2026-12-21',
     service: 'web-development',
     intro:
@@ -79,9 +236,10 @@ export const POSTS = [
   {
     slug: 'reduce-aws-cloud-costs',
     location: 'usa',
+    seoTitle: 'How to Cut Your AWS Bill: 7 Checks',
     title: 'How to Cut Your AWS Bill: Checks for Startups and Small Teams',
     description:
-      'Practical ways for startups and small teams to reduce AWS costs: finding idle resources, rightsizing, scheduling, Savings Plans, storage, data transfer, logs and budget alerts.',
+      'Ways startups and small teams cut AWS costs: idle resources, rightsizing, night schedules, Savings Plans, storage, data transfer and budget alerts.',
     date: '2026-12-21',
     service: 'cloud-devops',
     intro:
@@ -104,9 +262,10 @@ export const POSTS = [
   {
     slug: 'real-estate-crm-dubai',
     location: 'dubai',
+    seoTitle: 'Real Estate CRM for Dubai Brokers',
     title: 'CRM for Real Estate Brokers in Dubai: What It Needs to Handle',
     description:
-      'What a real estate CRM in Dubai should handle: leads from portals, WhatsApp and ads, fast assignment to agents, listings and permits, off-plan payment plans, commissions and data protection.',
+      'What a Dubai real estate CRM should handle: portal and WhatsApp leads, fast agent assignment, listings and permits, off-plan payments and commissions.',
     date: '2026-12-21',
     service: 'crm-development',
     intro:
@@ -130,9 +289,10 @@ export const POSTS = [
   {
     slug: 'ai-automation-for-small-business-uk',
     location: 'uk',
+    seoTitle: 'AI Automation for UK Small Businesses',
     title: 'AI Automation for UK Small Businesses: Where It Pays Off',
     description:
-      'Practical AI automation for UK small businesses: email and enquiry handling, invoices into Xero or QuickBooks, quotes and reports, plus UK GDPR points, costs and a safe way to start.',
+      'Where AI automation pays off for UK small businesses: inbox, invoices into Xero or QuickBooks, quotes and support, plus UK GDPR points and costs.',
     date: '2026-12-21',
     service: 'ai-automation',
     intro:
@@ -154,9 +314,10 @@ export const POSTS = [
   {
     slug: 'whatsapp-ai-chatbot-for-business',
     location: 'india',
+    seoTitle: 'WhatsApp AI Chatbot for Business: Costs',
     title: 'WhatsApp AI Chatbot for Business: How It Works and What It Costs to Run',
     description:
-      'How a WhatsApp AI chatbot for business works on the WhatsApp Business Platform: setup, Meta message charges, AI costs, rules on opt-in, and where a person should take over.',
+      'How a WhatsApp AI chatbot works on the WhatsApp Business Platform: setup, Meta message charges, AI costs, opt-in rules and human handover.',
     date: '2026-12-18',
     service: 'ai-automation',
     intro:
@@ -178,9 +339,10 @@ export const POSTS = [
   {
     slug: 'ecommerce-website-development-uae',
     location: 'dubai',
+    seoTitle: 'E-commerce Website in the UAE: A Guide',
     title: 'E-commerce Website for the UAE: Payments, VAT and Delivery',
     description:
-      'What to plan for when building an e-commerce website in Dubai and the UAE: trade licence, payment gateways, buy now pay later, VAT-inclusive pricing, Arabic, delivery and cash on delivery.',
+      'Building an e-commerce website in the UAE: trade licence, payment gateways, Tabby and Tamara, cash on delivery, 5% VAT, addresses and Arabic.',
     date: '2026-12-18',
     service: 'ecommerce-development',
     intro:
@@ -202,9 +364,10 @@ export const POSTS = [
   {
     slug: 'hire-dedicated-developers-from-india',
     location: 'uk',
+    seoTitle: 'Hire Dedicated Developers from India',
     title: 'Hiring Dedicated Developers from India: A Guide for UK and US Startups',
     description:
-      'How UK and US startups can hire dedicated developers from India: choosing between a dedicated team and a fixed project, contracts, code ownership, overlap hours and a safe trial.',
+      'How UK and US startups hire dedicated developers from India: team or fixed project, contracts, code ownership, overlap hours and a paid trial.',
     date: '2026-12-18',
     service: 'custom-software-development',
     intro:
@@ -226,9 +389,10 @@ export const POSTS = [
   {
     slug: 'erp-for-small-manufacturers-india',
     location: 'india',
+    seoTitle: 'ERP for Small Manufacturers in India',
     title: 'ERP for Small Manufacturers in India: When Tally Is Not Enough',
     description:
-      'Signs a small manufacturer in India has outgrown Tally and spreadsheets, what an ERP should cover on the shop floor, GST e-invoicing and e-way bills, and how to keep Tally for accounts.',
+      'When an Indian manufacturer outgrows Tally and spreadsheets, what an ERP should cover, GST e-invoicing and e-way bills, and keeping Tally for accounts.',
     date: '2026-12-18',
     service: 'erp-development',
     intro:
@@ -250,9 +414,10 @@ export const POSTS = [
   {
     slug: 'mobile-app-development-bhopal',
     location: 'bhopal',
+    seoTitle: 'Mobile App Development in Bhopal',
     title: 'Mobile App Development in Bhopal: What to Ask Before You Hire',
     description:
-      'Questions for businesses in Bhopal hiring a mobile app developer: Android and iPhone, Flutter or native, the admin panel, store accounts in your name, maintenance and source code.',
+      'Questions to ask before hiring an app developer in Bhopal: do you need an app, Android or iPhone, hidden parts, ownership and support costs.',
     date: '2026-12-18',
     service: 'mobile-app-development',
     intro:
@@ -274,9 +439,10 @@ export const POSTS = [
   {
     slug: 'mvp-development-what-to-include',
     location: 'usa',
+    seoTitle: 'MVP Development: What to Build First',
     title: 'Building an MVP: What to Include in the First Version',
     description:
-      'How startups in the US, UK and elsewhere can decide what goes into a minimum viable product: one core job, manual work behind the scenes, what to leave out and how to measure it.',
+      'What to include in an MVP and what to leave out: the one core job, manual steps, security basics, analytics and how to judge the result.',
     date: '2026-12-18',
     service: 'custom-software-development',
     intro:
@@ -298,9 +464,10 @@ export const POSTS = [
   {
     slug: 'arabic-english-app-development-dubai',
     location: 'dubai',
+    seoTitle: 'Arabic and English App Development',
     title: 'Building a Bilingual Arabic and English App for Dubai',
     description:
-      'What Dubai and UAE businesses should plan for in a bilingual Arabic and English website or app: right-to-left layouts, fonts, numbers, forms, content and testing.',
+      'Building a bilingual Arabic and English app for Dubai: right-to-left layout, fonts, mixed text, forms, translation, hreflang and a launch checklist.',
     date: '2026-12-17',
     service: 'mobile-app-development',
     intro:
@@ -323,9 +490,10 @@ export const POSTS = [
   {
     slug: 'outsourcing-software-development-uk-gdpr',
     location: 'uk',
+    seoTitle: 'Outsourcing Software from the UK: GDPR',
     title: 'Outsourcing Software Development from the UK: A GDPR Checklist',
     description:
-      'What UK businesses should agree with an offshore software team about personal data: UK GDPR, data processing agreements, hosting regions, access and international transfers.',
+      'A UK GDPR checklist for outsourcing software development: controller and processor, DPAs, test data, hosting region, transfers and breaches.',
     date: '2026-12-17',
     service: 'custom-software-development',
     intro:
@@ -348,9 +516,10 @@ export const POSTS = [
   {
     slug: 'software-for-small-business-in-bhopal',
     location: 'bhopal',
+    seoTitle: 'Software for Small Businesses in Bhopal',
     title: 'Which Software Does a Small Business in Bhopal Actually Need?',
     description:
-      'A practical guide for shops, clinics, restaurants, coaching institutes and traders in Bhopal: when a website, billing software, an app or a CRM is worth paying for.',
+      'What a small Bhopal business needs first: Google Business Profile, a small website, GST billing and stock, enquiry tracking, and when an app helps.',
     date: '2026-12-17',
     service: 'web-development',
     intro:
@@ -372,6 +541,7 @@ export const POSTS = [
   },
   {
     slug: 'custom-software-development-cost',
+    seoTitle: 'What Decides Custom Software Cost?',
     title: 'What Decides the Cost of Custom Software?',
     description:
       'Seven things that push the cost of custom software up or down, how fixed price and hourly contracts differ, and how to get quotes you can compare.',
@@ -398,9 +568,10 @@ export const POSTS = [
   },
   {
     slug: 'hire-software-development-company-in-india',
+    seoTitle: 'Hire a Software Company in India',
     title: 'How to Hire a Software Company in India: A Checklist',
     description:
-      'A practical checklist for US, UK and UAE companies choosing a software development partner in India: people, contracts, code ownership, time zones and red flags.',
+      'A checklist for hiring a software development company in India: who does the work, proof, account ownership, contract points, time zones and red flags.',
     date: '2026-12-15',
     updated: '2026-12-17',
     service: 'web-development',
@@ -424,6 +595,7 @@ export const POSTS = [
   },
   {
     slug: 'ai-agents-for-business-where-to-start',
+    seoTitle: 'AI Agents for Business: Where to Start',
     title: 'AI Agents for Business: Where Should You Start?',
     description:
       'What an AI agent is, which business tasks suit one, which do not, and a step-by-step way to run a first pilot without putting customers at risk.',
@@ -449,6 +621,7 @@ export const POSTS = [
   },
   {
     slug: 'hotel-booking-api-integration',
+    seoTitle: 'Hotel Booking API Integration Guide',
     title: 'Hotel Booking API Integration: What to Plan For',
     description:
       'How a hotel booking website works with a supplier API such as TBO: search, price checks, booking, cancellations, and the failures you need to design for.',
@@ -474,6 +647,7 @@ export const POSTS = [
   },
   {
     slug: 'custom-crm-vs-ready-made-crm',
+    seoTitle: 'Custom CRM vs Ready-Made CRM',
     title: 'Custom CRM or Ready-Made CRM: Which One Fits?',
     description:
       'When a ready-made CRM is the better choice, when a custom CRM pays for itself, and a simple way to decide before you spend money on either.',

@@ -39,7 +39,7 @@ export const LOCATIONS = [
         ],
       },
     ],
-    posts: ['reduce-aws-cloud-costs', 'mvp-development-what-to-include', 'hire-dedicated-developers-from-india', 'hire-software-development-company-in-india', 'flutter-vs-react-native', 'website-redesign-without-losing-seo'],
+    posts: ['ai-voice-agent-for-business', 'reduce-aws-cloud-costs', 'mvp-development-what-to-include', 'hire-dedicated-developers-from-india', 'hire-software-development-company-in-india', 'flutter-vs-react-native'],
     services: ['ai-automation', 'custom-software-development', 'web-development', 'mobile-app-development'],
     faqs: [
       { q: 'Do you have an office in the USA?', a: 'No. Our team is based in Bhopal, India, and works with US clients remotely, with overlap hours agreed at the start.' },
@@ -172,7 +172,7 @@ export const LOCATIONS = [
         ],
       },
     ],
-    posts: ['shopify-vs-custom-ecommerce-website', 'erp-for-small-manufacturers-india', 'whatsapp-ai-chatbot-for-business', 'hire-software-development-company-in-india', 'flutter-vs-react-native', 'custom-software-development-cost'],
+    posts: ['restaurant-online-ordering-system-india', 'clinic-management-software-india', 'shopify-vs-custom-ecommerce-website', 'erp-for-small-manufacturers-india', 'whatsapp-ai-chatbot-for-business', 'hire-software-development-company-in-india'],
     services: ['erp-development', 'crm-development', 'ecommerce-development', 'custom-software-development'],
     faqs: [
       { q: 'Can your software connect to Tally?', a: 'In most cases, yes. The method depends on your Tally version and how it is hosted. We check that first, then agree which records sync and how often.' },
@@ -216,7 +216,7 @@ export const LOCATIONS = [
         ],
       },
     ],
-    posts: ['software-for-small-business-in-bhopal', 'mobile-app-development-bhopal', 'erp-for-small-manufacturers-india', 'shopify-vs-custom-ecommerce-website', 'website-redesign-without-losing-seo', 'flutter-vs-react-native'],
+    posts: ['coaching-institute-app-bhopal', 'software-for-small-business-in-bhopal', 'mobile-app-development-bhopal', 'erp-for-small-manufacturers-india', 'shopify-vs-custom-ecommerce-website', 'website-redesign-without-losing-seo'],
     services: ['web-development', 'erp-development', 'mobile-app-development', 'digital-growth'],
     faqs: [
       { q: 'Can we meet before starting a project?', a: 'Yes. Call or message us on +91 93404 01205 to arrange a time in Bhopal.' },

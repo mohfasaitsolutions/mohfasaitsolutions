@@ -78,7 +78,7 @@ export const SERVICES = [
   {
     slug: 'web-development',
     name: 'Web Application Development',
-    title: 'Web Development Company for Business Sites & Apps',
+    title: 'Web Development Company: Business Sites & Apps',
     description:
       'Fast, search-friendly business websites, portals, dashboards and SaaS platforms built with React, Next.js and Node.js. Serving India, Dubai and the USA.',
     h1: 'Websites and web apps that load fast and earn their keep.',

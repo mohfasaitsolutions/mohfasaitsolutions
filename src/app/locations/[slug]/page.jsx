@@ -21,6 +21,7 @@ export async function generateMetadata({ params }) {
     title: location.title,
     description: location.description,
     path: `/locations/${location.slug}`,
+    ogImage: false,
   });
 }
 

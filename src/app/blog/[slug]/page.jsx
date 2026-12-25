@@ -18,7 +18,7 @@ export async function generateMetadata({ params }) {
   const post = getPost((await params).slug);
   if (!post) return {};
   return pageMeta({
-    title: post.title,
+    title: post.seoTitle || post.title,
     description: post.description,
     path: `/blog/${post.slug}`,
     type: 'article',

@@ -23,6 +23,7 @@ export async function generateMetadata({ params }) {
     title: service.title,
     description: service.description,
     path: `/services/${service.slug}`,
+    ogImage: false,
   });
 }
 

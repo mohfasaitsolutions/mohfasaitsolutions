@@ -1,21 +1,39 @@
 import Link from 'next/link';
+import JsonLd from '@/components/page/JsonLd';
 import PageHero from '@/components/page/PageHero';
 import { Section } from '@/components/page/parts';
 import CTA from '@/components/sections/CTA';
 import { POSTS, readingMinutes } from '@/content/posts';
-import { pageMeta } from '@/lib/site';
+import { abs } from '@/lib/schema';
+import { SITE, pageMeta } from '@/lib/site';
 
 export const metadata = pageMeta({
   title: 'Blog: Software, AI and Choosing Partners',
   description:
-    'Plain-language guides on software cost, AI automation, WhatsApp chatbots, Flutter and React Native, Shopify, CRM, ERP, cloud costs and website SEO, for businesses in India, Dubai, the UK and the USA.',
+    'Plain guides on software cost, AI automation, apps, e-commerce, CRM, ERP, cloud and SEO for businesses in India, Dubai, the UK and the USA.',
   path: '/blog',
 });
 
 export default function BlogPage() {
   const [first, ...rest] = POSTS;
+  const blog = {
+    '@type': 'Blog',
+    '@id': `${abs('/blog')}#blog`,
+    name: `${SITE.name} guides`,
+    url: abs('/blog'),
+    publisher: { '@id': `${SITE.url}/#organization` },
+    inLanguage: 'en',
+    blogPost: POSTS.map((p) => ({
+      '@type': 'BlogPosting',
+      headline: p.title,
+      url: abs(`/blog/${p.slug}`),
+      datePublished: p.date,
+      dateModified: p.updated || p.date,
+    })),
+  };
   return (
     <>
+      <JsonLd graph={[blog]} />
       <PageHero
         crumbs={[{ name: 'Blog', href: '/blog' }]}
         title="Plain answers to software questions."

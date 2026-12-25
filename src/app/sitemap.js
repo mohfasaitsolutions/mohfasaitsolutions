@@ -6,7 +6,7 @@ import { abs } from '@/lib/schema';
 
 // Change this when page content changes in a way readers would notice. Google
 // ignores the dates of sites that mark everything as new on every deploy.
-const UPDATED = '2026-12-21';
+const UPDATED = '2026-12-25';
 
 export default function sitemap() {
   const pages = [

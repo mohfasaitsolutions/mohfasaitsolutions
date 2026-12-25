@@ -12,7 +12,7 @@ export const generateStaticParams = () => WORK.map(({ slug }) => ({ slug }));
 export async function generateMetadata({ params }) {
   const work = getWork((await params).slug);
   if (!work) return {};
-  return pageMeta({ title: work.title, description: work.description, path: `/work/${work.slug}` });
+  return pageMeta({ title: work.title, description: work.description, path: `/work/${work.slug}`, ogImage: false });
 }
 
 export default async function CaseStudyPage({ params }) {
